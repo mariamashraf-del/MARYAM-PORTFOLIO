@@ -1,0 +1,10 @@
+.title { max-width: 18ch; }
+.title:focus { outline: none; }
+.done { display: grid; justify-items: start; gap: 1.4rem; }
+.done > p { max-width: 58ch; }
+.done dl { width: 100%; }
+.done dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 0.75rem; border-top: 1px solid var(--line); }
+.done dt { color: var(--soft); }
+.done dd { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 599px) { .done dl div { grid-template-columns: 6rem 1fr; } }

@@ -1,0 +1,14 @@
+.dialog { width: min(44rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; color: inherit; }
+.dialog[open] { animation: slide 0.25s ease-out; }
+.dialog::backdrop { background: rgb(10 69 57 / 0.5); }
+.inner { display: grid; align-content: start; gap: 1.25rem; min-height: 100%; padding: clamp(1.25rem, 3vw, 2rem); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.head button { display: grid; place-items: center; flex: none; width: 2.9rem; height: 2.9rem; border-radius: var(--r); }
+.head button:hover { background: var(--mist); }
+.when strong { font-size: 1.5rem; font-weight: 600; margin-right: 0.3rem; }
+.inner dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.inner dt { color: var(--soft); }
+.inner dd { min-width: 0; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+@keyframes slide { from { transform: translateX(3rem); opacity: 0; } }
+:global(body:has(dialog[open])) { overflow: hidden; }

@@ -1,0 +1,7 @@
+.card { display: grid; grid-template-columns: 13rem 1fr; gap: 1.4rem; align-items: start; }
+.card h2 { margin-bottom: 0.3rem; font-size: 1.4rem; }
+.card h2 a:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.next { display: inline-flex; align-items: center; gap: 0.9rem; min-height: 2.9rem; margin-top: 0.9rem; padding-inline: 1rem; border-radius: var(--r); background: var(--mint); transition: background-color 0.15s; }
+.next:hover { background: var(--sun); }
+.next + a { margin-left: 1rem; }
+@media (max-width: 699px) { .card { grid-template-columns: 7rem 1fr; gap: 1rem; } .next { gap: 0.6rem; padding-inline: 0.8rem; margin-right: 1rem; } .next + a { margin-left: 0; } }

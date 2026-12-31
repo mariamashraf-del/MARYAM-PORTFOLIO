@@ -1,0 +1,8 @@
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem; }
+.days button { display: grid; justify-items: center; gap: 0.1rem; min-width: 0; padding: 0.6rem 0.2rem; border-radius: var(--r); background: var(--mist); line-height: 1.25; transition: background-color 0.15s; }
+.days button:hover:enabled { background: var(--mint); }
+.days strong { font-size: 1.35rem; font-weight: 600; }
+.days small { font-size: 0.875rem; }
+.days button:disabled { background: none; color: #6a807a; }
+.days button[aria-pressed='true'] { background: var(--green); color: #fff; }
+@media (max-width: 479px) { .days { gap: 0.25rem; } .days span { font-size: 0.9rem; } .days small { font-size: 0.8rem; } }

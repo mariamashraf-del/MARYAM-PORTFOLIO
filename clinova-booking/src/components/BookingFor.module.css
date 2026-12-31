@@ -1,0 +1,7 @@
+.card { position: sticky; top: 6rem; display: grid; gap: 1.1rem; padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: var(--r); background: var(--mist); }
+.who { display: flex; align-items: center; gap: 1rem; }
+.who img { width: 4.5rem; height: 4.5rem; }
+.who h2 { font-size: 1.25rem; }
+.when { padding-block: 1rem; border-block: 1px solid var(--line); font-size: 1.1rem; }
+.when strong { display: block; font-size: 3rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; }
+@media (max-width: 899px) { .card { position: static; } }

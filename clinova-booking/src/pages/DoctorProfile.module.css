@@ -1,0 +1,24 @@
+.top { display: grid; grid-template-columns: minmax(16rem, 28rem) 1fr; gap: clamp(1.5rem, 6vw, 6rem); padding-inline: var(--edge); background: var(--mint); }
+.photo { align-self: end; border-radius: 0; }
+.about { align-self: center; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.intro { max-width: 52ch; margin-block: 1.25rem 1.5rem; font-size: 1.15rem; }
+.about dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid rgb(18 48 43 / 0.2); }
+.about dd { font-weight: 500; }
+.next { padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge); }
+.next ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; margin-block: 1.4rem; }
+.next li a { display: grid; gap: 0.15rem; height: 100%; padding: 0.9rem 1rem; border-radius: var(--r); background: var(--mist); transition: background-color 0.15s; }
+.next li a:hover { background: var(--sun); }
+.next strong { font-size: 1.5rem; font-weight: 600; align-self: end; }
+.more { display: grid; grid-template-columns: 1fr 1.5fr 1.2fr; gap: 2rem clamp(1.5rem, 5vw, 5rem); padding: 0 var(--edge) var(--space); }
+.more ul { margin-top: 0.8rem; }
+.more li { padding-block: 0.55rem; border-top: 1px solid var(--line); }
+.more li span { display: inline-block; width: 7rem; color: var(--soft); }
+@media (max-width: 1023px) { .next ul { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px) {
+  .top { grid-template-columns: 1fr; gap: 0; padding-top: 1rem; }
+  .photo { width: 62%; margin-inline: auto; }
+  .about { margin-inline: calc(var(--edge) * -1); padding: 1.25rem var(--edge) 0; background: #fff; }
+  .about dl div { grid-template-columns: 7rem 1fr; }
+  .next ul { grid-template-columns: 1fr 1fr; }
+  .more { grid-template-columns: 1fr; }
+}

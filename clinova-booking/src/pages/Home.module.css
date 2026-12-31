@@ -1,0 +1,28 @@
+.hero { display: grid; grid-template-columns: 1fr minmax(15rem, 23rem); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; padding-inline: var(--edge); background: var(--mist); }
+.hero > div { align-self: center; padding-block: clamp(2rem, 5vw, 4.5rem); }
+.hero h1 { max-width: 13ch; }
+.hero mark { padding-inline: 0.12em; border-radius: 0.12em; background: var(--sun); color: inherit; }
+.hero p { max-width: 46ch; margin-top: 1.4rem; font-size: 1.15rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 1.0625rem; }
+.face img { background: none; border-radius: 0; }
+.board { display: grid; gap: 1.25rem; padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge) var(--space); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
+.bar label { display: flex; align-items: center; gap: 0.7rem; }
+.specialties { padding: 0 var(--edge) var(--space); }
+.specialties ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 6rem); margin-top: 1.5rem; }
+.specialties a { display: grid; align-content: start; grid-template-columns: 11rem 1fr; gap: 0.25rem 1.5rem; height: 100%; padding-block: 1.2rem; border-top: 1px solid var(--line); }
+.specialties h3 { font-size: 1.2rem; line-height: 1.35; }
+.specialties a:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.specialties p { color: var(--soft); }
+.visit { display: grid; grid-template-columns: 1fr 1fr; background: var(--mint); }
+.visit img { width: 100%; height: 100%; min-height: 24rem; object-fit: cover; }
+.visit > div { display: grid; align-content: center; justify-items: start; gap: 1.1rem; padding: clamp(2.5rem, 6vw, 6rem) var(--edge); }
+.visit p { max-width: 50ch; }
+@media (max-width: 1099px) { .specialties a { grid-template-columns: 1fr; } }
+@media (max-width: 899px) { .visit { grid-template-columns: 1fr; } .visit img { min-height: 0; } }
+@media (max-width: 767px) {
+  .hero { grid-template-columns: 1fr; }
+  .face { display: none; }
+  .specialties ul { grid-template-columns: 1fr; }
+  .bar label { width: 100%; }
+}

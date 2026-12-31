@@ -1,0 +1,9 @@
+.groups { display: grid; gap: 3rem; max-width: 60rem; margin-top: 2rem; }
+.list a { display: grid; grid-template-columns: 6rem 3.5rem 1fr auto; gap: 1.1rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--line); }
+.list a:hover { background: var(--mist); }
+.list img { width: 3.5rem; height: 3.5rem; }
+.list span > strong { display: block; font-weight: 600; }
+.time { font-size: 1.9rem; font-weight: 500; letter-spacing: -0.03em; }
+.none { display: grid; justify-items: start; gap: 1.1rem; font-size: 1.1rem; }
+.groups h2 { margin-bottom: 1rem; }
+@media (max-width: 599px) { .list a { grid-template-columns: 4.75rem 1fr; gap: 0.35rem 0.75rem; } .list img { display: none; } .list a > :last-child { grid-column: 2; justify-self: start; } .time { font-size: 1.6rem; } }

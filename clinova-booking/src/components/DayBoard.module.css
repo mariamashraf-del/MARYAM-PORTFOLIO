@@ -1,0 +1,40 @@
+.board { --who: 16.5rem; }
+.scale { padding-left: var(--who); }
+.scale div { position: relative; height: 1.75rem; }
+.scale span { position: absolute; color: var(--soft); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.row { display: grid; grid-template-columns: var(--who) 1fr; align-items: center; border-top: 1px solid var(--line); }
+.who { display: flex; align-items: center; gap: 0.8rem; padding-block: 0.45rem; line-height: 1.3; color: var(--soft); }
+.who strong { display: block; color: var(--ink); font-weight: 600; }
+.who:hover strong { text-decoration: underline; text-underline-offset: 0.2em; }
+.face { flex: none; width: 3rem; height: 3rem; border-radius: 50%; }
+.track { position: relative; align-self: stretch; min-height: 3.9rem; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6)); }
+.track > * { position: absolute; }
+.shift { top: 50%; height: 2.9rem; margin-top: -1.45rem; background: rgb(18 48 43 / 0.055); border-radius: 0.3rem; }
+.free, .booked { top: 50%; height: 2.9rem; margin-top: -1.45rem; border-radius: 0.3rem; background-clip: content-box; padding-inline: 1px; }
+.free::before, .booked::before { content: ''; position: absolute; inset: 0 1.5px; border-radius: 0.3rem; background: #7fd0b4; transition: background-color 0.12s; }
+.free:hover::before, .free:focus-visible::before { background: var(--sun); }
+.booked::before { background: var(--green); }
+.booked[data-status='pending']::before { background: var(--sun); }
+.booked[data-status='completed']::before { background: #9fb8b0; }
+.booked[data-status='missed']::before { background: #e39a8c; }
+.booked:hover::before { background: var(--ink); }
+.free:hover, .free:focus-visible, .booked:hover, .booked:focus-visible { z-index: 3; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 0.35rem); left: 50%; translate: -50%; padding: 0.2rem 0.65rem; border-radius: 0.35rem; background: var(--ink); color: #fff; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.now { z-index: 2; inset-block: 0; width: 2px; background: var(--problem); pointer-events: none; }
+.away { z-index: 3; inset-block: 0.75rem; left: 0; padding-inline: 0.75rem; background: #fff; display: flex; align-items: center; gap: 0.35rem; color: var(--soft); }
+.away :global(.link) { color: var(--ink); }
+.chips { display: none; }
+@media (max-width: 899px) {
+  .board:not([data-desk]) .scale { display: none; }
+  .board:not([data-desk]) .row { grid-template-columns: 1fr; padding-block: 0.7rem 1rem; }
+  .board:not([data-desk]) .track { min-height: 0; background: none; }
+  .board:not([data-desk]) .track > :not(.away) { display: none; }
+  .board:not([data-desk]) .away { position: static; flex-wrap: wrap; }
+  .chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-top: 0.4rem; }
+  .chips a { display: grid; place-items: center; min-height: 2.9rem; border-radius: var(--r); background: var(--mint); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chips .more { background: var(--mist); }
+  .board[data-desk] { --who: 8.5rem; overflow-x: auto; }
+  .board[data-desk] > * { min-width: 56rem; }
+  .board[data-desk] .who { position: sticky; left: 0; z-index: 4; background: #fff; }
+  .board[data-desk] .who img { display: none; }
+}

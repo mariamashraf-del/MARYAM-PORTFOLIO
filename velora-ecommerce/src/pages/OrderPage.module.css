@@ -1,0 +1,7 @@
+.page { display: grid; grid-template-columns: 1fr 1fr; min-height: 75vh; }
+.thanks { display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: 3rem var(--edge); background: var(--cleanse); }
+.thanks h1:focus { outline: none; }
+.thanks p { max-width: 46ch; font-size: 1.1rem; overflow-wrap: anywhere; }
+.receipt { display: grid; align-content: center; gap: 1.5rem; padding: 3rem clamp(1rem, 5vw, 5rem); }
+.receipt address { font-style: normal; overflow-wrap: anywhere; }
+@media (max-width: 899px) { .page { grid-template-columns: minmax(0, 1fr); } }

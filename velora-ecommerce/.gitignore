@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-hash
+test-results
+playwright-report
+*.log
+studio/out
+studio/.venv
+__pycache__

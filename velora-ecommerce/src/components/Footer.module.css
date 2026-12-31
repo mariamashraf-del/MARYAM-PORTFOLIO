@@ -1,0 +1,8 @@
+.footer { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem var(--edge); padding: clamp(3rem, 6vw, 5rem) var(--edge) 2rem; background: var(--plum); color: #fbe9e6; }
+.logo { font: 400 clamp(3.5rem, 11vw, 10rem)/0.85 var(--display); letter-spacing: -0.05em; }
+.footer nav { display: grid; justify-items: start; align-content: start; }
+.footer a { padding-block: 0.35rem; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.footer :focus-visible { outline-color: #fff; }
+.note { grid-column: 1 / -1; margin-top: 2rem; font-size: 0.95rem; color: #dcbfca; }
+@media (max-width: 699px) { .footer { grid-template-columns: 1fr 1fr; } .logo { grid-column: 1 / -1; } }

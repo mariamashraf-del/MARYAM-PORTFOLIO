@@ -1,0 +1,11 @@
+.page { padding: clamp(1.5rem, 4vw, 3.5rem) var(--edge) var(--space); }
+.page h1 { margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+.empty { display: grid; justify-items: start; gap: 1.25rem; font-size: 1.1rem; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem clamp(0.75rem, 1.5vw, 1.5rem); }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.side { position: sticky; top: 5.5rem; display: grid; gap: 1.25rem; padding: clamp(1.25rem, 2.2vw, 2rem); border-radius: var(--round); background: var(--mist); }
+.promo form { display: flex; gap: 0.5rem; align-items: end; }
+.promo form > div { flex: 1; }
+.promo p { margin-top: 0.4rem; }
+.applied { display: flex; align-items: center; justify-content: space-between; }
+@media (max-width: 899px) { .columns { grid-template-columns: minmax(0, 1fr); } .grid { grid-template-columns: 1fr 1fr; } .side { position: static; } }

@@ -1,0 +1,6 @@
+.page { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem var(--edge); padding: clamp(1.5rem, 4vw, 3.5rem) var(--edge) var(--space); }
+.page details { border-bottom: 1px solid var(--line); }
+.page summary { padding-block: 1.2rem; cursor: pointer; font: 400 clamp(1.25rem, 1.8vw, 1.6rem)/1.2 var(--display); }
+.page summary:hover { color: var(--rose); }
+.page details p { max-width: 60ch; padding-bottom: 1.4rem; }
+@media (max-width: 899px) { .page { grid-template-columns: 1fr; } }

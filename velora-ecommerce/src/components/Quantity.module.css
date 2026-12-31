@@ -1,0 +1,5 @@
+.quantity { display: inline-flex; align-items: center; border: 1px solid #94758a; border-radius: 2rem; }
+.quantity button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.quantity button:hover:enabled { color: var(--rose); }
+.quantity button:disabled { color: #b39aa9; }
+.quantity output { min-width: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }

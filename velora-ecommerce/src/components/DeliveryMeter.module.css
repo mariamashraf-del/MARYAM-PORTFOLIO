@@ -1,0 +1,3 @@
+.meter p { margin-bottom: 0.5rem; font-weight: 500; }
+.meter div { height: 0.5rem; border-radius: 1rem; background: var(--line); overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 1rem; background: var(--rose); transition: width 0.4s; }

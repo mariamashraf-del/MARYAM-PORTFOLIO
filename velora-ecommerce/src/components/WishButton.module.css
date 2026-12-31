@@ -1,0 +1,4 @@
+.round { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; }
+.round:hover, .round[aria-pressed='true'] { color: var(--rose); }
+.labelled { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; }
+.labelled:hover, .labelled[aria-pressed='true'] { color: var(--rose); }

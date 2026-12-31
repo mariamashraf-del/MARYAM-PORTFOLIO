@@ -1,0 +1,13 @@
+.drawer { width: min(30rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; color: inherit; }
+.drawer[open] { animation: slide 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.drawer::backdrop { background: rgb(67 20 47 / 0.45); }
+.inner { display: flex; flex-direction: column; height: 100%; padding: 1.25rem 1.5rem; }
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.head button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; border-radius: 50%; }
+.head button:hover { background: var(--mist); }
+.lines { flex: 1; overflow-y: auto; margin-block: 0.75rem; }
+.foot { display: grid; gap: 0.6rem; }
+.foot p { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+.empty { display: grid; justify-items: start; gap: 1.25rem; padding-block: 1rem; }
+@keyframes slide { from { transform: translateX(100%); } }
+:global(body:has(dialog[open])) { overflow: hidden; }

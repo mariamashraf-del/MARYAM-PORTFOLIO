@@ -1,0 +1,7 @@
+.lines li { display: grid; grid-template-columns: 6rem 1fr; gap: 1.1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+.lines img { border-radius: 1rem; }
+.top { display: flex; justify-content: space-between; gap: 1rem; }
+.top h3 { font-size: 1.2rem; line-height: 1.15; }
+.top h3 a:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.controls { display: flex; align-items: center; justify-content: space-between; margin-top: 0.6rem; }
+.limit { margin-top: 0.4rem; font-size: 0.95rem; color: var(--rose); }

@@ -1,0 +1,7 @@
+.none { display: grid; justify-items: start; gap: 1.25rem; max-width: 34rem; margin-top: 1rem; font-size: 1.15rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 2.25rem 1.5rem; margin-block: 2rem 4rem; }
+.scroll { margin-top: 1.25rem; overflow-x: auto; }
+.scroll table { min-width: 100%; border-collapse: collapse; }
+.scroll th, .scroll td { min-width: 11rem; max-width: 18rem; padding: 0.75rem 1.5rem 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.scroll tbody th { min-width: 9rem; color: var(--soft); font-weight: 450; }
+.scroll thead th { font-size: 1.1rem; font-weight: 700; }

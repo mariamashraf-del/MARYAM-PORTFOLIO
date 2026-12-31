@@ -1,0 +1,58 @@
+.demo { margin-bottom: 1.5rem; padding: 0.75rem 1rem; border-radius: 4px; background: var(--tint); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.sums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-block: 1.75rem 2.25rem; }
+.sums div { padding-top: 0.7rem; border-top: 4px solid var(--ink); }
+.sums dd { margin: 0; font-size: 2rem; font-stretch: 112%; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+.tabs { display: flex; gap: 1.75rem; border-bottom: 1px solid var(--line); }
+.tabs button { min-height: 3rem; font-size: 1.1rem; font-weight: 600; }
+.tabs button[aria-pressed='true'] { box-shadow: inset 0 -5px var(--yellow); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-block: 1.25rem; }
+.tools input { width: 20rem !important; }
+.tools select { width: auto; }
+.homes li { display: grid; grid-template-columns: 7.5rem minmax(0, 1.5fr) 9rem 10rem 9.5rem auto; align-items: center; gap: 1.5rem; padding-block: 0.8rem; border-top: 1px solid var(--line); }
+.homes img { width: 100%; aspect-ratio: 3 / 2; border-radius: 4px; object-fit: cover; }
+.homes h2, .inbox h2 { font-size: 1.1rem; letter-spacing: -0.01em; }
+.price { font-weight: 650; }
+.icons { display: flex; }
+.icons > * { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 4px; }
+.icons > *:hover { background: var(--tint); }
+.inbox li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 8.5rem auto; align-items: start; gap: 1rem 2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.inbox li[data-new] { padding-left: 1rem; box-shadow: inset 5px 0 var(--yellow); }
+.message { white-space: pre-line; overflow-wrap: anywhere; }
+.none { padding-block: 2rem; }
+.reset { margin-top: 2.5rem; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.form { display: grid; gap: 2.5rem; max-width: 60rem; margin-top: 2rem; }
+.form section { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.1rem 1rem; padding-top: 1.5rem; border-top: 4px solid var(--ink); }
+.form section > * { grid-column: span 2; }
+.form section > h2, .form section > .full { grid-column: 1 / -1; }
+.form section > .half { grid-column: span 3; }
+.form h2 { font-size: 1.4rem; }
+.form fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); min-width: 0; padding: 0; border: 0; }
+.form legend { font-weight: 600; }
+.form fieldset label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.6rem; }
+.map { height: 24rem; margin-top: 0.75rem; border-radius: 4px; overflow: hidden; }
+.photos, .library { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1rem; }
+.photos img, .library img { width: 100%; aspect-ratio: 3 / 2; border-radius: 4px; object-fit: cover; }
+.photos div { display: flex; justify-content: space-between; }
+.photos div button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.library { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.6rem; max-height: 22rem; margin-top: 1rem; padding: 4px; overflow: auto; }
+.library button[aria-pressed='true'] { outline: 4px solid var(--yellow-deep); border-radius: 4px; }
+.add { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.add label { position: relative; overflow: hidden; cursor: pointer; }
+.add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.add label:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.error { color: var(--bad); }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+@media (max-width: 1099px) {
+  .homes li { grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 0.4rem 1rem; }
+  .homes img { grid-row: span 3; align-self: start; }
+  .homes .price { grid-column: 2; }
+  .homes li > p.soft { display: none; }
+  .homes select { grid-column: 2; }
+  .icons { grid-column: 3; grid-row: 1 / 3; align-self: start; flex-direction: column; }
+  .inbox li { grid-template-columns: minmax(0, 1fr) auto; }
+  .inbox li > div:nth-child(2) { grid-column: 1 / -1; }
+  .inbox .icons { grid-column: 2; grid-row: auto; }
+}
+@media (max-width: 599px) { .sums { grid-template-columns: 1fr 1fr; } .tools input, .tools select { width: 100% !important; } .form section > * { grid-column: span 3; } }

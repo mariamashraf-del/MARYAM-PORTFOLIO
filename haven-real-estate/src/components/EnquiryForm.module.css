@@ -1,0 +1,14 @@
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; }
+.wide, .topics { grid-column: 1 / -1; }
+.topics { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; padding: 0; border: 0; }
+.topics label { position: relative; flex: 1 1 auto; }
+.topics input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.topics span { display: grid; place-items: center; min-height: 3rem; padding-inline: 1rem; border: 1px solid var(--control); border-radius: 4px; font-weight: 600; text-align: center; }
+.topics input:hover + span { background: var(--tint); }
+.topics input:checked + span { border-color: var(--yellow); background: var(--yellow); }
+.topics input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.note { margin-top: 0.75rem; color: var(--soft); font-size: 0.95rem; }
+.done { display: grid; justify-items: start; gap: 0.75rem; padding: 1.5rem; border-radius: 4px; background: var(--yellow); outline: 0; }
+.done h3 { font-size: 1.4rem; }
+.done .button:hover { background: var(--yellow-deep); }
+@media (max-width: 479px) { .form { grid-template-columns: 1fr; } }

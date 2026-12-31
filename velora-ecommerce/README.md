@@ -4,8 +4,6 @@ An online shop for a fictional skincare brand. Everything in the shop is connect
 
 VELORA is a concept project by MARYAM. **It takes no payments.** The checkout says so, never asks for card details, and nothing is shipped.
 
-> **In progress.** Some product, texture and campaign pictures are temporary stand-ins until the final renders are finished.
-
 ## Run it
 
 You need Node.js 20.19 or later.

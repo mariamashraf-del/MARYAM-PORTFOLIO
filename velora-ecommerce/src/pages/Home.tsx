@@ -38,10 +38,7 @@ function RoutineFinder() {
         {steps.map((p) => (
           <li key={p.category} style={{ background: `var(--${p.category})` }}>
             <Link to={`/product/${p.slug}`}>
-              <picture key={p.slug}>
-                <source media="(min-width: 900px)" srcSet={`${images}${p.slug}-tall-700.webp`} width={700} height={1540} />
-                <Shot name={p.slug} alt="" sizes="62vw" priority />
-              </picture>
+              <img key={p.slug} src={`${images}${p.slug}-tall-700.webp`} width={700} height={1540} alt="" fetchPriority="high" />
               <span className={s.caption}><small>{getCategory(p.category)!.name}</small>{p.name}</span>
             </Link>
           </li>

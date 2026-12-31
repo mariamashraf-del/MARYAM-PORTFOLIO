@@ -1,5 +1,5 @@
 """Renders every product, texture and the campaign picture into studio/out.
-Give product slugs as arguments to render only those."""
+Give product slugs, or the word campaign, as arguments to render only those."""
 import sys,time; sys.path.insert(0,__import__('os').path.dirname(__file__)); from lib import *
 Q=[('soft-start-milk-cleanser','cleanse',pump,'Soft Start|Milk Cleanser','150 ml',.62,3.1),
 ('clear-morning-gel-cleanser','cleanse',tube,'Clear Morning|Gel Cleanser','125 ml',.55,2.92),
@@ -30,8 +30,17 @@ def tall(slug,c,f,name,size,r,tot):
     reset(700,1540,28); hh=max(tot/.34,2*r/.62*2.2); d=hh/.4235; ph=.3
     studio(TINT[c],cam=(0,-d,ph+tot/2+d*.13),look=(0,0,ph+tot/2+hh*.02),plinth=r+.3,ph=ph)
     group(f(c,name,size,**kw.get(slug,{})),0,0,math.radians(-6),ph+.006); render(f'{B}/out/t-{slug}.png')
+def campaign():
+    reset(2000,1200,40); studio(TINT['moisturise'],cam=(.2,-19,3.6),look=(.2,0,2.55),plinth=None,lens=57)
+    for z,x,y,rad,h in [(0,-2.3,.7,1.15,.9),(0,.2,1.1,1.3,1.5),(0,2.6,.5,1.1,.55)]:
+        o=lathe(prof(rad,h,.04),mat(TINT['moisturise'],.6)); o.location=(x,y,0)
+    P={q[0]:q for q in Q}
+    for s,x,y,z in [('soft-start-milk-cleanser',-2.3,.7,.9),('first-light-vitamin-c-serum',-.2,1.0,1.5),('cloud-day-cream',.1,-1.0,0),('daily-veil-spf-50',2.6,.5,.55),('slow-body-oil',4.3,-.3,0),('sun-stick-spf-50',1.75,-1.0,0),('quiet-night-retinal-serum',-3.9,-.5,0),('late-shift-hand-cream',-1.6,-1.1,0)]:
+        q=P[s]; group(q[2](q[1],q[3],q[4],**kw.get(s,{})),x,y,math.radians(-x*3),z+.006)
+    render(B+'/out/campaign.png')
 only=sys.argv[1:]
 if only:
+    if 'campaign' in only: campaign()
     for q in Q:
         if q[0] in only: scene(*q)
         if q[0] in only and q[0] in TALL: tall(*q)
@@ -42,11 +51,4 @@ for q in Q:
 for c in TINT:
     for k,f in (('cream',swirl),('gel',drops)):
         reset(1000,1250,28); studio(TINT[c],cam=(0,-7,10),look=(0,0,.1),plinth=None,lens=62); f(PACK[c]); render(f'{B}/out/x-{c}-{k}.png')
-# campaign group
-reset(2000,1200,40); studio(TINT['moisturise'],cam=(0,-19,3.4),look=(0,0,1.75),plinth=None,lens=70)
-for z,x,y,rad,h in [(0,-2.3,.7,1.15,.9),(0,.2,1.1,1.3,1.5),(0,2.6,.5,1.1,.55)]:
-    o=lathe(prof(rad,h,.04),mat(TINT['moisturise'],.6)); o.location=(x,y,0)
-P={q[0]:q for q in Q}
-for s,x,y,z in [('soft-start-milk-cleanser',-2.3,.7,.9),('first-light-vitamin-c-serum',-.2,1.0,1.5),('cloud-day-cream',.1,-1.0,0),('daily-veil-spf-50',2.6,.5,.55),('slow-body-oil',4.3,-.3,0),('sun-stick-spf-50',1.75,-1.0,0),('quiet-night-retinal-serum',-3.9,-.5,0),('late-shift-hand-cream',-1.6,-1.1,0)]:
-    q=P[s]; group(q[2](q[1],q[3],q[4],**kw.get(s,{})),x,y,math.radians(-x*3),z+.006)
-render(B+'/out/campaign.png')
+campaign()

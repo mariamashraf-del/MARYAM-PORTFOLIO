@@ -43,10 +43,10 @@
   .ask { gap: 1.25rem; padding-block: 1.25rem 1.5rem; }
   .answer p { min-height: 0; }
   .steps { grid-template-columns: repeat(3, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; }
-  .steps li { scroll-snap-align: start; }
+  .steps li { scroll-snap-align: start; aspect-ratio: 2 / 3; }
   .grid { grid-template-columns: 1fr 1fr; }
-  .campaign { background: #f3b5b8; }
-  .campaign > div { position: static; display: grid; padding: 2.5rem var(--edge) 0; }
+  .campaign { background: #ef989c; }
+  .campaign > div { position: static; display: grid; padding: 2.5rem var(--edge) 1rem; }
   .campaign img { height: 78vw; }
   .campaign { display: flex; flex-direction: column-reverse; }
   .categories ul { grid-template-columns: 1fr 1fr; }

@@ -7,9 +7,12 @@ os.makedirs(B+'/out',exist_ok=True)
 def font(package,name):
     """Pillow cannot read woff2, so the site's own fonts are unpacked to TTF once."""
     from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
     ttf=f'{B}/out/{name}.ttf'
     if not os.path.exists(ttf):
-        f=TTFont(f'{B}/../node_modules/@fontsource{package}/files/{name}.woff2'); f.flavor=None; f.save(ttf)
+        f=TTFont(f'{B}/../node_modules/@fontsource{package}/files/{name}.woff2'); f.flavor=None
+        if 'fvar' in f: f=instantiateVariableFont(f,{'wght':500})
+        f.save(ttf)
     return ttf
 SERIF=font('/hedvig-letters-serif','hedvig-letters-serif-latin-400-normal')
 SANS=font('-variable/figtree','figtree-latin-wght-normal')

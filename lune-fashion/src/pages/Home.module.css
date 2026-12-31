@@ -1,0 +1,55 @@
+.hero { display: grid; grid-template: 1fr auto auto / minmax(0, 1fr) min(37vw, 74svh) minmax(12rem, 17rem); grid-template-areas: 'title stage caption' 'title stage caption' 'phases stage caption'; column-gap: var(--gutter); height: calc(100svh - var(--header)); min-height: 34rem; padding-inline: var(--gutter); transition: background-color 0.7s var(--ease), color 0.7s var(--ease); }
+.headline { grid-area: title; z-index: 1; align-self: start; max-width: 11ch; margin-top: clamp(1rem, 7vh, 5rem); font-size: clamp(2.25rem, 5.4vw, 6.75rem); line-height: 0.98; letter-spacing: -0.025em; }
+.stage { grid-area: stage; position: relative; overflow: hidden; }
+.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--ease); }
+.frame[data-active] { opacity: 1; }
+.frame img { width: 100%; height: 100%; object-fit: cover; background: none; }
+.caption { grid-area: caption; align-self: end; padding-bottom: 2.5rem; max-width: 19rem; }
+.caption p { margin-block: 0.75rem 0.5rem; }
+.phases { grid-area: phases; display: grid; grid-template-columns: repeat(2, max-content); gap: 0.25rem 1.75rem; padding-bottom: 2.25rem; }
+.phases button { display: flex; align-items: center; gap: 0.75rem; min-height: 3rem; }
+.phases span { border-bottom: 1px solid transparent; }
+.phases button:hover span, .phases [aria-selected='true'] span { border-color: currentColor; }
+
+.intro { padding: var(--section) var(--gutter); }
+.intro p { max-width: 24em; font-family: var(--display); line-height: 1.22; margin-bottom: 1.5rem; }
+
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+
+.showcase { display: grid; grid-template-columns: 55fr 45fr; margin-top: var(--section); background: var(--moon); }
+.showcasePhoto { width: 100%; height: min(100vh, 64rem); object-fit: cover; animation: fade 0.6s var(--ease); }
+.showcaseText { align-self: center; padding: 3rem var(--gutter); max-width: 38rem; }
+.showcaseText > p { margin-top: 1.25rem; }
+.views { margin-block: 2.25rem; border-bottom: 1px solid #aab1b7; }
+.views > div { border-top: 1px solid #aab1b7; }
+.views button { width: 100%; min-height: 3.5rem; text-align: left; font: 400 1.3rem/1.2 var(--display); color: var(--slate); }
+.views button:hover, .views [data-active] button { color: var(--ink); }
+.views p { padding-bottom: 1.4rem; }
+
+.editorial { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #050707; color: #eef0f1; }
+.editorial img { width: 100%; height: min(110vh, 70rem); object-fit: cover; }
+.editorial > div { padding: 3rem var(--gutter); }
+.editorial p { max-width: 34ch; margin-block: 1.75rem 0.75rem; }
+
+.visit { display: grid; justify-items: start; gap: 1.5rem; padding: var(--section) var(--gutter); }
+.visit p { max-width: 48ch; }
+@keyframes fade { from { opacity: 0; } }
+
+@media (max-width: 1239px) and (min-width: 800px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 35vw 11rem; column-gap: 1.75rem; }
+  .phases { grid-template-columns: 1fr; }
+}
+@media (max-width: 799px) {
+  .hero { grid-template: auto minmax(15rem, 1fr) auto auto / minmax(0, 1fr); grid-template-areas: 'title' 'stage' 'phases' 'caption'; height: auto; min-height: 0; padding-bottom: 1.5rem; }
+  .headline { width: auto; max-width: 9ch; margin-block: 0.5rem 1.25rem; font-size: clamp(2.6rem, 13vw, 4.5rem); }
+  .stage { height: min(54svh, 32rem); margin-inline: calc(var(--gutter) * -1); }
+  .phases { grid-template-columns: repeat(4, 1fr); gap: 0; padding-block: 1rem 1.25rem; }
+  .phases button { flex-direction: column; gap: 0.4rem; font-size: 0.875rem; }
+  .caption { max-width: none; padding: 0; min-height: 9.5rem; align-self: start; }
+  .four { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
+  .showcase, .editorial { grid-template-columns: 1fr; }
+  .showcasePhoto { height: auto; aspect-ratio: 4 / 5; }
+  .editorial img { height: auto; aspect-ratio: 1; }
+  .editorial > div { padding-block: 2.5rem 4rem; }
+}

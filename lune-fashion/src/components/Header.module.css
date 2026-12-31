@@ -1,0 +1,28 @@
+.header { position: sticky; top: 0; z-index: 20; background: var(--head-bg, var(--paper)); color: var(--head-ink, var(--ink)); transition: background-color 0.7s var(--ease), color 0.7s var(--ease); }
+.header[data-open] { background: var(--paper); color: var(--ink); transition-duration: 0.2s; }
+.bar { display: flex; align-items: center; justify-content: space-between; height: var(--header); padding-inline: var(--gutter); }
+.logo { font: 400 1.6rem/1 var(--display); letter-spacing: 0.34em; padding-block: 0.6rem; }
+.nav { display: flex; gap: clamp(1.25rem, 2.6vw, 2.75rem); }
+.nav > * { padding-block: 0.7rem; border-bottom: 1px solid transparent; }
+.nav > *:hover, .nav > [aria-expanded='true'], .nav > :global(.active) { border-color: currentColor; }
+.menuButton { display: none; min-height: 2.75rem; padding-left: 1rem; }
+
+.panel { position: absolute; inset: 100% 0 auto; display: grid; grid-template-columns: 1fr min(30vw, 26rem); gap: var(--gutter); padding: 2rem var(--gutter) 3rem; background: var(--paper); animation: open 0.35s var(--ease); }
+.phases { align-self: center; }
+.phases a { display: grid; grid-template-columns: 2.5rem minmax(10rem, 16rem) 1fr; align-items: center; padding-block: 0.8rem; font: 400 clamp(1.6rem, 2.6vw, 2.4rem)/1.2 var(--display); }
+.phases small { font: 400 1rem/1.4 var(--text); color: var(--slate); }
+.phases a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.phases .all { display: inline-block; margin: 1rem 0 0 2.5rem; font: 400 1rem/1.4 var(--text); text-decoration: underline; text-underline-offset: 0.35em; }
+.preview { width: 100%; aspect-ratio: 4 / 5; max-height: 60vh; object-fit: cover; animation: fade 0.5s; }
+
+.mobile { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 1.5rem var(--gutter) 2.5rem; background: var(--paper); animation: fade 0.25s; }
+.mobile a { display: block; padding-block: 0.6rem; font: 400 2.25rem/1.15 var(--display); }
+.mobile .mobilePhases { display: grid; grid-template-columns: 1fr 1fr; }
+.mobile .mobilePhases a { display: flex; align-items: center; gap: 0.75rem; min-height: 2.9rem; font: 400 1rem/1.4 var(--text); }
+
+@keyframes open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes fade { from { opacity: 0; } }
+@media (max-width: 799px) {
+  .nav { display: none; }
+  .menuButton { display: block; }
+}

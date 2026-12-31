@@ -1,0 +1,6 @@
+.card a { display: block; }
+.photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.card h3 { margin-top: 1rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.25; }
+.card a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.card p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: 0.3rem; color: var(--slate); font-size: 0.95rem; }
+@media (max-width: 799px) { .card p { flex-direction: column; } }

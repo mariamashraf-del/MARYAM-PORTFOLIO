@@ -1,0 +1,15 @@
+.intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(2rem, 4vw, 3.5rem); }
+.intro p { max-width: 42ch; }
+.strips { display: flex; height: max(34rem, calc(100svh - 14rem)); }
+.strips li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s var(--ease); }
+.strips li:hover, .strips li:focus-within { flex-grow: 1.9; }
+.strips a { display: flex; flex-direction: column; height: 100%; }
+.strips a:focus-visible { outline-offset: -6px; }
+.strips img { flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+.label { padding: 1.4rem var(--gap) 1.75rem; }
+.label h2 { display: flex; align-items: center; gap: 0.75rem; font-size: clamp(1.25rem, 2vw, 1.9rem); white-space: nowrap; }
+.label p { margin-top: 0.4rem; white-space: nowrap; }
+@media (max-width: 799px) {
+  .strips { flex-direction: column; height: auto; }
+  .strips img { flex: none; aspect-ratio: 5 / 4; }
+}

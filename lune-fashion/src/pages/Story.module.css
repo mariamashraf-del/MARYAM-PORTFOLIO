@@ -1,0 +1,19 @@
+.head { padding: clamp(2.5rem, 7vw, 6rem) var(--gutter) clamp(2rem, 5vw, 4rem); }
+.head h1 { max-width: 13ch; }
+.wide { width: 100%; height: min(75vh, 48rem); object-fit: cover; }
+.text { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--gutter); padding: var(--section) var(--gutter); }
+.text > p { font-family: var(--display); max-width: 22em; }
+.text > div { display: grid; gap: 1.25rem; max-width: 60ch; }
+.split { display: grid; grid-template-columns: 55fr 45fr; align-items: end; }
+.split img { width: 100%; }
+.split > div { padding: 0 var(--gutter); }
+.split p { margin-top: 1.25rem; max-width: 50ch; }
+.promises { padding: var(--section) var(--gutter); }
+.promises dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem var(--gutter); margin-block: clamp(2rem, 4vw, 3.5rem); }
+.promises dt { margin-bottom: 0.6rem; font: 400 1.35rem/1.25 var(--display); }
+.promises dd { max-width: 38ch; }
+@media (max-width: 799px) {
+  .text, .split, .promises dl { grid-template-columns: 1fr; }
+  .wide { height: 60vw; }
+  .split > div { padding-top: 2rem; }
+}

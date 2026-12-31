@@ -1,0 +1,10 @@
+const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+const short = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
+export const num = (n: number) => whole.format(n)
+export const compact = (n: number) => (Math.abs(n) < 10_000 ? whole.format(n) : short.format(n))
+const sign = (n: number, body: string) => (n < 0 ? `−${body}` : body)
+export const usd = (n: number) => sign(Math.round(n), `$${whole.format(Math.abs(n))}`)
+export const usdShort = (n: number) => sign(n, `$${compact(Math.abs(n))}`)
+export const signed = (n: number, f: (n: number) => string = num) => (Math.round(n) > 0 ? `+${f(n)}` : f(n))
+export const pct = (n: number, digits = 1) => sign(n, `${Math.abs(n * 100).toFixed(digits)}%`)
+export const plural = (n: number, one: string, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`

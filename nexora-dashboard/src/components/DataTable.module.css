@@ -1,0 +1,31 @@
+.tools { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tools select { width: auto; }
+.search { position: relative; flex: 1 1 16rem; max-width: 26rem; }
+.search svg { position: absolute; top: 50%; left: 0.8rem; color: var(--soft); transform: translateY(-50%); }
+.search input { padding-left: 2.4rem !important; }
+.sorter { display: none; }
+.count { margin-block: 1rem 0.5rem; color: var(--soft); }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { height: 3.25rem; padding: 0.35rem 1.25rem 0.35rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.table th:last-child, .table td:last-child { padding-right: 0; }
+.table thead th { position: sticky; z-index: 1; top: 3.75rem; background: var(--page); color: var(--soft); font-weight: 500; white-space: nowrap; }
+.table thead button { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.5rem; }
+.table thead button:hover, .table thead [aria-sort] { color: var(--ink); }
+.table tbody th { font-weight: 550; }
+.table tbody tr:hover { background: var(--tint); }
+.table .end { text-align: right; font-variant-numeric: tabular-nums; }
+.pages { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.5rem; }
+.empty { display: grid; justify-items: start; gap: 1rem; padding-block: 2.5rem; border-block: 1px solid var(--line); }
+@media (max-width: 1099px) {
+  .search { flex-basis: 100%; max-width: none; }
+  .sorter { display: block; }
+  .tools > select, .tools > label:not(.search) { flex: 1 1 9rem; }
+  .tools select { width: 100%; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table, .table tbody { display: block; }
+  .table tr { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.35rem 1.25rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+  .table tbody th { grid-column: 1 / -1; font-size: 1.05rem; }
+  .table th, .table td { display: block; height: auto; padding: 0; border: 0; }
+  .table .end { text-align: left; }
+  .table td::before { content: attr(data-label); display: block; color: var(--soft); font-size: 0.9rem; }
+}

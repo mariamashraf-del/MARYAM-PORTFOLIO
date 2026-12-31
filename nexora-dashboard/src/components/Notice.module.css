@@ -1,0 +1,5 @@
+.wrap { position: fixed; z-index: 40; bottom: 1.25rem; left: 50%; transform: translateX(-50%); }
+.notice { display: flex; align-items: center; gap: 0.5rem; max-width: calc(100vw - 2rem); padding: 0.35rem 0.35rem 0.35rem 1.1rem; background: var(--ink); color: var(--page); }
+.notice button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding-inline: 0.5rem; }
+.notice .undo { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.notice button:focus-visible { outline-color: var(--page); outline-offset: -4px; }

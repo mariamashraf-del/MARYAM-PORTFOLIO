@@ -1,0 +1,335 @@
+import { readFileSync } from 'node:fs'
+import { expect, test as base, type Page } from '@playwright/test'
+import { createSeed } from '../src/data/seed'
+import { fromIndex, sayDay, sayShort, toIndex, today } from '../src/lib/dates'
+import { num, usd } from '../src/lib/format'
+import { isPaying, latest, movements, mrrAt, mrrByPlan, payingAt, sumMoves, worth } from '../src/lib/metrics'
+
+/** Fails a test on any console error or warning, page error or failed request. */
+const test = base.extend<{ clean: void }>({
+  clean: [async ({ page }, use) => {
+    const problems: string[] = []
+    page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text()))
+    page.on('pageerror', (e) => problems.push(e.message))
+    page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`))
+    await use()
+    expect(problems).toEqual([])
+  }, { auto: true }],
+})
+
+const seed = createSeed()
+const now = toIndex(today())
+const { prices } = seed.settings
+const mrr = mrrAt(seed.customers, now, prices)
+const figure = (page: Page) => page.getByRole('heading', { name: 'Monthly recurring revenue' }).locator('xpath=following-sibling::p[1]')
+const rowOf = (page: Page, name: string) => page.getByRole('row').filter({ has: page.getByRole('button', { name, exact: true }) })
+const dialog = (page: Page) => page.getByRole('dialog')
+
+test('every page opens, fits the screen and has one main heading', async ({ page }) => {
+  const pages = { '/': 'Overview', '/analytics': 'Analytics', '/reports': 'Reports', '/customers': 'Customers', '/projects': 'Projects', '/projects?view=timeline': 'Projects', '/team': 'Team', '/notifications': 'Notifications', '/settings': 'Settings', '/nowhere': 'There is no page here' }
+  for (const [url, heading] of Object.entries(pages)) {
+    await page.goto(url)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), url).toBeLessThanOrEqual(0)
+  }
+})
+
+test('navigation reaches every page and keeps the period', async ({ page, isMobile }) => {
+  await page.goto('/?last=30')
+  for (const name of ['Analytics', 'Reports', 'Overview', 'Customers', 'Projects', 'Team']) {
+    if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
+    if (['Analytics', 'Reports', 'Overview'].includes(name)) await expect(page).toHaveURL(/last=30/)
+  }
+  await page.getByRole('link', { name: /^Notifications/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Notifications')
+  await page.getByRole('link', { name: 'Settings', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
+})
+
+test('the same revenue appears on every page', async ({ page }) => {
+  const plans = mrrByPlan(seed.customers, now, prices)
+  expect(plans.Starter + plans.Team + plans.Scale).toBe(mrr)
+  for (const back of [6, 29, 89, 364]) {
+    const range = { from: now - back, to: now }
+    const s = sumMoves(movements(seed.customers, range, prices))
+    expect(mrrAt(seed.customers, range.from - 1, prices) + s.New + s.Expansion + s.Contraction + s.Churn).toBe(mrr)
+  }
+  await page.goto('/')
+  await expect(figure(page)).toHaveText(usd(mrr))
+  for (const v of Object.values(plans)) await expect(page.getByText(usd(v), { exact: true }).first()).toBeVisible()
+  for (const [report, column] of [['revenue', 6], ['customers', 5], ['segments', 3]] as const) {
+    await page.goto(`/reports?report=${report}`)
+    await expect(page.locator('tfoot tr > *').nth(column)).toHaveText(usd(mrr))
+  }
+})
+
+test('period buttons, slider keys and dragging change every figure', async ({ page }) => {
+  await page.goto('/')
+  const from = page.getByRole('slider', { name: 'First day of the period' })
+  const to = page.getByRole('slider', { name: 'Last day of the period' })
+  await page.getByRole('button', { name: '30 days' }).click()
+  await expect(page.getByText(`${sayDay(now - 29)} to ${sayDay(now)}`)).toBeVisible()
+  await from.press('ArrowLeft')
+  await expect(page).toHaveURL(new RegExp(`from=${fromIndex(now - 30)}`))
+  await expect(page.getByRole('button', { name: '30 days' })).toHaveAttribute('aria-pressed', 'false')
+  await from.press('Home')
+  await to.press('PageDown')
+  await to.press('PageDown')
+  await expect(figure(page)).toHaveText(usd(mrrAt(seed.customers, now - 60, prices)))
+  await page.reload()
+  await expect(figure(page)).toHaveText(usd(mrrAt(seed.customers, now - 60, prices)))
+
+  const box = (await to.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + 30)
+  await page.mouse.down()
+  await page.mouse.move(box.x - 60, box.y + 30, { steps: 6 })
+  const during = await figure(page).textContent()
+  await page.mouse.up()
+  const end = new URL(page.url()).searchParams.get('to')!
+  expect(toIndex(end)).toBeLessThan(now - 60)
+  expect(during).toBe(usd(mrrAt(seed.customers, toIndex(end), prices)))
+  await expect(figure(page)).toHaveText(during!)
+})
+
+test('plan and region narrow the figures', async ({ page }) => {
+  const list = seed.customers.filter((c) => c.region === 'Europe')
+  await page.goto('/')
+  await page.getByRole('combobox', { name: 'Region' }).selectOption('Europe')
+  await expect(figure(page)).toHaveText(usd(mrrAt(list, now, prices)))
+  await expect(page.getByRole('heading', { name: 'Paying customers' }).locator('xpath=following-sibling::p')).toHaveText(num(payingAt(list, now)))
+  await page.getByRole('combobox', { name: 'Plan' }).selectOption('Scale')
+  await expect(figure(page)).toHaveText(usd(mrrByPlan(list, now, prices).Scale))
+})
+
+test('charts can be read by pointer, by keyboard and as a table', async ({ page }) => {
+  await page.goto('/')
+  const chart = page.getByRole('application', { name: /Monthly recurring revenue/ })
+  await chart.focus()
+  await chart.press('End')
+  const readout = page.getByRole('status').filter({ hasText: 'Monthly revenue' })
+  await expect(readout).toContainText(usd(mrr))
+  await chart.press('Home')
+  await expect(readout).toContainText(sayDay(now - 89))
+  await chart.blur()
+  await chart.hover()
+  await expect(readout).toBeVisible()
+  await page.getByRole('button', { name: 'Show Revenue over the period as a table' }).click()
+  await expect(page.getByRole('row').last()).toContainText(usd(mrr))
+})
+
+test('customers can be searched, filtered, sorted and paged', async ({ page, isMobile }) => {
+  await page.goto('/customers')
+  const paying = seed.customers.filter(isPaying)
+  await expect(page.getByText(`${paying.length} customers`)).toBeVisible()
+  const values = async () => (await page.locator('tbody tr td:nth-child(5)').allTextContents()).map((t) => Number(t.replace(/[^\d]/g, '')))
+  let v = await values()
+  expect(v).toHaveLength(12)
+  expect(v).toEqual([...v].sort((a, b) => b - a))
+  if (isMobile) await page.getByRole('combobox', { name: 'Sort by' }).selectOption('mrr')
+  else await page.getByRole('button', { name: 'Monthly revenue' }).click()
+  await expect(page).toHaveURL(/sort=mrr/)
+  v = await values()
+  expect(v).toEqual([...v].sort((a, b) => a - b))
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByText(/^Page 2 of/)).toBeVisible()
+  await page.getByRole('combobox', { name: 'Plan' }).selectOption('Team')
+  await expect(page.getByText(`${paying.filter((c) => latest(c).plan === 'Team').length} customers`)).toBeVisible()
+  await expect(page).not.toHaveURL(/page=/)
+  await page.getByRole('searchbox').fill('zzzz')
+  await page.getByRole('button', { name: 'Clear search and filters' }).click()
+  await page.getByRole('searchbox').fill('lantern')
+  await expect(page.locator('tbody tr')).toHaveCount(1)
+  await page.getByRole('searchbox').fill('')
+  await page.getByRole('combobox', { name: 'Status' }).selectOption('Left')
+  await expect(page.getByText(`${seed.customers.length - paying.length} customers`)).toBeVisible()
+})
+
+test('a customer added, edited and deleted changes the revenue everywhere', async ({ page }) => {
+  await page.goto('/customers')
+  await page.getByRole('button', { name: 'Add customer' }).click()
+  await dialog(page).getByRole('button', { name: 'Add customer' }).click()
+  await expect(dialog(page).getByText('Enter the company name.')).toBeVisible()
+  await expect(dialog(page).getByLabel('Company')).toBeFocused()
+  await dialog(page).getByLabel('Company').fill('Lantern Schools')
+  await expect(dialog(page).getByText('There is already a customer with this name.')).toBeVisible()
+  await dialog(page).getByLabel('Company').fill('Mapleton Bikes')
+  await dialog(page).getByLabel('Contact').fill('Nour Amin')
+  await dialog(page).getByLabel('Email').fill('nour@mapleton.example')
+  await dialog(page).getByLabel('Plan').selectOption('Scale')
+  await dialog(page).getByLabel('Seats').fill('1.5')
+  await dialog(page).getByRole('button', { name: 'Add customer' }).click()
+  await expect(dialog(page).getByText('Enter a whole number from 1 to 5,000.')).toBeVisible()
+  await dialog(page).getByLabel('Seats').fill('200')
+  await dialog(page).getByRole('button', { name: 'Add customer' }).click()
+  await expect(rowOf(page, 'Mapleton Bikes')).toContainText(usd(200 * prices.Scale))
+
+  await page.goto('/')
+  await expect(figure(page)).toHaveText(usd(mrr + 200 * prices.Scale))
+  await expect(page.getByRole('main').getByRole('link', { name: 'Mapleton Bikes' }).first()).toBeVisible()
+
+  await page.goto('/customers')
+  await page.getByRole('button', { name: 'Mapleton Bikes' }).click()
+  await dialog(page).getByRole('button', { name: 'Edit' }).click()
+  await dialog(page).getByLabel('Seats').fill('100')
+  await dialog(page).getByRole('button', { name: 'Save customer' }).click()
+  await expect(dialog(page)).toContainText('Scale, 100 seats')
+  await dialog(page).getByRole('button', { name: 'Delete' }).click()
+  await dialog(page).getByRole('button', { name: 'Delete customer' }).click()
+  await expect(page.getByRole('button', { name: 'Mapleton Bikes' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(rowOf(page, 'Mapleton Bikes')).toContainText(usd(100 * prices.Scale))
+})
+
+test('ending a subscription counts as churn and keeps the history', async ({ page }) => {
+  const c = seed.customers.filter(isPaying).sort((a, b) => worth(latest(b), prices) - worth(latest(a), prices))[0]
+  const lost = worth(latest(c), prices)
+  await page.goto(`/customers?open=${c.id}`)
+  await dialog(page).getByRole('button', { name: 'End subscription' }).click()
+  await dialog(page).getByRole('button', { name: 'End subscription' }).click()
+  await expect(dialog(page)).toContainText('Left')
+  await page.goto('/')
+  await expect(figure(page)).toHaveText(usd(mrr - lost))
+  await page.goto('/analytics')
+  await expect(page.getByRole('listitem').filter({ hasText: c.name }).first()).toContainText(usd(-lost))
+  await page.goto('/notifications')
+  await expect(page.getByRole('link', { name: `${c.name} cancelled` })).toBeVisible()
+  await page.goto(`/?to=${fromIndex(now - 1)}&from=${fromIndex(now - 30)}`)
+  await expect(figure(page)).toHaveText(usd(mrrAt(seed.customers, now - 1, prices)))
+})
+
+test('projects are validated, added, edited, found on the timeline and deleted', async ({ page }) => {
+  await page.goto('/projects')
+  await page.getByRole('button', { name: 'Add project' }).click()
+  const d = dialog(page)
+  await d.getByLabel('Project', { exact: true }).fill('Mobile rollout')
+  await d.getByLabel('Due').fill(fromIndex(now - 5))
+  await d.getByRole('button', { name: 'Add project' }).click()
+  await expect(d.getByText('Choose a customer.')).toBeVisible()
+  await expect(d.getByText('The due date must be after the start.')).toBeVisible()
+  await d.getByLabel('Customer').selectOption({ label: 'Lantern Schools' })
+  await d.getByLabel('Start').fill(fromIndex(now - 20))
+  await d.getByLabel('Status').selectOption('Active')
+  await d.getByLabel('Lead').selectOption({ index: 1 })
+  await d.getByLabel('Mona Farid').check()
+  await d.getByRole('button', { name: 'Add project' }).click()
+  await page.getByRole('searchbox').fill('mobile lantern')
+  await expect(rowOf(page, 'Mobile rollout')).toContainText('Late')
+  await expect(rowOf(page, 'Mobile rollout')).toContainText('and 1 more')
+  await rowOf(page, 'Mobile rollout').getByRole('button').click()
+  await d.getByLabel('Status').selectOption('Done')
+  await d.getByRole('button', { name: 'Save project' }).click()
+  await expect(rowOf(page, 'Mobile rollout')).not.toContainText('Late')
+  await page.goto('/projects?view=timeline&status=Done')
+  await page.getByRole('button', { name: /Mobile rollout, Lantern Schools/ }).click()
+  await d.getByRole('button', { name: 'Delete' }).click()
+  await d.getByRole('button', { name: 'Delete project' }).click()
+  await expect(page.getByRole('button', { name: /Mobile rollout/ })).toHaveCount(0)
+})
+
+test('removing a person hands their work to someone else', async ({ page }) => {
+  await page.goto('/team')
+  await page.getByRole('button', { name: 'Add person' }).click()
+  const d = dialog(page)
+  await d.getByLabel('Name').fill('Salma Reda')
+  await d.getByLabel('Email').fill('mona@nexora.example')
+  await d.getByLabel('Role').fill('Account manager')
+  await d.getByRole('button', { name: 'Add person' }).click()
+  await expect(d.getByText('Someone on the team already uses this email.')).toBeVisible()
+  await d.getByLabel('Email').fill('salma@nexora.example')
+  await d.getByRole('button', { name: 'Add person' }).click()
+  const theo = seed.customers.filter((c) => c.owner === 'p2' && isPaying(c)).length
+  await page.getByRole('button', { name: 'Theo Lindqvist' }).click()
+  await d.getByRole('button', { name: 'Remove' }).click()
+  await d.getByLabel('Hand over to').selectOption({ label: 'Salma Reda, account manager' })
+  await d.getByRole('button', { name: 'Remove person' }).click()
+  await expect(page.getByRole('button', { name: 'Theo Lindqvist' })).toHaveCount(0)
+  await page.getByRole('listitem').filter({ hasText: 'Salma Reda' }).getByRole('link').click()
+  await expect(page.getByText(`${theo} customers`)).toBeVisible()
+})
+
+test('notifications can be read, filtered and switched off', async ({ page }) => {
+  await page.goto('/notifications')
+  const items = page.getByRole('main').getByRole('listitem')
+  const all = await items.count()
+  await expect(page.getByText(`${all} unread`, { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: /^Mark as read/ }).first().click()
+  await expect(page.getByText(`${all - 1} unread`, { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Unread', exact: true }).click()
+  await expect(items).toHaveCount(all - 1)
+  await page.getByRole('button', { name: 'Mark all as read' }).click()
+  await expect(page.getByText('Nothing unread here.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Notifications', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'All', exact: true }).click()
+  await page.getByRole('combobox', { name: 'Kind' }).selectOption('workload')
+  const busy = await items.count()
+  expect(busy).toBeGreaterThan(0)
+  await page.getByRole('link', { name: 'Choose what to be told about' }).click()
+  await page.getByLabel('Overloaded people').uncheck()
+  await page.goto('/notifications')
+  await expect(items).toHaveCount(all - busy)
+})
+
+test('prices and the target are checked and change the figures', async ({ page }) => {
+  await page.goto('/settings')
+  await page.getByLabel('Scale').fill('0')
+  await page.getByRole('button', { name: /^Save/ }).click()
+  await expect(page.getByText('Enter a whole number from 1 to 1,000.')).toBeVisible()
+  await page.getByLabel('Scale').fill('50')
+  const higher = mrrAt(seed.customers, now, { ...prices, Scale: 50 })
+  await expect(page.getByText(`These prices make monthly revenue ${usd(higher)}`)).toBeVisible()
+  await page.getByLabel(/target/).fill('70000')
+  await page.getByRole('button', { name: /^Save/ }).click()
+  await page.goto('/')
+  await expect(figure(page)).toHaveText(usd(higher))
+  await expect(page.getByText('Target $70K')).toBeVisible()
+  await page.goto('/settings')
+  await page.getByRole('button', { name: 'Restore demo data' }).click()
+  await dialog(page).getByRole('button', { name: 'Restore' }).click()
+  await expect(page.getByLabel('Scale')).toHaveValue(String(prices.Scale))
+})
+
+test('the theme can be switched and is remembered', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.getByRole('button', { name: 'Use dark theme' }).click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.goto('/settings')
+  await page.getByRole('radio', { name: 'Same as this device' }).check()
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+})
+
+test('a report downloads as a file with the same figures', async ({ page }) => {
+  await page.goto('/reports?last=365')
+  const wait = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Download CSV' }).click()
+  const file = await wait
+  expect(file.suggestedFilename()).toBe(`nexora-revenue-${fromIndex(now - 364)}-to-${today()}.csv`)
+  const lines = readFileSync((await file.path())!, 'utf8').replace('\uFEFF', '').split('\r\n')
+  expect(lines[0]).toBe('Period,Start,New,Expansion,Contraction,Churn,End,Customers')
+  const total = lines.at(-1)!.split(',')
+  expect(Number(total[6])).toBe(mrr)
+  expect(total.slice(1, 6).reduce((n, v) => n + Number(v), 0)).toBe(mrr)
+})
+
+test('saved data survives a week away and damaged data', async ({ page }) => {
+  await page.goto('/settings')
+  await page.getByLabel('Name').fill('Blue Team')
+  await page.getByRole('button', { name: /^Save/ }).click()
+  await page.clock.setFixedTime(new Date(Date.now() + 7 * 86400_000))
+  await page.goto('/')
+  await expect(figure(page)).toHaveText(usd(mrr))
+  await expect(page.getByText(`since ${sayShort(now - 83)}`).first()).toBeVisible()
+  await page.goto('/settings')
+  await expect(page.getByLabel('Name')).toHaveValue('Blue Team')
+  for (const bad of ['{"state":{"data":{"customers":[1]}},"version":1}', 'not json']) {
+    await page.evaluate((v) => localStorage.setItem('nexora:workspace', v), bad)
+    await page.goto('/')
+    await expect(figure(page)).toHaveText(usd(mrr))
+  }
+})

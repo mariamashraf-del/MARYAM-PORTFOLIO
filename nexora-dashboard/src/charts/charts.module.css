@@ -1,0 +1,41 @@
+.plot { position: relative; width: 100%; }
+.plot svg { display: block; overflow: visible; touch-action: pan-y; }
+.plot svg:focus-visible { outline-offset: 6px; }
+.grid { stroke: var(--line); }
+.zero { stroke: var(--axis); }
+.tick { fill: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.target { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.cross { stroke: var(--axis); }
+.dot { stroke: var(--page); stroke-width: 2; }
+.tip { position: absolute; z-index: 5; top: 0; min-width: 10rem; padding: 0.6rem 0.8rem; border: 1px solid var(--axis); background: var(--page); box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.14); font-size: 0.95rem; pointer-events: none; white-space: nowrap; }
+.tip > p { margin-bottom: 0.25rem; color: var(--soft); }
+.tip li { display: flex; align-items: center; gap: 0.5rem; }
+.tip strong { margin-left: auto; padding-left: 1.25rem; font-variant-numeric: tabular-nums; }
+.tip i { width: 0.9rem; height: 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; color: var(--soft); }
+.legend li { display: flex; align-items: center; gap: 0.45rem; }
+.legend i { width: 0.75rem; height: 0.75rem; }
+.legend i[data-line] { width: 1rem; height: 3px; }
+.bars { display: grid; gap: 0.85rem; }
+.bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; }
+.bars strong { font-variant-numeric: tabular-nums; font-weight: 600; }
+.bars div { grid-column: 1 / -1; height: 0.75rem; background: var(--tint); }
+.bars div span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--s1); }
+.frame { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.35rem 1.5rem; margin-bottom: 1rem; }
+.head > div { flex: 1 1 11rem; }
+.head p { color: var(--soft); }
+.toggle { min-height: 2.25rem; padding-inline: 0.75rem; border: 1px solid var(--control); font-size: 0.95rem; }
+.toggle:hover { background: var(--tint); }
+.scroll { max-height: 21rem; overflow: auto; }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table th, .table td { padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.table th:first-child, .table td:first-child { text-align: left; }
+.table thead th { position: sticky; top: 0; background: var(--page); color: var(--soft); font-weight: 500; }
+.table tbody th { font-weight: 400; }
+.cohorts { width: 100%; border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; }
+.cohorts th { padding: 0.3rem 0.6rem 0.3rem 0; font-weight: 400; text-align: left; white-space: nowrap; }
+.cohorts thead th { color: var(--soft); text-align: center; }
+.cohorts thead th:first-child { text-align: left; }
+.cohorts td { height: 2.1rem; min-width: 3.4rem; text-align: center; }
+.cohorts small { color: var(--soft); font-size: 0.9rem; }

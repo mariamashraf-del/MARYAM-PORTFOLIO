@@ -1,0 +1,27 @@
+.bar { padding: 1.25rem var(--gutter) 0.75rem; background: var(--tint); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1rem; }
+.top h1 { margin-right: 0.75rem; }
+.presets { display: flex; border: 1px solid var(--control); background: var(--page); }
+.presets button { min-height: 2.6rem; padding-inline: 0.9rem; white-space: nowrap; }
+.presets button + button { border-left: 1px solid var(--line); }
+.presets button:hover { background: var(--tint); }
+.presets button[aria-pressed='true'] { background: var(--ink); color: var(--page); }
+.filters { display: flex; gap: 0.6rem; }
+.filters select { width: auto; }
+.label { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ribbon { position: relative; height: 84px; }
+.ribbon svg { display: block; touch-action: pan-y; cursor: crosshair; user-select: none; }
+.window { cursor: grab; }
+.window:active { cursor: grabbing; }
+.year { fill: var(--soft); font-size: 13px; }
+.handle { position: absolute; top: 0; width: 28px; height: 62px; margin-left: -14px; cursor: ew-resize; touch-action: none; }
+.handle::before { content: ''; position: absolute; inset-block: 0; left: 12px; width: 4px; background: var(--fill); }
+.handle::after { content: ''; position: absolute; top: 20px; left: 8px; width: 12px; height: 22px; background: var(--fill); }
+@media (max-width: 767px) {
+  .top h1 { flex-basis: 100%; }
+  .presets { width: 100%; }
+  .presets button { flex: 1; padding-inline: 0.25rem; }
+  .filters { width: 100%; }
+  .filters select { flex: 1; min-width: 0; }
+  .label { margin-left: 0; }
+}

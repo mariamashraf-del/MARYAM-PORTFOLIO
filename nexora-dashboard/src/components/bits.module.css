@@ -1,0 +1,11 @@
+.delta { color: var(--soft); }
+.delta b { display: inline-flex; align-items: center; gap: 0.15rem; font-weight: 600; }
+.delta [data-tone='good'], .tag[data-tone='good'] svg { color: var(--good); }
+.delta [data-tone='bad'], .tag[data-tone='bad'] { color: var(--bad); }
+.tag { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.tag[data-tone='warn'] { color: var(--warn); }
+.tag[data-tone='flat'] { color: var(--soft); }
+.tag[data-tone='info'] svg { color: var(--fill); }
+.meter { width: 100%; min-width: 4rem; height: 0.5rem; background: color-mix(in oklab, var(--s1) 18%, var(--page)); }
+.meter span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--s1); }
+.meter[data-over='true'] span { border-radius: 0; background: var(--m-churn); }

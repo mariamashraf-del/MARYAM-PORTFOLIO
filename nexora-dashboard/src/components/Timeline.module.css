@@ -1,0 +1,17 @@
+.none { padding-block: 2rem; color: var(--soft); }
+.scroll { margin-top: 1.5rem; overflow-x: auto; }
+.chart { position: relative; }
+.months { position: relative; height: 1.9rem; border-bottom: 1px solid var(--axis); color: var(--soft); }
+.months span { position: absolute; padding-left: 0.4rem; white-space: nowrap; }
+.chart ul { position: relative; padding-block: 2rem 0.5rem; }
+.chart button { position: relative; display: block; width: 100%; height: 3.5rem; }
+.chart button:hover .label { text-decoration: underline; }
+.label { position: absolute; z-index: 1; padding-inline: 0 0.4rem; background: var(--page); top: 0.35rem; font-weight: 550; white-space: nowrap; }
+.label small { margin-left: 0.6rem; color: var(--soft); font-size: 0.95rem; font-weight: 400; }
+.bar { position: absolute; top: 2.05rem; height: 0.65rem; background: color-mix(in oklab, var(--s1) 26%, var(--page)); }
+.bar i { display: block; height: 100%; background: var(--s1); }
+.bar[data-status='Done'], .bar[data-status='Paused'] { background: var(--line); }
+.bar[data-status='Done'] i, .bar[data-status='Paused'] i { background: var(--axis); }
+.grid { position: absolute; inset-block: 0; width: 1px; background: var(--line); }
+.now { position: absolute; inset-block: 0; width: 2px; background: var(--ink); }
+.now span { position: absolute; top: 0.2rem; left: 0.5rem; font-weight: 600; }

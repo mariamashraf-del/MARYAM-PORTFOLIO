@@ -1,0 +1,15 @@
+.none { color: var(--soft); }
+.moves li, .alerts li { display: flex; gap: 0.75rem; padding-block: 0.65rem; border-top: 1px solid var(--line); }
+.moves div, .alerts div { flex: 1; min-width: 0; }
+.moves a, .alerts a { color: inherit; font-weight: 550; text-decoration: none; }
+.moves a:hover, .alerts a:hover { text-decoration: underline; }
+.moves p, .alerts p { color: var(--soft); font-size: 0.95rem; }
+.moves i { width: 0.75rem; height: 0.75rem; margin-top: 0.35rem; flex: none; }
+.moves strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.alerts svg { flex: none; margin-top: 0.1rem; }
+.alerts [data-tone='good'] { color: var(--good); }
+.alerts [data-tone='warn'] { color: var(--warn); }
+.alerts [data-tone='bad'] { color: var(--bad); }
+.alerts [data-tone='info'] { color: var(--fill); }
+.alerts li[data-unread] { background: linear-gradient(var(--fill), var(--fill)) left / 3px 100% no-repeat; padding-left: 1rem; }
+.alerts li[data-unread] a { font-weight: 650; }

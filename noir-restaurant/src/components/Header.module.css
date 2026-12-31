@@ -1,0 +1,16 @@
+.header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 4.5rem; padding-inline: var(--edge); background: var(--ground); }
+.logo { font: 700 1.9rem/1 var(--display); letter-spacing: -0.03em; padding-block: 0.4rem; }
+.toggle { display: none; min-height: 2.75rem; padding-left: 1rem; }
+.nav { display: flex; align-items: center; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
+.nav a { padding-block: 0.6rem; }
+.nav a:hover, .nav a:global(.active) { color: var(--lamp); }
+.nav .reserve { padding-inline: 1.25rem; box-shadow: inset 0 0 0 1px var(--lamp); color: var(--lamp); }
+.nav .reserve:hover, .nav .reserve:global(.active) { background: var(--lamp); color: #1c1206; }
+@media (max-width: 799px) {
+  .header { height: 4rem; }
+  .toggle { display: block; }
+  .nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem var(--edge) 1.75rem; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .nav[data-open] { display: flex; }
+  .nav a { padding-block: 0.85rem; font: 500 2rem/1.1 var(--display); border-bottom: 1px solid var(--line); }
+  .nav .reserve { margin-top: 1.25rem; border: 0; font: 600 1.0625rem/1.4 var(--text); text-align: center; }
+}

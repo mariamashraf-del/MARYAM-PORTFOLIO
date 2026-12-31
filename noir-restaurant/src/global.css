@@ -1,0 +1,64 @@
+:root {
+  --ground: #10191e;
+  --raised: #1b282f;
+  --line: #3a4a52;
+  --bone: #ece4d6;
+  --dim: #a7b0b0;
+  --lamp: #f0b46a;
+  --wine: #64191f;
+  --alert: #ffab9b;
+  --display: 'Bodoni Moda Variable', 'Bodoni 72', 'Didot', serif;
+  --text: 'Schibsted Grotesk Variable', 'Helvetica Neue', sans-serif;
+  --edge: clamp(1.25rem, 3.5vw, 3.5rem);
+  --space: clamp(4.5rem, 10vw, 9rem);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--ground); color: var(--bone); font: 400 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font: 500 1rem/1.05 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { padding: 0; background: none; border: 0; cursor: pointer; }
+main:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; }
+.skip { position: fixed; top: -6rem; left: 1rem; z-index: 90; padding: 0.8rem 1.2rem; background: var(--bone); color: var(--ground); }
+.skip:focus { top: 1rem; }
+
+.display-xl { font-size: clamp(3.2rem, 10.5vw, 10.5rem); line-height: 0.9; letter-spacing: -0.035em; }
+.display-l { font-size: clamp(2.4rem, 5.6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.025em; }
+.display-m { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+.dim { color: var(--dim); }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.7rem 1.75rem; background: var(--lamp); color: #1c1206; font-weight: 600; transition: background-color 0.2s; }
+.button:hover { background: #ffd097; }
+.button.quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.button.quiet:hover { background: var(--bone); color: var(--ground); }
+.text-link { display: inline-block; padding-block: 0.65rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.4em; }
+.text-link:hover { color: var(--lamp); }
+
+.field { display: grid; gap: 0.4rem; min-width: 0; align-content: start; }
+.field input, .field select, .field textarea { width: 100%; min-height: 3.1rem; padding: 0.65rem 0.8rem; background: var(--ground); border: 1px solid #72828a; border-radius: 0; }
+.field textarea { resize: vertical; }
+.field [aria-invalid='true'] { border-color: var(--alert); }
+.problem { color: var(--alert); font-size: 0.975rem; }
+
+/* Light through a blind: ten slats that open downwards. */
+@property --slat { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
+.blinds { --slat: 10%; -webkit-mask-image: repeating-linear-gradient(#000 0 var(--slat), transparent var(--slat) 10%); mask-image: repeating-linear-gradient(#000 0 var(--slat), transparent var(--slat) 10%); animation: blinds 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.blinds.slow { animation-duration: 1.8s; }
+@keyframes blinds { from { --slat: 0%; } }
+
+dialog { color: inherit; border: 0; }
+dialog::backdrop { background: rgb(5 9 11 / 0.8); }
+body:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 799px) { body { padding-bottom: 4rem; } }

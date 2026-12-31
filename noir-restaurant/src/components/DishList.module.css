@@ -1,0 +1,18 @@
+.list li { border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list button { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; width: 100%; padding-block: 1.1rem; text-align: left; transition: color 0.2s; }
+.name { font: 500 clamp(1.55rem, 2.7vw, 2.5rem)/1.08 var(--display); letter-spacing: -0.02em; }
+.price { align-self: baseline; font-variant-numeric: tabular-nums; }
+.short { grid-column: 1; margin-top: 0.35rem; color: var(--dim); }
+.short em { margin-left: 0.75rem; font-style: normal; color: #a9c39a; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.thumb { display: none; }
+@media (min-width: 800px) { .list [data-active], .list button:hover { color: var(--lamp); } }
+@media (max-width: 799px) {
+  .list button { grid-template: auto 1fr / 5.5rem 1fr auto; column-gap: 1rem; align-items: start; }
+  .thumb { display: block; grid-column: 1; grid-row: 1 / span 2; width: 5.5rem; height: 5.5rem; object-fit: cover; }
+  .name { grid-column: 2; font-size: 1.4rem; }
+  .price { grid-column: 3; }
+  .short { grid-column: 2 / -1; font-size: 0.975rem; }
+  .short em { display: block; margin: 0; }
+}

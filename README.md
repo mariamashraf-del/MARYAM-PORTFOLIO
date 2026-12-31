@@ -6,7 +6,7 @@ and README, and can be run, edited and deployed alone. No code is shared between
 | Project | Type | Status |
 |---|---|---|
 | [lune-fashion](./lune-fashion) | Fashion brand website | Complete |
-| noir-restaurant | Restaurant website | Planned |
+| [noir-restaurant](./noir-restaurant) | Restaurant website with menu and reservations | Complete |
 | velora-ecommerce | Online store | Planned |
 | clinova-booking | Clinic booking system | Planned |
 | nexora-dashboard | SaaS analytics dashboard | Planned |

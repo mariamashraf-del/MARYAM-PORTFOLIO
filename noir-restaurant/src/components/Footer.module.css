@@ -1,0 +1,10 @@
+.footer { padding: clamp(3rem, 6vw, 5rem) var(--edge) 2rem; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 1.2fr 1.3fr 1fr; gap: 2.5rem var(--edge); }
+.footer address { font-style: normal; line-height: 2; }
+.footer a:hover { color: var(--lamp); text-decoration: underline; text-underline-offset: 0.35em; }
+.footer dl div { display: flex; justify-content: space-between; gap: 1rem; max-width: 23rem; line-height: 2; }
+.footer dd { color: var(--dim); }
+.footer nav { display: grid; justify-items: start; }
+.footer nav a { padding-block: 0.35rem; }
+.end { margin-top: 3.5rem; color: var(--dim); font-size: 0.9rem; }
+@media (max-width: 799px) { .row { grid-template-columns: 1fr; } }

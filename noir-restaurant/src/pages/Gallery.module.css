@@ -1,0 +1,27 @@
+.page { padding: clamp(1.5rem, 4vw, 3.5rem) var(--edge) var(--space); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.head > div { display: flex; gap: 1.6rem; }
+.head button { min-height: 2.75rem; color: var(--dim); border-bottom: 2px solid transparent; }
+.head button:hover { color: var(--bone); }
+.head [aria-pressed='true'] { color: var(--lamp); border-color: var(--lamp); }
+.wall { columns: 3; column-gap: 0.75rem; }
+.wall li { break-inside: avoid; margin-bottom: 0.75rem; }
+.wall button { position: relative; display: block; width: 100%; }
+.wall img { width: 100%; }
+.wall span { position: absolute; left: 0; bottom: 0; padding: 0.6rem 1rem; background: var(--ground); opacity: 0; transition: opacity 0.2s; text-align: left; }
+.wall button:hover span, .wall button:focus-visible span { opacity: 1; }
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; background: var(--ground); }
+.lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.lightbox img { width: 100%; height: 100%; object-fit: contain; }
+.bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem var(--edge); }
+.bar p { margin-right: auto; }
+.bar p span { display: block; font-size: 0.9rem; color: var(--dim); }
+.bar button { min-height: 3rem; padding-inline: 1rem; box-shadow: inset 0 0 0 1px #72828a; }
+.bar button:hover { background: var(--bone); color: var(--ground); }
+@media (max-width: 799px) {
+  .wall { columns: 2; }
+  .wall span { display: none; }
+  .bar { flex-wrap: wrap; }
+  .bar p { width: 100%; }
+  .bar button { flex: 1; }
+}

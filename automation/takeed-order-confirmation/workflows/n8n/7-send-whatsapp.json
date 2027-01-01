@@ -1,0 +1,281 @@
+{
+  "id": "takeedWhatsApp01",
+  "name": "Takeed 7. Send a WhatsApp message",
+  "active": true,
+  "nodes": [
+    {
+      "id": "about-sending",
+      "name": "About sending",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -88,
+        -378
+      ],
+      "parameters": {
+        "content": "## Send a WhatsApp message\nAll texts are in `logic/messages.js`. Within 24 hours of the customer's last message this sends free text and buttons. Later it uses an approved template.\n\nEach message is reserved in the database first, so a retry never sends it twice.",
+        "width": 900,
+        "height": 220,
+        "color": 7
+      }
+    },
+    {
+      "id": "start",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "write-the-message",
+      "name": "Write the message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// From logic/messages.js. Edit it there, then run: npm run build:workflows\n// Every word a customer receives. The AI never writes to customers, so it can't promise anything.\n// Messages marked \"template\" can start a conversation. WhatsApp must approve their texts first; docs/SETUP.md lists them.\n\nconst BUTTONS = { confirm: { ar: 'تأكيد الطلب', en: 'Confirm order' }, edit_address: { ar: 'تعديل العنوان', en: 'Change address' }, cancel: { ar: 'إلغاء الطلب', en: 'Cancel order' } }\nconst ALL = ['confirm', 'edit_address', 'cancel']\nconst PARTS = {\n  ar: { city: 'المحافظة', area: 'المنطقة', street: 'اسم الشارع', building: 'رقم العمارة أو علامة مميزة' },\n  en: { city: 'city', area: 'area', street: 'street name', building: 'building number or a landmark' },\n}\n\nconst MESSAGES = {\n  ask_confirm: {\n    template: true, buttons: ALL, params: ['name', 'order', 'shop', 'total', 'address'],\n    ar: 'أهلًا {name}، وصلنا طلبك {order} من {shop}.\\nالمبلغ عند الاستلام: {total}\\nالعنوان: {address}\\nنأكد الطلب؟',\n    en: 'Hi {name}, we have your order {order} from {shop}.\\nTo pay on delivery: {total}\\nAddress: {address}\\nShall we send it?',\n  },\n  remind: {\n    template: true, buttons: ALL, params: ['name', 'order', 'total'],\n    ar: 'أهلًا {name}، طلبك {order} بمبلغ {total} لسه مستني تأكيدك قبل ما نشحنه. نأكده؟',\n    en: 'Hi {name}, your order {order} for {total} is waiting for your yes before we send it. Shall we?',\n  },\n  auto_confirmed: {\n    template: true, buttons: ['edit_address', 'cancel'], params: ['name', 'order', 'total', 'address'],\n    ar: 'أهلًا {name}، طلبك {order} بيتجهز للشحن.\\nالمبلغ عند الاستلام: {total}\\nالعنوان: {address}\\nلو في حاجة محتاجة تتغير، بلغنا هنا.',\n    en: 'Hi {name}, your order {order} is being packed.\\nTo pay on delivery: {total}\\nAddress: {address}\\nIf something needs to change, tell us here.',\n  },\n  confirmed: { template: true, params: ['order', 'total'], ar: 'تمام، طلبك {order} اتأكد وهيتشحن. المبلغ عند الاستلام: {total}.', en: 'Done. Your order {order} is confirmed and on its way to the courier. To pay on delivery: {total}.' },\n  cancelled: { template: true, params: ['order'], ar: 'لغينا طلبك {order}، ومش مطلوب منك أي حاجة. نتشرف بيك في أي وقت.', en: 'Your order {order} is cancelled and there is nothing to pay. You’re welcome back any time.' },\n  confirmed_for: { ar: 'تمام، طلبك {order} متأكد وهيوصلك يوم {day}.', en: 'Done. Your order {order} will arrive on {day}.' },\n  ask_address: { ar: 'تمام. ناقصنا {missing} عشان المندوب يوصلك. ممكن تكتبها هنا؟', en: 'Thanks. To find you, the courier still needs the {missing}. Could you write it here?' },\n  ask_new_address: { ar: 'اكتب العنوان الجديد هنا: المنطقة، الشارع، رقم العمارة، وأي علامة مميزة.', en: 'Write the new address here: area, street, building number and any landmark.' },\n  check_address: { buttons: ALL, ar: 'العنوان بقى: {address}\\nنأكد الطلب على كده؟', en: 'The address is now: {address}\\nShall we send it there?' },\n  ask_day: { ar: 'مفيش مشكلة. تحب الطلب يوصلك يوم إيه؟', en: 'No problem. Which day should it arrive?' },\n  clarify: { buttons: ALL, ar: 'معلش، مش متأكدين إننا فهمنا. اختار من هنا:', en: 'Sorry, we’re not sure we understood. Please choose:' },\n  text_only: { buttons: ALL, ar: 'معلش، مش بنقدر نفتح الصور أو الرسايل الصوتية هنا. ممكن تكتب، أو تختار من هنا:', en: 'Sorry, we can’t open photos or voice notes here. Please write, or choose:' },\n  being_checked: { ar: 'وصلتنا رسالتك. حد من فريقنا هيراجع طلبك {order} ويرد عليك.', en: 'We have your message. Someone from our team will look at order {order} and get back to you.' },\n  already_shipped: { ar: 'طلبك {order} خرج مع المندوب. رقم الشحنة: {tracking}.', en: 'Your order {order} is already with the courier. Tracking number: {tracking}.' },\n  order_closed: { ar: 'طلبك {order} مقفول عندنا. لو محتاج حاجة، كلم خدمة العملاء: {support}.', en: 'Your order {order} is closed. If you need anything, call us: {support}.' },\n}\n\nfunction addressLine(order) {\n  const a = order.address ?? {}\n  const parts = [a.building, a.street, a.floor, a.landmark, a.area, a.city].filter(Boolean)\n  return a.street ? parts.join('، ') : order.address_text\n}\n\n/** Builds the text and the WhatsApp Cloud API request for one message. */\nfunction buildMessage(key, c) {\n  const { order, customer, settings } = c\n  const m = MESSAGES[key]\n  if (!m) throw new Error(`There is no message called ${key}`)\n  const lang = customer.language === 'en' ? 'en' : 'ar'\n  const values = {\n    name: customer.name.split(/\\s+/)[0], order: order.shop_order_id, shop: settings.shop_name[lang], support: settings.support_phone, tracking: order.tracking ?? '',\n    total: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(order.total)} ${lang === 'ar' ? (settings.currency_ar[order.currency] ?? order.currency) : order.currency}`,\n    address: addressLine(order), missing: order.address_missing.map((p) => PARTS[lang][p]).join(lang === 'ar' ? ' و' : ' and the '),\n    day: order.deliver_on ? new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${order.deliver_on}T12:00:00Z`)) : '',\n  }\n  const fill = (t) => t.replace(/\\{(\\w+)\\}/g, (_, k) => values[k])\n  const text = fill(m[lang])\n  const payload = (b) => `${b}:${order.id}`\n  const to = customer.phone.slice(1)\n  const base = { messaging_product: 'whatsapp', recipient_type: 'individual', to }\n\n  // Outside 24 hours from the customer's last message, WhatsApp only accepts approved templates.\n  if (!customer.window_open) {\n    if (!m.template) return { text, request: null, problem: `\"${key}\" can’t be sent: the customer last wrote more than 24 hours ago.` }\n    return {\n      text,\n      request: { ...base, type: 'template', template: { name: `takeed_${key}`, language: { code: lang }, components: [\n        // Template values may not contain line breaks.\n        { type: 'body', parameters: m.params.map((p) => ({ type: 'text', text: String(values[p]).replace(/\\s+/g, ' ') })) },\n        ...(m.buttons ?? []).map((b, i) => ({ type: 'button', sub_type: 'quick_reply', index: String(i), parameters: [{ type: 'payload', payload: payload(b) }] })),\n      ] } },\n    }\n  }\n  if (m.buttons) return { text, request: { ...base, type: 'interactive', interactive: { type: 'button', body: { text }, action: { buttons: m.buttons.map((b) => ({ type: 'reply', reply: { id: payload(b), title: BUTTONS[b][lang] } })) } } } }\n  return { text, request: { ...base, type: 'text', text: { body: text, preview_url: false } } }\n}\n\nconst { c } = $input.first().json\nconst m = buildMessage(c.decision.say, c)\nif (!m.request) throw new Error(m.problem)\nreturn [{ json: { to: c.customer.phone, order_id: c.order.id, key: c.decision.say, body: m.text, dedupe: `${c.decision.event_id}:${c.decision.say}`, request: m.request, url: `${c.settings.whatsapp_url}/${c.settings.whatsapp_phone_id}/messages` } }]"
+      }
+    },
+    {
+      "id": "reserve-it",
+      "name": "Reserve it",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.queue_message($1::jsonb) as m",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "still-to-send-",
+      "name": "Still to send?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.m.send }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "send",
+      "name": "Send",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -90
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.m.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.m.request) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "takeedWhatsApp01",
+          "name": "Takeed WhatsApp"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "check-the-answer",
+      "name": "Check the answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -90
+      ],
+      "parameters": {
+        "jsCode": "const a = $input.first().json\nconst id = a.body?.messages?.[0]?.id\nif (!id) throw new Error(`WhatsApp did not take the message: ${a.body?.error?.message ?? a.error?.message ?? 'status ' + a.statusCode}`)\nreturn [{ json: { message_id: $('Reserve it').first().json.m.message_id, wa_id: id } }]"
+      }
+    },
+    {
+      "id": "save-its-number",
+      "name": "Save its number",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1320,
+        -90
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.message_sent($1::bigint, $2::text)",
+        "options": {
+          "queryReplacement": "={{ [$json.message_id, $json.wa_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "already-sent",
+      "name": "Already sent",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        108
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Write the message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the message": {
+      "main": [
+        [
+          {
+            "node": "Reserve it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve it": {
+      "main": [
+        [
+          {
+            "node": "Still to send?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still to send?": {
+      "main": [
+        [
+          {
+            "node": "Send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Already sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send": {
+      "main": [
+        [
+          {
+            "node": "Check the answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the answer": {
+      "main": [
+        [
+          {
+            "node": "Save its number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "errorWorkflow": "takeedErrors0001"
+  },
+  "tags": []
+}

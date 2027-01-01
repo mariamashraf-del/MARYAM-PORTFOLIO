@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Takeed sandbox</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="sandbox.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand"><b lang="ar">تأكيد</b>Sandbox</span>
+      <p>Everything here is simulated: the shop, WhatsApp, the courier and the reader. Place an order, then answer as the customer.</p>
+      <a href="http://localhost:8090" target="takeed-office">Open the office</a>
+    </header>
+    <main>
+      <section aria-labelledby="shop">
+        <h2 id="shop">1. Order from the shop</h2>
+        <div class="stories" id="stories"></div>
+        <form id="order">
+          <label>Name<input name="name" dir="auto" required maxlength="80" /></label>
+          <label>Mobile<input name="phone" inputmode="tel" required /></label>
+          <label class="wide">Address<input name="line" dir="auto" required maxlength="300" /></label>
+          <label>Area<input name="area" dir="auto" /></label>
+          <label>City<input name="city" dir="auto" /></label>
+          <label>Total in EGP<input name="total" type="number" min="1" required /></label>
+          <label>Payment<select name="payment_method"><option value="cod">Cash on delivery</option><option value="prepaid">Paid online</option></select></label>
+          <p class="error wide" id="problem" role="alert" hidden></p>
+          <button class="button main wide">Place the order</button>
+        </form>
+      </section>
+      <section aria-labelledby="phone">
+        <h2 id="phone">2. Answer as the customer</h2>
+        <div class="phone">
+          <select id="who" aria-label="Customer"></select>
+          <div id="chat" role="log" aria-label="Messages"></div>
+          <form id="write" style="display:flex"><input name="text" aria-label="Message" placeholder="اكتب رسالة" dir="auto" autocomplete="off" /><button class="button main">Send</button><button class="button" type="button" id="voice" aria-label="Send a voice note">🎤</button></form>
+        </div>
+      </section>
+      <section>
+        <h2>3. Deliver the parcel</h2>
+        <ul class="parcels" id="parcels"></ul>
+        <h2>Cause a problem</h2>
+        <div class="faults">
+          <label>Reader<select data-fault="ai"><option value="ok">Works</option><option value="down">Is down</option><option value="nonsense">Answers nonsense</option><option value="invents">Invents an address</option></select></label>
+          <label>WhatsApp<select data-fault="whatsapp"><option value="ok">Works</option><option value="down">Is down</option><option value="undelivered">Can’t deliver</option></select></label>
+          <label>Courier<select data-fault="courier"><option value="ok">Works</option><option value="down">Is down</option><option value="refuses">Refuses the area</option></select></label>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

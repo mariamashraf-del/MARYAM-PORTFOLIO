@@ -1,0 +1,114 @@
+# The whole demo. Only the hub needs to be public in production; see docs/SETUP.md.
+name: takeed
+
+x-restart: &restart
+  restart: unless-stopped
+  logging: { options: { max-size: 10m, max-file: "3" } }
+
+services:
+  postgres:
+    <<: *restart
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: takeed
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the setup step in the README first}
+      FLOW_DB_PASSWORD: ${FLOW_DB_PASSWORD}
+      HUB_DB_PASSWORD: ${HUB_DB_PASSWORD}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "n8n", "-d", "n8n", "-h", "127.0.0.1"], interval: 2s, retries: 60 }
+
+  n8n-import: &n8n
+    image: n8nio/n8n:2.49.9
+    environment: &n8n-env
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: n8n
+      DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_PUBLIC_API_DISABLED: "true"
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+      N8N_SECURE_COOKIE: "false"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "168"
+      FLOW_DB_PASSWORD: ${FLOW_DB_PASSWORD}
+      FLOW_KEY: ${FLOW_KEY}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN}
+      AI_KEY: ${AI_KEY}
+      COURIER_KEY: ${COURIER_KEY}
+    entrypoint: ["/bin/sh", "/import.sh"]
+    volumes:
+      - ./workflows/n8n:/workflows:ro
+      - ./workflows/import.sh:/import.sh:ro
+    depends_on: { postgres: { condition: service_healthy } }
+
+  n8n:
+    <<: *restart
+    image: n8nio/n8n:2.49.9
+    environment:
+      <<: *n8n-env
+      FLOW_DB_PASSWORD: ""
+      FLOW_KEY: ""
+      WHATSAPP_TOKEN: ""
+      AI_KEY: ""
+      COURIER_KEY: ""
+    ports: ["127.0.0.1:5678:5678"]
+    depends_on:
+      n8n-import: { condition: service_completed_successfully }
+      hub: { condition: service_healthy }
+    healthcheck: { test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5678/healthz/readiness || exit 1"], interval: 3s, retries: 60 }
+
+  hub:
+    <<: *restart
+    build: .
+    image: takeed-services
+    environment:
+      DATABASE_URL: postgres://takeed_hub:${HUB_DB_PASSWORD}@postgres:5432/takeed
+      OFFICE_PASSWORD: ${OFFICE_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET}
+      FLOW_KEY: ${FLOW_KEY}
+      SHOP_SECRET: ${SHOP_SECRET}
+      SHOP_NAME_AR: ${SHOP_NAME_AR}
+      SHOP_NAME_EN: ${SHOP_NAME_EN}
+      SUPPORT_PHONE: ${SUPPORT_PHONE}
+      TIME_ZONE: ${TIME_ZONE}
+      WHATSAPP_URL: ${WHATSAPP_URL}
+      WHATSAPP_PHONE_ID: ${WHATSAPP_PHONE_ID}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN}
+      AI_URL: ${AI_URL}
+      AI_MODEL: ${AI_MODEL}
+      COURIER_URL: ${COURIER_URL}
+      COURIER_SECRET: ${COURIER_SECRET}
+      HIGH_VALUE: ${HIGH_VALUE}
+      REMIND_AFTER_MINUTES: ${REMIND_AFTER_MINUTES}
+      RETRY_SECONDS: ${RETRY_SECONDS}
+      KEEP_DAYS: ${KEEP_DAYS}
+    ports: ["127.0.0.1:8090:8090"]
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/health"], interval: 3s, retries: 20 }
+
+  sandbox:
+    <<: *restart
+    build: .
+    image: takeed-services
+    command: ["node", "services/sandbox/main.ts"]
+    environment:
+      SHOP_SECRET: ${SHOP_SECRET}
+      WHATSAPP_PHONE_ID: ${WHATSAPP_PHONE_ID}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET}
+      COURIER_KEY: ${COURIER_KEY}
+      COURIER_SECRET: ${COURIER_SECRET}
+    ports: ["127.0.0.1:8091:8091"]
+    depends_on: { hub: { condition: service_healthy } }
+
+volumes:
+  data:

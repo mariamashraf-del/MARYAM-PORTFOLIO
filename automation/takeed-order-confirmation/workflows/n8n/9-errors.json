@@ -1,0 +1,80 @@
+{
+  "id": "takeedErrors0001",
+  "name": "Takeed 9. Record errors",
+  "active": true,
+  "nodes": [
+    {
+      "id": "about-errors",
+      "name": "About errors",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -88,
+        -288
+      ],
+      "parameters": {
+        "content": "## Record errors\nn8n starts this when any other flow stops. The office page shows what it saves.",
+        "width": 640,
+        "height": 160,
+        "color": 7
+      }
+    },
+    {
+      "id": "when-a-flow-fails",
+      "name": "When a flow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "save-the-error",
+      "name": "Save the error",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.record_error($1::jsonb)",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify({ workflow: $json.workflow?.name, node: $json.execution?.lastNodeExecuted, message: $json.execution?.error?.message ?? $json.trigger?.error?.message })] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    }
+  ],
+  "connections": {
+    "When a flow fails": {
+      "main": [
+        [
+          {
+            "node": "Save the error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  },
+  "tags": []
+}

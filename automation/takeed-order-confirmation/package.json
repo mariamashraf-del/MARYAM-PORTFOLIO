@@ -1,0 +1,25 @@
+{
+  "name": "takeed-order-confirmation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Confirms cash-on-delivery orders on WhatsApp before they ship.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build:workflows": "node workflows/build.mjs",
+    "check": "tsc --noEmit && node workflows/build.mjs --check",
+    "test": "node --test tests/unit/*.test.ts",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.ts",
+    "eval": "node eval/run.ts"
+  },
+  "dependencies": {
+    "pg": "^8.16.3",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "^5.9.0"
+  }
+}

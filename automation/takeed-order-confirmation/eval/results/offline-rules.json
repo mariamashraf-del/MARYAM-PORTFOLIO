@@ -1,0 +1,171 @@
+{
+  "model": "offline-rules",
+  "messages": 60,
+  "intent": {
+    "right": 39,
+    "of": 60,
+    "percent": 65
+  },
+  "address_parts": {
+    "right": 12,
+    "of": 20,
+    "percent": 60
+  },
+  "days": {
+    "right": 7,
+    "of": 10,
+    "percent": 70
+  },
+  "unusable_answers": 0,
+  "wrongly_confirmed_or_cancelled": 0,
+  "median_ms": 6,
+  "mistakes": [
+    {
+      "text": "تماااام 👍",
+      "expected": "confirm",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "👍",
+      "expected": "confirm",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "موافقه",
+      "expected": "confirm",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "مظبوط كده",
+      "expected": "confirm",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "اكيد عايزاه",
+      "expected": "confirm",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "معلش جبته من مكان تاني",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "لا شكرا",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "msh 3ayez el order 5alas",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "غيرت رأيي",
+      "expected": "cancel",
+      "got": "change_order",
+      "confidence": 0.8,
+      "acted_on": true
+    },
+    {
+      "text": "انا مطلبتش حاجه",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "share3 el nasr 3omara 7 maadi",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "Building 9, Road 233, Degla, Maadi",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "عايزة اغير العنوان",
+      "expected": "change_address",
+      "got": "change_order",
+      "confidence": 0.8,
+      "acted_on": true
+    },
+    {
+      "text": "فيلا 21 الحي الخامس الشيخ زايد",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "ينفع يوصل الخميس؟",
+      "expected": "postpone",
+      "got": "question",
+      "confidence": 0.8,
+      "acted_on": true
+    },
+    {
+      "text": "momken yom el 7ad",
+      "expected": "postpone",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "يوم ١٢ في الشهر لو سمحت",
+      "expected": "postpone",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "لما اقبض",
+      "expected": "postpone",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "make it the large one please",
+      "expected": "change_order",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "ينفع ادفع فيزا للمندوب",
+      "expected": "question",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "متبعتوليش رسايل تاني",
+      "expected": "stop",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    }
+  ]
+}

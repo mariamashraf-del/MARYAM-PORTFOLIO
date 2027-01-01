@@ -1,0 +1,536 @@
+{
+  "id": "takeedInbox00001",
+  "name": "Takeed 1. Inbox",
+  "active": true,
+  "nodes": [
+    {
+      "id": "about-the-inbox",
+      "name": "About the inbox",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -88,
+        -378
+      ],
+      "parameters": {
+        "content": "## Inbox\nThe hub has already checked and stored every event. This flow takes them one at a time, in order for each customer, until none are left.\n\nAn event that fails is tried three times. Then its order goes to a person.",
+        "width": 780,
+        "height": 220,
+        "color": 7
+      }
+    },
+    {
+      "id": "hub-calls",
+      "name": "Hub calls",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "takeed-inbox",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "takeed-inbox",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "takeedHook000001",
+          "name": "Takeed hub"
+        }
+      }
+    },
+    {
+      "id": "every-minute",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-timers-that-are-due",
+      "name": "Add timers that are due",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        220,
+        90
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.queue_due()",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "take-the-next-event",
+      "name": "Take the next event",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        440,
+        90
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.take_event() as event",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "is-there-one-",
+      "name": "Is there one?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        90
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ !!$json.event.event_id }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "open-it",
+      "name": "Open it",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        90
+      ],
+      "parameters": {
+        "jsCode": "return [{ json: $input.first().json.event }]"
+      }
+    },
+    {
+      "id": "what-is-it-",
+      "name": "What is it?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1100,
+        90
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 4,
+        "output": "={{ ({ order: 0, message: 1, status: 3 })[$json.kind] ?? 2 }}"
+      }
+    },
+    {
+      "id": "new-order",
+      "name": "New order",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1386,
+        -180
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "takeedNewOrder01",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "customer-message",
+      "name": "Customer message",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1386,
+        0
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "takeedMessage001",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "timer-courier-or-office",
+      "name": "Timer, courier or office",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1386,
+        180
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "takeedAction0001",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {}
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "save-the-receipt",
+      "name": "Save the receipt",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1386,
+        360
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.message_status($1::jsonb)",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "mark-as-done",
+      "name": "Mark as done",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.finish_event($1::bigint, null)",
+        "options": {
+          "queryReplacement": "={{ [$('Open it').first().json.event_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "id": "try-again-later",
+      "name": "Try again later",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1760,
+        216
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select takeed.finish_event($1::bigint, $2::text)",
+        "options": {
+          "queryReplacement": "={{ [$('Open it').first().json.event_id, String($json.error?.message ?? $json.error ?? 'Unknown error')] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "takeedPostgres01",
+          "name": "Takeed database"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    }
+  ],
+  "connections": {
+    "Hub calls": {
+      "main": [
+        [
+          {
+            "node": "Add timers that are due",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Add timers that are due",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add timers that are due": {
+      "main": [
+        [
+          {
+            "node": "Take the next event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Take the next event": {
+      "main": [
+        [
+          {
+            "node": "Is there one?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is there one?": {
+      "main": [
+        [
+          {
+            "node": "Open it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open it": {
+      "main": [
+        [
+          {
+            "node": "What is it?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What is it?": {
+      "main": [
+        [
+          {
+            "node": "New order",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Customer message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Timer, courier or office",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save the receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New order": {
+      "main": [
+        [
+          {
+            "node": "Mark as done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Try again later",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer message": {
+      "main": [
+        [
+          {
+            "node": "Mark as done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Try again later",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Timer, courier or office": {
+      "main": [
+        [
+          {
+            "node": "Mark as done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Try again later",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the receipt": {
+      "main": [
+        [
+          {
+            "node": "Mark as done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Try again later",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as done": {
+      "main": [
+        [
+          {
+            "node": "Take the next event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Try again later": {
+      "main": [
+        [
+          {
+            "node": "Take the next event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "errorWorkflow": "takeedErrors0001"
+  },
+  "tags": []
+}

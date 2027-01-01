@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Takeed office</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="office.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand"><b lang="ar">تأكيد</b>Takeed office</span>
+      <div class="right" id="who" hidden><span id="reader"></span><span id="name"></span><button class="link" id="logout">Sign out</button></div>
+    </header>
+    <div id="login" hidden>
+      <form>
+        <h1>Sign in</h1>
+        <label>Your name<input name="name" autocomplete="name" maxlength="40" required /></label>
+        <label>Office password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <p class="error" role="alert" hidden></p>
+        <button class="button main">Sign in</button>
+      </form>
+    </div>
+    <div id="problems" class="problems" hidden></div>
+    <main id="office" hidden>
+      <section class="side" aria-label="Orders"><div class="tabs" id="tabs" role="group" aria-label="Show"></div><ul id="list"></ul></section>
+      <section class="detail" id="detail" aria-label="Order"></section>
+    </main>
+  </body>
+</html>

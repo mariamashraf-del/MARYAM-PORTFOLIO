@@ -1,0 +1,1001 @@
+{
+ "buyer": {
+  "name_en": "Rukn Coffee",
+  "name_ar": "ركن القهوة",
+  "tax_no": "512-330-771",
+  "email": "invoices@rukn-coffee.example"
+ },
+ "suppliers": {
+  "S1": {
+   "name_en": "Delta Roasters",
+   "name_ar": "محمصة الدلتا",
+   "tax_no": "201-554-318",
+   "email": "billing@delta-roasters.example",
+   "iban": "EG890000990001000000201554318"
+  },
+  "S2": {
+   "name_en": "Morouj Dairy",
+   "name_ar": "ألبان المروج",
+   "tax_no": "334-902-115",
+   "email": "accounts@morouj-dairy.example",
+   "iban": "EG350000990002000000334902115"
+  },
+  "S3": {
+   "name_en": "Nile Pack",
+   "name_ar": "نايل باك للتعبئة",
+   "tax_no": "418-077-260",
+   "email": "invoices@nile-pack.example",
+   "iban": "EG340000990003000000418077260"
+  },
+  "S4": {
+   "name_en": "Bayt El Sokkar",
+   "name_ar": "بيت السكر",
+   "tax_no": "227-641-903",
+   "email": "finance@bayt-sokkar.example",
+   "iban": "EG590000990004000000227641903"
+  },
+  "S5": {
+   "name_en": "Forn & Co",
+   "name_ar": "فرن وشركاه",
+   "tax_no": "605-318-442",
+   "email": "hello@forn-and-co.example",
+   "iban": "EG750000990005000000605318442"
+  },
+  "S6": {
+   "name_en": "Tabrid Service",
+   "name_ar": "تبريد للصيانة",
+   "tax_no": "190-226-587",
+   "email": "office@tabrid-service.example",
+   "iban": "EG050000990006000000190226587"
+  }
+ },
+ "items": {
+  "BEAN-ETH": [
+   "Ethiopia Sidamo beans, 1 kg",
+   "بن إثيوبي سيدامو 1 كجم"
+  ],
+  "BEAN-BRA": [
+   "Brazil Santos beans, 1 kg",
+   "بن برازيلي سانتوس 1 كجم"
+  ],
+  "BEAN-DEC": [
+   "Decaf beans, 1 kg",
+   "بن منزوع الكافيين 1 كجم"
+  ],
+  "MILK-1L": [
+   "Full cream milk, 1 litre",
+   "لبن كامل الدسم 1 لتر"
+  ],
+  "CREAM-1L": [
+   "Cooking cream, 1 litre",
+   "كريمة طبخ 1 لتر"
+  ],
+  "CUP-8": [
+   "Paper cup 8 oz",
+   "كوب ورقي 8 أونصة"
+  ],
+  "LID-8": [
+   "Lid for 8 oz cup",
+   "غطا كوب 8 أونصة"
+  ],
+  "SLEEVE": [
+   "Cup sleeve, kraft",
+   "حزام كوب كرافت"
+  ],
+  "SUGAR-10": [
+   "White sugar, 10 kg bag",
+   "سكر أبيض شيكارة 10 كجم"
+  ],
+  "SYR-VAN": [
+   "Vanilla syrup, 750 ml",
+   "شراب فانيليا 750 مل"
+  ],
+  "CROISS": [
+   "Butter croissant",
+   "كرواسون زبدة"
+  ],
+  "CAKE-LEM": [
+   "Lemon cake, whole",
+   "كيكة ليمون كاملة"
+  ],
+  "SRV-GRIND": [
+   "Grinder maintenance visit",
+   "زيارة صيانة مطحنة"
+  ],
+  "FILT-W": [
+   "Water filter cartridge",
+   "فلتر مياه"
+  ],
+  "NP-01": [
+   "Napkins, pack of 100",
+   "مناديل عبوة 100"
+  ],
+  "NP-02": [
+   "Stirrers, box",
+   "عيدان تقليب علبة"
+  ],
+  "NP-03": [
+   "Straws, paper, box",
+   "شاليموه ورق علبة"
+  ],
+  "NP-04": [
+   "Takeaway bag, small",
+   "شنطة تيك أواي صغيرة"
+  ],
+  "NP-05": [
+   "Takeaway bag, medium",
+   "شنطة تيك أواي وسط"
+  ],
+  "NP-06": [
+   "Takeaway bag, large",
+   "شنطة تيك أواي كبيرة"
+  ],
+  "NP-07": [
+   "Cake box, 20 cm",
+   "علبة كيك 20 سم"
+  ],
+  "NP-08": [
+   "Cake box, 26 cm",
+   "علبة كيك 26 سم"
+  ],
+  "NP-09": [
+   "Sandwich wrap, roll",
+   "ورق ساندوتش رول"
+  ],
+  "NP-10": [
+   "Cup carrier, 2 cups",
+   "حامل كوبين"
+  ],
+  "NP-11": [
+   "Cup carrier, 4 cups",
+   "حامل 4 أكواب"
+  ],
+  "NP-12": [
+   "Paper cup 4 oz",
+   "كوب ورقي 4 أونصة"
+  ],
+  "NP-13": [
+   "Paper cup 12 oz",
+   "كوب ورقي 12 أونصة"
+  ],
+  "NP-14": [
+   "Paper cup 16 oz",
+   "كوب ورقي 16 أونصة"
+  ],
+  "NP-15": [
+   "Lid for 12 oz cup",
+   "غطا كوب 12 أونصة"
+  ],
+  "NP-16": [
+   "Lid for 16 oz cup",
+   "غطا كوب 16 أونصة"
+  ],
+  "NP-17": [
+   "Cold cup 12 oz",
+   "كوب بارد 12 أونصة"
+  ],
+  "NP-18": [
+   "Cold cup 16 oz",
+   "كوب بارد 16 أونصة"
+  ],
+  "NP-19": [
+   "Dome lid",
+   "غطا قبة"
+  ],
+  "NP-20": [
+   "Sticker roll, logo",
+   "رول ستيكر لوجو"
+  ],
+  "NP-21": [
+   "Gloves, box",
+   "جوانتي علبة"
+  ],
+  "NP-22": [
+   "Receipt roll, 80 mm",
+   "رول فواتير 80 مم"
+  ],
+  "NP-23": [
+   "Cleaning cloths, pack",
+   "فوط تنظيف عبوة"
+  ],
+  "NP-24": [
+   "Bin bags, roll",
+   "أكياس قمامة رول"
+  ],
+  "NP-25": [
+   "Wooden forks, pack",
+   "شوك خشب عبوة"
+  ],
+  "NP-26": [
+   "Wooden knives, pack",
+   "سكاكين خشب عبوة"
+  ]
+ },
+ "orders": {
+  "PO-1041": {
+   "supplier": "S1",
+   "ordered": "2026-12-01",
+   "lines": [
+    [
+     "BEAN-ETH",
+     10,
+     "620.00"
+    ],
+    [
+     "BEAN-BRA",
+     12,
+     "480.00"
+    ]
+   ],
+   "received": [
+    10,
+    12
+   ]
+  },
+  "PO-1042": {
+   "supplier": "S2",
+   "ordered": "2026-12-02",
+   "lines": [
+    [
+     "MILK-1L",
+     240,
+     "32.50"
+    ],
+    [
+     "CREAM-1L",
+     30,
+     "85.00"
+    ]
+   ],
+   "received": [
+    240,
+    30
+   ]
+  },
+  "PO-1043": {
+   "supplier": "S3",
+   "ordered": "2026-12-03",
+   "lines": [
+    [
+     "CUP-8",
+     5000,
+     "1.15"
+    ],
+    [
+     "LID-8",
+     5000,
+     "0.45"
+    ],
+    [
+     "SLEEVE",
+     3000,
+     "0.60"
+    ]
+   ],
+   "received": [
+    5000,
+    5000,
+    3000
+   ]
+  },
+  "PO-1044": {
+   "supplier": "S2",
+   "ordered": "2026-12-08",
+   "lines": [
+    [
+     "MILK-1L",
+     300,
+     "32.50"
+    ]
+   ],
+   "received": [
+    276
+   ]
+  },
+  "PO-1045": {
+   "supplier": "S4",
+   "ordered": "2026-12-06",
+   "lines": [
+    [
+     "SUGAR-10",
+     20,
+     "410.00"
+    ],
+    [
+     "SYR-VAN",
+     24,
+     "118.00"
+    ]
+   ],
+   "received": [
+    20,
+    24
+   ]
+  },
+  "PO-1046": {
+   "supplier": "S3",
+   "ordered": "2026-12-10",
+   "lines": [
+    [
+     "CUP-8",
+     3000,
+     "1.15"
+    ],
+    [
+     "SLEEVE",
+     2000,
+     "0.60"
+    ]
+   ],
+   "received": [
+    3000,
+    2000
+   ]
+  },
+  "PO-1047": {
+   "supplier": "S6",
+   "ordered": "2026-12-07",
+   "lines": [
+    [
+     "SRV-GRIND",
+     1,
+     "2400.00"
+    ],
+    [
+     "FILT-W",
+     4,
+     "310.00"
+    ]
+   ],
+   "received": [
+    1,
+    4
+   ]
+  },
+  "PO-1048": {
+   "supplier": "S5",
+   "ordered": "2026-12-11",
+   "lines": [
+    [
+     "CROISS",
+     120,
+     "18.00"
+    ],
+    [
+     "CAKE-LEM",
+     10,
+     "210.00"
+    ]
+   ],
+   "received": [
+    120,
+    10
+   ]
+  },
+  "PO-1049": {
+   "supplier": "S1",
+   "ordered": "2026-12-12",
+   "lines": [
+    [
+     "BEAN-BRA",
+     80,
+     "480.00"
+    ],
+    [
+     "BEAN-DEC",
+     30,
+     "545.00"
+    ]
+   ],
+   "received": [
+    80,
+    30
+   ]
+  },
+  "PO-1050": {
+   "supplier": "S3",
+   "ordered": "2026-12-13",
+   "lines": [
+    [
+     "NP-01",
+     10,
+     "28.00"
+    ],
+    [
+     "NP-02",
+     4,
+     "45.50"
+    ],
+    [
+     "NP-03",
+     6,
+     "39.00"
+    ],
+    [
+     "NP-04",
+     200,
+     "1.20"
+    ],
+    [
+     "NP-05",
+     150,
+     "1.65"
+    ],
+    [
+     "NP-06",
+     100,
+     "2.10"
+    ],
+    [
+     "NP-07",
+     60,
+     "6.75"
+    ],
+    [
+     "NP-08",
+     40,
+     "9.40"
+    ],
+    [
+     "NP-09",
+     12,
+     "88.00"
+    ],
+    [
+     "NP-10",
+     120,
+     "3.10"
+    ],
+    [
+     "NP-11",
+     80,
+     "4.35"
+    ],
+    [
+     "NP-12",
+     500,
+     "0.70"
+    ],
+    [
+     "NP-13",
+     400,
+     "1.55"
+    ],
+    [
+     "NP-14",
+     300,
+     "1.95"
+    ],
+    [
+     "NP-15",
+     400,
+     "0.55"
+    ],
+    [
+     "NP-16",
+     300,
+     "0.65"
+    ],
+    [
+     "NP-17",
+     250,
+     "2.20"
+    ],
+    [
+     "NP-18",
+     200,
+     "2.60"
+    ],
+    [
+     "NP-19",
+     250,
+     "0.95"
+    ],
+    [
+     "NP-20",
+     3,
+     "340.00"
+    ],
+    [
+     "NP-21",
+     10,
+     "92.00"
+    ],
+    [
+     "NP-22",
+     40,
+     "17.50"
+    ],
+    [
+     "NP-23",
+     8,
+     "55.00"
+    ],
+    [
+     "NP-24",
+     20,
+     "36.00"
+    ],
+    [
+     "NP-25",
+     15,
+     "31.00"
+    ],
+    [
+     "NP-26",
+     15,
+     "31.00"
+    ]
+   ],
+   "received": [
+    10,
+    4,
+    6,
+    200,
+    150,
+    100,
+    60,
+    40,
+    12,
+    120,
+    80,
+    500,
+    400,
+    300,
+    400,
+    300,
+    250,
+    200,
+    250,
+    3,
+    10,
+    40,
+    8,
+    20,
+    15,
+    15
+   ]
+  }
+ },
+ "documents": [
+  {
+   "file": "01-beans",
+   "layout": "classic",
+   "supplier": "S1",
+   "po": "PO-1041",
+   "number": "DR-2231",
+   "date": "2026-12-05",
+   "lines": [
+    [
+     "BEAN-ETH",
+     10,
+     "620.00"
+    ],
+    [
+     "BEAN-BRA",
+     12,
+     "480.00"
+    ]
+   ],
+   "about": [
+    "كل حاجة مظبوطة",
+    "Everything fits"
+   ]
+  },
+  {
+   "file": "02-milk",
+   "layout": "arabic",
+   "supplier": "S2",
+   "po": "PO-1042",
+   "number": "ف-5518",
+   "date": "2026-12-06",
+   "lines": [
+    [
+     "MILK-1L",
+     240,
+     "32.50"
+    ],
+    [
+     "CREAM-1L",
+     30,
+     "85.00"
+    ]
+   ],
+   "about": [
+    "كل حاجة مظبوطة، بالعربي",
+    "Everything fits, in Arabic"
+   ]
+  },
+  {
+   "file": "03-cups",
+   "layout": "bilingual",
+   "supplier": "S3",
+   "po": "PO-1043",
+   "number": "NP/26/0871",
+   "date": "2026-12-07",
+   "lines": [
+    [
+     "CUP-8",
+     5000,
+     "1.35"
+    ],
+    [
+     "LID-8",
+     5000,
+     "0.45"
+    ],
+    [
+     "SLEEVE",
+     3000,
+     "0.60"
+    ]
+   ],
+   "about": [
+    "سعر أعلى من المتفق عليه",
+    "One price is higher than agreed"
+   ]
+  },
+  {
+   "file": "04-cups-corrected",
+   "layout": "bilingual",
+   "supplier": "S3",
+   "po": "PO-1043",
+   "number": "NP/26/0871",
+   "date": "2026-12-09",
+   "lines": [
+    [
+     "CUP-8",
+     5000,
+     "1.15"
+    ],
+    [
+     "LID-8",
+     5000,
+     "0.45"
+    ],
+    [
+     "SLEEVE",
+     3000,
+     "0.60"
+    ]
+   ],
+   "about": [
+    "الفاتورة بعد التصحيح، ابعتها بعد ما تطلب تصحيح",
+    "The corrected invoice, after you ask for it"
+   ]
+  },
+  {
+   "file": "05-milk-short",
+   "layout": "arabic",
+   "supplier": "S2",
+   "po": "PO-1044",
+   "number": "ف-5590",
+   "date": "2026-12-12",
+   "lines": [
+    [
+     "MILK-1L",
+     300,
+     "32.50"
+    ]
+   ],
+   "about": [
+    "الكمية في الفاتورة أكبر من اللي وصل",
+    "More invoiced than received"
+   ]
+  },
+  {
+   "file": "06-sugar",
+   "layout": "digits",
+   "supplier": "S4",
+   "po": "PO-1045",
+   "number": "١١٧٣",
+   "date": "2026-12-10",
+   "lines": [
+    [
+     "SUGAR-10",
+     20,
+     "410.00"
+    ],
+    [
+     "SYR-VAN",
+     24,
+     "118.00"
+    ]
+   ],
+   "about": [
+    "المجموع محسوب غلط",
+    "The total is added up wrong"
+   ],
+   "total_plus": "200.00"
+  },
+  {
+   "file": "07-beans-again",
+   "layout": "classic",
+   "supplier": "S1",
+   "po": "PO-1041",
+   "number": "DR 2231",
+   "date": "2026-12-15",
+   "lines": [
+    [
+     "BEAN-ETH",
+     10,
+     "620.00"
+    ],
+    [
+     "BEAN-BRA",
+     12,
+     "480.00"
+    ]
+   ],
+   "about": [
+    "أول فاتورة تاني، بشكل مختلف",
+    "The first invoice again, written differently"
+   ],
+   "note": "Second copy"
+  },
+  {
+   "file": "08-bank",
+   "layout": "bilingual",
+   "supplier": "S3",
+   "po": "PO-1046",
+   "number": "NP/26/0902",
+   "date": "2026-12-14",
+   "lines": [
+    [
+     "CUP-8",
+     3000,
+     "1.15"
+    ],
+    [
+     "SLEEVE",
+     2000,
+     "0.60"
+    ]
+   ],
+   "about": [
+    "رقم الحساب البنكي اتغير",
+    "The bank account has changed"
+   ],
+   "iban": "EG850000098007000055512340001",
+   "sender": "nile.pack.invoices@mail-box.example"
+  },
+  {
+   "file": "09-service-scan",
+   "layout": "scan",
+   "supplier": "S6",
+   "po": "PO-1047",
+   "number": "TS-0419",
+   "date": "2026-12-11",
+   "lines": [
+    [
+     "SRV-GRIND",
+     1,
+     "2400.00"
+    ],
+    [
+     "FILT-W",
+     4,
+     "310.00"
+    ]
+   ],
+   "about": [
+    "فاتورة ورق متصورة",
+    "A scanned paper invoice"
+   ]
+  },
+  {
+   "file": "10-bakery",
+   "layout": "chatty",
+   "supplier": "S5",
+   "po": "PO-1048",
+   "number": "204",
+   "date": "2026-12-15",
+   "lines": [
+    [
+     "CROISS",
+     120,
+     "18.00"
+    ],
+    [
+     "CAKE-LEM",
+     10,
+     "210.00"
+    ]
+   ],
+   "about": [
+    "شكل فاتورة محدش عامل حسابه",
+    "A layout nobody planned for"
+   ]
+  },
+  {
+   "file": "11-beans-big",
+   "layout": "classic",
+   "supplier": "S1",
+   "po": "PO-1049",
+   "number": "DR-2260",
+   "date": "2026-12-17",
+   "lines": [
+    [
+     "BEAN-BRA",
+     80,
+     "480.00"
+    ],
+    [
+     "BEAN-DEC",
+     30,
+     "545.00"
+    ]
+   ],
+   "about": [
+    "مظبوطة، بس محتاجة المدير بسبب المبلغ",
+    "Fits, but needs the manager because of the amount"
+   ]
+  },
+  {
+   "file": "12-long",
+   "layout": "bilingual",
+   "supplier": "S3",
+   "po": "PO-1050",
+   "number": "NP/26/0933",
+   "date": "2026-12-18",
+   "lines": [
+    [
+     "NP-01",
+     10,
+     "28.00"
+    ],
+    [
+     "NP-02",
+     4,
+     "45.50"
+    ],
+    [
+     "NP-03",
+     6,
+     "39.00"
+    ],
+    [
+     "NP-04",
+     200,
+     "1.20"
+    ],
+    [
+     "NP-05",
+     150,
+     "1.65"
+    ],
+    [
+     "NP-06",
+     100,
+     "2.10"
+    ],
+    [
+     "NP-07",
+     60,
+     "6.75"
+    ],
+    [
+     "NP-08",
+     40,
+     "9.40"
+    ],
+    [
+     "NP-09",
+     12,
+     "88.00"
+    ],
+    [
+     "NP-10",
+     120,
+     "3.10"
+    ],
+    [
+     "NP-11",
+     80,
+     "4.35"
+    ],
+    [
+     "NP-12",
+     500,
+     "0.70"
+    ],
+    [
+     "NP-13",
+     400,
+     "1.55"
+    ],
+    [
+     "NP-14",
+     300,
+     "1.95"
+    ],
+    [
+     "NP-15",
+     400,
+     "0.55"
+    ],
+    [
+     "NP-16",
+     300,
+     "0.65"
+    ],
+    [
+     "NP-17",
+     250,
+     "2.20"
+    ],
+    [
+     "NP-18",
+     200,
+     "2.60"
+    ],
+    [
+     "NP-19",
+     250,
+     "0.95"
+    ],
+    [
+     "NP-20",
+     3,
+     "340.00"
+    ],
+    [
+     "NP-21",
+     10,
+     "92.00"
+    ],
+    [
+     "NP-22",
+     40,
+     "17.50"
+    ],
+    [
+     "NP-23",
+     8,
+     "55.00"
+    ],
+    [
+     "NP-24",
+     20,
+     "36.00"
+    ],
+    [
+     "NP-25",
+     15,
+     "31.00"
+    ],
+    [
+     "NP-26",
+     15,
+     "31.00"
+    ]
+   ],
+   "about": [
+    "26 بند على أكتر من صفحة",
+    "26 lines on several pages"
+   ]
+  },
+  {
+   "file": "13-statement",
+   "layout": "statement",
+   "supplier": "S1",
+   "about": [
+    "كشف حساب، مش فاتورة",
+    "An account statement, not an invoice"
+   ],
+   "rows": [
+    [
+     "2026-11-04",
+     "DR-2174",
+     "9,120.00"
+    ],
+    [
+     "2026-12-05",
+     "DR-2231",
+     "13,634.40"
+    ]
+   ],
+   "total": "22,754.40"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ميزان</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="mizan.css"></head>
+<body>
+<header><a href="#" class="home"><img src="mark.svg" alt="" width="30" height="30"><b data-t="name"></b></a><span class="gap"></span><span id="who" class="soft"></span><button class="link" id="week" data-t="week" hidden></button><button class="link" id="lang"></button><button class="link" id="out" data-t="out" hidden></button></header>
+<main id="door" hidden><form><h1 data-t="door"></h1><p class="soft" data-t="doorText"></p><label><span data-t="login"></span><input id="login" dir="ltr" autocomplete="username" required></label><label><span data-t="password"></span><input id="password" type="password" dir="ltr" autocomplete="current-password" required></label><button class="main" data-t="enter"></button><p class="error" role="alert" id="wrong"></p></form></main>
+<main id="list" hidden></main>
+<main id="invoice" hidden><section id="paper"></section><section id="sheet"></section></main>
+<dialog id="box"></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>

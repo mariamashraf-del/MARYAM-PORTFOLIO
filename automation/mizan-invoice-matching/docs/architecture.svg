@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 730" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Mizan architecture"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#16181d"/></marker></defs><rect width="1240" height="730" fill="#fff"/><rect x="250" y="20" width="700" height="690" rx="6" fill="#eef0f4"/>
+<text x="24" y="50" font-size="15" font-weight="700" fill="#565b67" text-anchor="start">People</text>
+<text x="270" y="50" font-size="15" font-weight="700" fill="#565b67" text-anchor="start">Mizan</text>
+<text x="990" y="50" font-size="15" font-weight="700" fill="#565b67" text-anchor="start">Outside services</text>
+<rect x="24" y="80" width="180" height="100" rx="4" fill="#fff" stroke="#16181d" stroke-width="1.5"/>
+<text x="40" y="108" font-size="18" font-weight="700" fill="#16181d" text-anchor="start">Suppliers</text>
+<text x="40" y="133" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Send invoices by</text>
+<text x="40" y="155" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">email, get letters</text>
+<rect x="24" y="520" width="180" height="122" rx="4" fill="#fff" stroke="#16181d" stroke-width="1.5"/>
+<text x="40" y="548" font-size="18" font-weight="700" fill="#16181d" text-anchor="start">Accounts team</text>
+<text x="40" y="573" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">See the paper and</text>
+<text x="40" y="595" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">what differs. Decide</text>
+<text x="40" y="617" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">with a reason</text>
+<rect x="270" y="80" width="190" height="100" rx="4" fill="#fff" stroke="#16181d" stroke-width="1.5"/>
+<text x="286" y="108" font-size="18" font-weight="700" fill="#16181d" text-anchor="start">Mailbox</text>
+<text x="286" y="133" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Every 60 seconds,</text>
+<text x="286" y="155" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">reads only</text>
+<rect x="510" y="80" width="420" height="122" rx="4" fill="#fff" stroke="#1e3fb8" stroke-width="2.5"/>
+<text x="526" y="108" font-size="18" font-weight="700" fill="#1e3fb8" text-anchor="start">1. Read</text>
+<text x="526" y="133" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Words and their places, from text or by OCR</text>
+<text x="526" y="155" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">In a process without keys, with limits</text>
+<text x="526" y="177" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Rules find the fields</text>
+<rect x="510" y="250" width="420" height="100" rx="4" fill="#fff" stroke="#1e3fb8" stroke-width="2.5"/>
+<text x="526" y="278" font-size="18" font-weight="700" fill="#1e3fb8" text-anchor="start">2. Prove</text>
+<text x="526" y="303" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Quantity × price, sums, VAT. A doubtful reading</text>
+<text x="526" y="325" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">that no sum proves is left open</text>
+<rect x="510" y="398" width="420" height="122" rx="4" fill="#fff" stroke="#bd1f1a" stroke-width="2.5"/>
+<text x="526" y="426" font-size="18" font-weight="700" fill="#bd1f1a" text-anchor="start">3. Compare</text>
+<text x="526" y="451" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Order, delivery, bank account, earlier invoices</text>
+<text x="526" y="473" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">One supplier or order at a time</text>
+<text x="526" y="495" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Fits and up to 20,000 EGP: approved</text>
+<rect x="270" y="250" width="190" height="100" rx="4" fill="#fff" stroke="#16181d" stroke-width="1.5"/>
+<text x="286" y="278" font-size="18" font-weight="700" fill="#16181d" text-anchor="start">Page and API</text>
+<text x="286" y="303" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Sign-in, roles,</text>
+<text x="286" y="325" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">corrections</text>
+<rect x="270" y="570" width="660" height="122" rx="4" fill="#fff" stroke="#16181d" stroke-width="1.5"/>
+<text x="286" y="598" font-size="18" font-weight="700" fill="#16181d" text-anchor="start">PostgreSQL</text>
+<text x="286" y="623" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Files, words, values with their places, decisions, history</text>
+<text x="286" y="645" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Waiting work with leases: any worker can go on where another stopped</text>
+<text x="286" y="667" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">A number can be approved only once per supplier</text>
+<rect x="980" y="80" width="236" height="100" rx="4" fill="#fff" stroke="#1e3fb8" stroke-width="2.5"/>
+<text x="996" y="108" font-size="18" font-weight="700" fill="#1e3fb8" text-anchor="start">AI model (optional)</text>
+<text x="996" y="133" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Points at figures in new</text>
+<text x="996" y="155" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">layouts, never writes them</text>
+<rect x="980" y="398" width="236" height="100" rx="4" fill="#fff" stroke="#16181d" stroke-width="1.5"/>
+<text x="996" y="426" font-size="18" font-weight="700" fill="#16181d" text-anchor="start">Ordering system</text>
+<text x="996" y="451" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Orders, deliveries,</text>
+<text x="996" y="473" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">supplier records</text>
+<rect x="980" y="570" width="236" height="122" rx="4" fill="#fff" stroke="#16181d" stroke-width="1.5"/>
+<text x="996" y="598" font-size="18" font-weight="700" fill="#16181d" text-anchor="start">Google Sheets, email</text>
+<text x="996" y="623" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">Approved list, weekly</text>
+<text x="996" y="645" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">report, letters to</text>
+<text x="996" y="667" font-size="15" font-weight="400" fill="#565b67" text-anchor="start">suppliers</text>
+<path d="M204 130H262" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M460 130H502" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M930 130H972" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M720 202V242" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M720 350V390" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M930 450H972" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M720 520V562" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M365 350V562" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M204 580H228V300H262" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M930 630H972" fill="none" stroke="#16181d" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

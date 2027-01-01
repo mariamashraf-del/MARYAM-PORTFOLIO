@@ -1,0 +1,11 @@
+@font-face { font-family: Readex; src: url(readex-arabic.woff2); font-weight: 160 700; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: Readex; src: url(readex-latin.woff2); font-weight: 160 700; unicode-range: U+0000-00FF, U+2000-206F; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0 auto; max-width: 1240px; padding: 20px 24px 60px; background: #e9ebef; color: #16181d; font: 300 15px/1.65 Readex, system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; } h1 { font-size: 22px; } h2 { font-size: 17px; margin: 0 0 10px; } h1, h2, th, b { font-weight: 600; } p { margin: 0 0 14px; max-width: 75ch; }
+main { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; margin-top: 20px; } section { background: #fff; padding: 18px 20px; } main > div { display: grid; gap: 20px; }
+ol { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid #d7dae1; } li div { flex: 1; } small { color: #565b67; font-size: 13px; }
+button { font: inherit; min-height: 40px; padding: 4px 14px; border: 1px solid #16181d; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; } button:hover { background: #f3f4f7; } button:focus-visible, a:focus-visible { outline: 3px solid #1e3fb8; outline-offset: 2px; } button:disabled { opacity: .5; }
+#sheet { overflow-x: auto; direction: ltr; } table { border-collapse: collapse; font-size: 13px; white-space: nowrap; margin-bottom: 14px; } th, td { border: 1px solid #c9cdd6; padding: 4px 8px; text-align: start; } a { color: inherit; }
+pre { font: inherit; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; } details { border-top: 1px solid #d7dae1; padding: 8px 0; } summary { cursor: pointer; } label { display: flex; gap: 10px; align-items: center; padding: 5px 0; } input { width: 20px; height: 20px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } body { padding: 16px 14px 40px; } }

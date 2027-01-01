@@ -1,0 +1,105 @@
+name: mizan
+
+x-app: &app
+  build: { context: ., target: app }
+  image: mizan
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-env: &env
+  DATABASE_URL: postgres://mizan_app:${APP_DB_PASSWORD}@postgres:5432/mizan
+  ERP_URL: ${ERP_URL:-http://sim:8000/erp}
+  ERP_TOKEN: ${ERP_TOKEN}
+  SHEETS_URL: ${SHEETS_URL:-http://sim:8000/sheets}
+  SHEETS_TOKEN: ${SHEETS_TOKEN}
+  SHEET_ID: ${SHEET_ID:-demo-sheet}
+  GOOGLE_SERVICE_ACCOUNT_FILE: ${GOOGLE_SERVICE_ACCOUNT_FILE:-}
+  IMAP_HOST: ${IMAP_HOST:-mail}
+  IMAP_PORT: ${IMAP_PORT:-3143}
+  SMTP_HOST: ${SMTP_HOST:-mail}
+  SMTP_PORT: ${SMTP_PORT:-3025}
+  MAIL_TLS: ${MAIL_TLS:-true}
+  MAIL_ADDRESS: ${MAIL_ADDRESS:-invoices@rukn-coffee.example}
+  MAIL_USER: ${MAIL_USER:-invoices@rukn-coffee.example}
+  MAIL_PASSWORD: ${MAIL_PASSWORD}
+  MAIL_EVERY_SECONDS: ${MAIL_EVERY_SECONDS:-60}
+  REPORT_TO: ${REPORT_TO:-tarek@rukn-coffee.example}
+  AI_URL: ${AI_URL-http://sim:8000/v1}
+  AI_MODEL: ${AI_MODEL:-stand-in}
+  AI_KEY: ${AI_KEY:-}
+  AI_EFFORT: ${AI_EFFORT:-}
+  AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-60}
+  MAX_DAY_AI_CALLS: ${MAX_DAY_AI_CALLS:-300}
+  OWN_TAX_NO: ${OWN_TAX_NO:-512-330-771}
+  ORDER_PATTERN: ${ORDER_PATTERN:-}
+  AUTO_LIMIT: ${AUTO_LIMIT:-20000}
+  CLERK_LIMIT: ${CLERK_LIMIT:-50000}
+  PRICE_TOLERANCE: ${PRICE_TOLERANCE:-0.005}
+  TAX_RATE: ${TAX_RATE:-0.14}
+  TIME_ZONE: ${TIME_ZONE:-Africa/Cairo}
+  RETRY_FACTOR: ${RETRY_FACTOR:-1}
+  DEMO: ${DEMO:-0}
+
+x-secrets: &secrets
+  SESSION_SECRET: ${SESSION_SECRET}
+  DESK_PASSWORD: ${DESK_PASSWORD}
+  OWNER_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/mizan
+  APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: mizan }
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "mizan"], interval: 2s, retries: 30 }
+
+  app:
+    <<: *app
+    command: uvicorn mizan.api:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment: { <<: [*env, *secrets], HTTPS: "${HTTPS:-false}" }
+    ports: ["127.0.0.1:8500:8000"]
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"], interval: 3s, retries: 20 }
+
+  # Two copies on purpose: the demo shows that they don't get in each other's way.
+  worker:
+    <<: *app
+    command: python -m mizan.worker
+    environment: *env
+    deploy: { replicas: 2 }
+    depends_on: { app: { condition: service_healthy } }
+
+  # A real mail server for the demo, with the mailboxes of everybody involved. It sends nothing to the internet.
+  mail:
+    image: greenmail/standalone@sha256:9828726bf37261e8db743800b618ec3838717ba449ed8fcea19f4f4edd47e1c1
+    restart: unless-stopped
+
+  # Simulated ordering system, Google sheet and model. Remove this and mail for real use.
+  sim:
+    <<: *app
+    command: uvicorn sim.app:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment: { ERP_TOKEN: "${ERP_TOKEN}", SHEETS_TOKEN: "${SHEETS_TOKEN}", MAIL_ADDRESS: "${MAIL_ADDRESS:-invoices@rukn-coffee.example}", REPORT_TO: "${REPORT_TO:-tarek@rukn-coffee.example}" }
+    ports: ["127.0.0.1:8501:8000"]
+
+  # A free model on your own computer: docker compose --profile ai up -d
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    environment: { OLLAMA_CONTEXT_LENGTH: "8192" }
+    volumes: [models:/root/.ollama]
+
+  # docker compose run --rm --build tests
+  tests:
+    build: { context: ., target: tests }
+    image: mizan-tests
+    profiles: [tests]
+    environment: { <<: [*env, *secrets], API: "http://app:8000", SIM: "http://sim:8000" }
+    depends_on: { app: { condition: service_healthy } }
+
+volumes:
+  data:
+  models:

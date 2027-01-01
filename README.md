@@ -22,3 +22,4 @@ Business automations that run on your own computer with simulated services and i
 | [makan-waiting-list](./automation/makan-waiting-list) | Offers cancelled clinic appointments to the waiting list | Complete |
 | [wusla-property-matching](./automation/wusla-property-matching) | Matches home seekers with listings, viewings and agents | Complete |
 | [sanad-support-agent](./automation/sanad-support-agent) | Answers customers and prepares refunds within fixed rules | Complete |
+| [mizan-invoice-matching](./automation/mizan-invoice-matching) | Compares supplier invoices with orders and deliveries | Complete |

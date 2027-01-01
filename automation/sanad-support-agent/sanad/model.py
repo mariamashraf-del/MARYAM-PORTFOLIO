@@ -26,6 +26,10 @@ class Reply:
 
 def written_call(text: str) -> dict | None:
     """Small models sometimes write their tool call as text. It is read as a call, and checked like any other."""
+    if spoken := re.search(
+        r"\b(refund_item|cancel_order|change_address|get_order|search_help|list_orders|hand_to_person)\(([^()]*)\)", text
+    ):
+        return {"function": {"name": spoken[1], "arguments": dict(re.findall(r"(\w+)\s*=\s*[\"']([^\"']*)[\"']", spoken[2]))}}
     start = re.search(r'\{\s*"name"\s*:', text)
     if not start:
         return None
@@ -66,7 +70,8 @@ def ask(messages: list[dict], tools: list[dict]) -> Reply:
     try:
         r = httpx.post(
             f"{os.environ['AI_URL']}/chat/completions",
-            json={"model": os.environ["AI_MODEL"], "messages": messages, "tools": tools, "temperature": 0, "max_tokens": 700},
+            json={"model": os.environ["AI_MODEL"], "messages": messages, "tools": tools, "temperature": 0, "max_tokens": 700}
+            | ({"reasoning_effort": effort} if (effort := os.environ.get("AI_EFFORT")) else {}),
             headers={"Authorization": f"Bearer {os.environ.get('AI_KEY') or 'none'}"},
             timeout=config.MODEL_TIMEOUT,
         )

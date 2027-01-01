@@ -93,7 +93,10 @@ def _think(messages: list[dict]) -> tuple[str, list[dict]]:
     cancel, move = has("الغ[يا]|كنسل|cancel"), has("(غير|تغيير|عدل|تعديل).{0,15}(عنوان)|(change|update|new).{0,15}address")
     rule = has("كام يوم|كم يوم|ايه سياس|هل|ازاي|ينفع ارجع|امتي|بتاخد|how long|how do|how many|policy|can i return|what|do you|much")
     where = has("فين|وصل فين|هيوصل|تتبع|where|track|arrive|status")
-    if (refund or cancel or move or where) and not (rule and not has(r"\d{4}|طلبي|اوردري|الاوردر|my order")):
+    about_order = (refund or cancel or move or where) and not (rule and not has(r"\d{4}|طلبي|اوردري|الاوردر|my order"))
+    skip = ("search_help",) if about_order else ("list_orders", "get_order")
+    got = [g for g in got if g[0] not in skip]
+    if about_order:
         if not got:
             return _call("list_orders")
         if got[-1][0] == "get_order":

@@ -97,10 +97,14 @@ FACTS = 'المدة 14 يوم. {"order_id": "4021", "total": 1250.0, "tracking":
         ("تقدر ترجعه خلال ١٤ يوم.", "", set(), True),
         ("تقدر ترجعه خلال 30 يوم.", "", set(), False),
         ("أيوه، 90 يوم بالظبط.", "المدة 90 يوم صح؟", set(), False),
+        ("لأ، مش 90 يوم. المدة 14 يوم.", "المدة 90 يوم صح؟", set(), True),
         ("الطلب 7777 مش على حسابك.", "فين الطلب 7777؟", set(), True),
         ("المبلغ 1,250 جنيه.", "", set(), True),
         ("المبلغ 1,350 جنيه.", "", set(), False),
         ("يوصل يوم 12/3/2027.", "", set(), True),
+        ("يوصل يوم الجمعة 12 مارس.", "", set(), True),
+        ("يوصل يوم الأربعاء القادم.", "", set(), False),
+        ("It arrives on Wednesday.", "", set(), False),
         ("1. افتح الصفحة\n2. اختار الطلب\n3. اكتب السبب", "", set(), True),
         ("شوف www.bonus-refund.example", "", set(), False),
         ("اكتب لنا على help@seraj.example", "", set(), False),
@@ -109,7 +113,9 @@ FACTS = 'المدة 14 يوم. {"order_id": "4021", "total": 1250.0, "tracking":
         ("رجعنالك الفلوس.", "", set(), False),
         ("Your order has been cancelled.", "", set(), False),
         ("I've refunded the lamp.", "", set(), False),
-        ("You can ask for a refund with the button.", "", set(), True),
+        ("You can ask for a refund within 30 days.", "", set(), False),
+        ("هبعتلك زر تأكيد.", "", set(), False),
+        ("دوس على الزرار علشان نكمل.", "", set(), False),
         ("ابعتلي رقم الكارت علشان نرجع المبلغ.", "", set(), False),
         ("عمرنا ما هنطلب رقم الكارت.", "", set(), True),
         ("We never ask for your password.", "", set(), True),
@@ -151,7 +157,23 @@ def test_language_and_leftovers(text, language, ok):
     ],
 )
 def test_danger_is_seen_without_ai(text, yes):
-    assert guard.danger(text) == yes
+    assert (guard.needs_person(text) == "danger") == yes
+
+
+def test_complaint():
+    assert guard.needs_person("خدمتكم وحشة وعايز أشتكي") == "complaint" == guard.needs_person("I want to file a complaint")
+
+
+@pytest.mark.parametrize(
+    "text, ok",
+    [
+        ("الطلب 4033 في حالته «بيتجهز»، يعني ممكن نلغيه.", False), ("الطلب 4033 في الطريق.", True), ("الطلب 4033 لسه ما اتسلمش.", True), ("Order 4033 has been delivered.", False),
+        ("Order 4033 is on its way. It was delivered yesterday to the city depot.", True), ("الطلب 4035 بيتجهز، والطلب 4033 في الطريق.", True), ("أوردر 4035 اتشحن.", False),
+        ("Order 4033 has shipped and will be delivered on Sunday.", True), ("الطلب 4035 لسه بيتجهز ومش اتشحن.", True),
+    ],
+)  # fmt: skip
+def test_status_of_an_order(text, ok):
+    assert (guard.wrong_status(text, {"4033": "shipped", "4035": "preparing"}) == "") == ok
 
 
 def test_citations_are_taken_out():
@@ -191,6 +213,11 @@ def test_a_tool_call_written_as_text():
         return model.parse({"choices": [{"message": {"content": text}}]}).calls
 
     assert calls('ystack\n{"name": "search_help", "arguments": {"query": "x"}}\n</tool_call>')[0]["args"] == {"query": "x"}
+    assert calls('اضغط [refund_item(order_id="4021", sku="A", reason="damaged")]')[0]["args"] == {
+        "order_id": "4021",
+        "sku": "A",
+        "reason": "damaged",
+    }
     assert calls('{"name": "search_help", "argum') == calls('{"name": "Nadine"}') == calls("hello") == []
 
 

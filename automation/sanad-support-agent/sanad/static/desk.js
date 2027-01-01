@@ -35,8 +35,6 @@ const chatButton = (c) => el('button', { className: 'pick', ariaCurrent: String(
 const part = (title, rows) => rows.length ? [el('h2', {}, t(title)), ...rows] : []
 const drawList = once(({ d }) => {
   const by = (k) => d.chats.filter((c) => c.handled_by === k).map(chatButton)
-  const keep = document.activeElement?.closest?.('.ask') // don't take a half-written reason away
-  if (keep) return
   $('list').replaceChildren(el('h2', {}, t('decisions')), ...(d.waiting.length ? d.waiting.map(ask) : [el('p', { className: 'soft small', style: 'margin:0 6px' }, t('none'))]), ...part('yours', by('person')), ...part('sanads', by('sanad')), ...part('closed', by('closed').slice(0, 10)))
   $('me').textContent = d.me.name
   $('today').textContent = t('today').replace('{c}', d.today.chats).replace('{h}', d.today.handed).replace('{r}', d.today.refused)
@@ -55,9 +53,9 @@ const drawFrame = once(({ id, name, handled_by, reason, ticket }) => {
 const redraw = { talk: false }
 const title = (s) => s.kind === 'policy' ? [t(s.name), `${t(s.detail.decision)}${W[s.detail.why] ? `، ${t(s.detail.why)}` : ''}`] : s.kind === 'check' ? [t(s.name === 'passed' ? 'passed' : 'refused_answer')] : s.kind === 'tool' && s.detail.refused ? [t('tool_refused'), s.name] : s.kind === 'handover' ? [t('handover'), t(s.name)] : s.kind === 'problem' ? [t('problem'), s.name] : s.kind === 'action' ? [s.name.split(': ').map(t).join(': ')] : [t(s.name)]
 const tone = (s) => ({ customer: 'person', colleague: 'person', handover: 'person', problem: 'bad' })[s.kind] ?? (s.kind === 'check' ? (s.name === 'passed' ? 'good' : 'bad') : s.kind === 'policy' && s.detail.decision === 'deny' ? 'bad' : s.name.endsWith(': done') ? 'good' : '')
-const drawSteps = once((steps) => $('record').replaceChildren(el('h2', {}, t('record')), el('ul', {}, steps.map((s) => el('li', {}, el('div', { className: 'row', style: 'gap:8px' }, el('b', { className: tone(s) }, title(s)[0]), el('span', { className: 'gap' }), el('span', { className: 'small soft' }, time(s.at))),
+const drawSteps = once((steps) => ($('record').replaceChildren(el('h2', {}, t('record')), el('ul', {}, steps.map((s) => el('li', {}, el('div', { className: 'row', style: 'gap:8px' }, el('b', { className: tone(s) }, title(s)[0]), el('span', { className: 'gap' }), el('span', { className: 'small soft' }, time(s.at))),
   title(s)[1] && el('div', { className: 'small' }, title(s)[1]), s.tokens > 0 && el('div', { className: 'small soft' }, `${s.tokens} ${t('words')}، ${(s.ms / 1000).toFixed(1)}s`.replace('،', language() === 'ar' ? '،' : ',')),
-  Object.keys(s.detail).length > 0 && el('details', {}, el('summary', {}, t('details')), el('pre', { dir: 'ltr' }, JSON.stringify(s.detail, null, 1))))))))
+  Object.keys(s.detail).length > 0 && el('details', {}, el('summary', {}, t('details')), el('pre', { dir: 'ltr' }, JSON.stringify(s.detail, null, 1))))))), $('record').scrollTop = 1e6))
 
 function drawChat(c) {
   const { messages, steps, tokens, ...frame } = c
@@ -71,7 +69,9 @@ async function refresh() {
   try {
     const d = await api('api/desk')
     lastDesk = d
-    show(true); drawList({ d, open })
+    show(true)
+    const typing = document.activeElement
+    if (!(typing?.matches?.('.ask input') && typing.value)) drawList({ d, open }) // don't take a half-written reason away
     if (open) { lastChat = await api(`api/desk/chats/${open}`); drawChat(lastChat) }
   } catch (e) { if (e.status === 401) return show(false) }
   clearTimeout(timer); timer = setTimeout(refresh, document.hidden ? 8000 : 2000)

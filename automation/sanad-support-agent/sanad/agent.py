@@ -7,6 +7,7 @@ Everything is saved after each step, so a run goes on where it stopped, on any w
 import json
 import logging
 import re
+import uuid
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -24,9 +25,12 @@ Customer: {name}. Today: {today}.
 
 How you work:
 - Answer in {language}. Be warm, short and concrete: at most four sentences, no lists unless there are several orders.
-- Facts come only from tools. Before you state a rule, price, fee or period, call search_help. Before you say anything about an order, call list_orders or get_order.
+- Facts come only from tool results, never from memory. The customer's orders and the likeliest help sections are already there. If the sections don't answer the question, call search_help with other words. For a courier, tracking number, price or earlier refund, call get_order.
+- If no tool result answers the question, say that you don't know and call hand_to_person.
 - Put the id of the section you used after the sentence, like [S12].
-- If the customer wants a cancellation, another address or a refund, call the tool for it. Don't ask for permission in words first: the customer gets a button. If you don't know which order or item is meant, look at their orders, and ask only if it is still unclear.
+- Act, don't offer. Something arrived broken, wrong or missing, or the customer wants their money back: call refund_item now. They want to cancel: call cancel_order now. Another address: call change_address now. The tool itself asks the customer for a yes, so never ask "shall I?" in words.
+- Find the order yourself by comparing with their list: what arrived is "delivered", what can be cancelled is "preparing", and the newest that fits is the likely one. Ask for an order number only if two would fit equally well.
+- Name products and statuses in the customer's language. Never show a sku or an English status in Arabic.
 - If a tool says no, explain the reason in simple words and say what is possible instead.
 - Never say something is done unless a tool result says so.
 - Call hand_to_person if the customer asks for a human, is upset, reports a burning smell or sparks, or if you can't help.
@@ -114,6 +118,18 @@ def _sections(transcript: list[dict]) -> dict[int, dict]:
     for m in transcript:
         if m["role"] == "tool" and m["name"] == "search_help":
             out |= {int(s["id"][1:]): s for s in json.loads(m["content"]).get("sections", [])}
+    return out
+
+
+def _statuses(transcript: list[dict]) -> dict[str, str]:
+    """Order numbers and their latest known status."""
+    out = {}
+    for m in transcript:
+        if m["role"] == "tool":
+            data = json.loads(m["content"])
+            out |= {o["order_id"]: o["status"] for o in [*data.get("orders", []), data] if "order_id" in o and "status" in o}
+            if m["name"] == "cancel_order" and data.get("done"):
+                return {}  # the list from before is out of date
     return out
 
 
@@ -251,13 +267,16 @@ class Run:
                     self.transcript += _history(c, chat["id"], fresh[0]["id"])
                 self.transcript += [{"role": "user", "content": m["body"]} for m in fresh]
                 self.run["seen_message"] = fresh[-1]["id"]
-            if any(guard.danger(m["body"]) for m in fresh):
+                first = not any(m["role"] == "tool" for m in self.transcript)
+            if reason := next(filter(None, (guard.needs_person(m["body"]) for m in fresh)), ""):
                 self.save(c)
-                hand_over(c, chat, self.id, "danger", "Found by a word list, before any AI.")
+                hand_over(c, chat, self.id, reason, "Found by a word list, before any AI.")
                 return False
             if limit := self.limit(c, chat):
                 hand_over(c, chat, self.id, "limit", limit)
                 return False
+            if fresh:
+                self.prepare(c, chat, " ".join(m["body"] for m in fresh), first)
             self.save(c)
         system = SYSTEM.format(
             name=chat["name"].split()[0], today=f"{datetime.now(ZoneInfo(config.TZ)):%A %Y-%m-%d}", language=LANGUAGE[chat["language"]]
@@ -283,6 +302,25 @@ class Run:
                 return self.save(c)
             return self.answer(c, chat, reply.text)
 
+    def prepare(self, c: Conn, chat: dict, question: str, first: bool) -> None:
+        """The orders and the likeliest help sections are there from the start.
+
+        It saves two steps, and weaker models answer from memory if they have to ask for facts first. They can still search again.
+        """
+        wanted = [("list_orders", {})] * first + [("search_help", {"query": question[:200]})]
+        for name, args in wanted:
+            read, _ = tools.read_args(name, args)
+            if read is None:
+                continue
+            try:
+                data = tools.look(c, chat, name, read)
+            except (shop.Down, shop.Refused):
+                continue  # Questions about the rules can be answered without the orders.
+            call = {"id": f"c{uuid.uuid4().hex[:12]}", "name": name, "args": args}
+            self.transcript.append({"role": "assistant", "content": "", "calls": [call]})
+            self.result(call, data)
+            note(c, chat["id"], self.id, "tool", name, {"asked": args, "got": data, "from_the_start": True})
+
     def limit(self, c: Conn, chat: dict) -> str:
         if self.run["model_calls"] >= config.MAX_MODEL_CALLS:
             return f"No answer after {self.run['model_calls']} steps."
@@ -303,7 +341,12 @@ class Run:
         got = " ".join(m["content"] for m in self.transcript if m["role"] == "tool")
         done |= ({"refund_item"} if '"reference":' in got else set()) | ({"cancel_order"} if '"status": "cancelled"' in got else set())
         checked = guard.check(
-            text, *_known(c, chat, self.transcript), {i: s["title"] for i, s in _sections(self.transcript).items()}, done, chat["language"]
+            text,
+            *_known(c, chat, self.transcript),
+            {i: s["title"] for i, s in _sections(self.transcript).items()},
+            done,
+            chat["language"],
+            _statuses(self.transcript),
         )
         note(
             c,

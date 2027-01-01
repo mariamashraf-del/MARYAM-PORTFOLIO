@@ -6,13 +6,17 @@ was done that wasn't, or if it is not in a language the customer can read.
 
 import re
 from dataclasses import dataclass, field
+from datetime import date
 
 from .knowledge import fold
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
-AMOUNT = re.compile(
-    r"(\d+(?:[.,]\d+)*)\s*(?:-\s*)?(?:يوم|ايام|جنيه|شهر|شهور|اشهر|سنه|سنين|سنوات|ساعه|ساعات|%|٪|في الميه|days?|months?|years?|hours?|egp|pounds?|percent)"
-)
+_N = r"(\d+(?:[.,]\d+)*)\s*(?:-\s*)?(?:working )?"
+AMOUNTS = [
+    re.compile(_N + r"(?:يوم|ايام|شهر|شهور|اشهر|سنه|سنين|سنوات|ساعه|ساعات|days?|months?|years?|hours?)"),
+    re.compile(_N + r"(?:جنيه|egp|pounds?)"),
+    re.compile(_N + r"(?:%|٪|في الميه|percent)"),
+]
 CONTACT = re.compile(
     r"(?:https?://|www\.)\S+|[\w.+-]+@[\w-]+\.[\w.]+|\b[\w-]+\.(?:com|net|org|co|io|ru|info|shop|site|link|example)\b(?:/\S*)?", re.I
 )
@@ -25,8 +29,25 @@ DONE = {
 }
 SECRET = r"(?:رقم|بيانات|كود)[^.؟\n]{0,15}(?:الكارت|الفيزا|البطاقه|cvv)|كلمه (?:السر|المرور)|card (?:number|details)|cvv|password|pin code"
 
+WEEKDAYS = (
+    "الاثنين|الاتنين|monday",
+    "الثلاثاء|التلات|tuesday",
+    "الاربعاء|الاربع|wednesday",
+    "الخميس|thursday",
+    "الجمعه|friday",
+    "السبت|saturday",
+    "الاحد|الحد|sunday",
+)
 # Fire can't wait for a model, and mustn't depend on one.
 DANGER = r"شرار|شراره|ريحه (?:حريق|شياط)|بيتحرق|بتتحرق|بتولع|دخان|كهربتني|كهربني|اتكهربت|burning|sparks?\b|smok(?:e|ing)|electric shock|electrocuted|on fire"
+COMPLAINT = r"\b(?:ا|ن|ه)شتكي\b|\bشكوي\b|\bcomplaint\b|\bcomplain\b"
+STATUS = {
+    "preparing": r"بيتجهز|بيجهز|قيد التجهيز|preparing|being prepared",
+    "shipped": r"اتشحن|في الطريق|مع شركه الشحن|خرج للتوصيل|shipped|on its way|with the courier",
+    "delivered": r"اتسلم|تم التسليم|تم توصيل|delivered",
+    "cancelled": r"ملغي|اتلغي|cancell?ed",
+}
+NOT = r"(?:\bمش |\bما ?|\bلسه ما|\bnot |n't |\bbefore |\buntil |\bonce |\bif |\bلو |\bبعد ما |\bقبل ما )[^.\n]{0,12}$"
 PROMISE = r"\b(?:i'll|i will|let me|let's) (?:\w+ )?(?:search|check|look|find|fetch)|\b(?:هبحث|هدور|هشوف|هراجع|ساقوم|سابحث|ساتحقق|خليني اشوف|خليني ابحث|دعني ابحث|دعني اتحقق)\b"
 
 
@@ -37,8 +58,21 @@ class Check:
     cited: list[int] = field(default_factory=list)
 
 
-def danger(text: str) -> bool:
-    return re.search(DANGER, fold(text)) is not None
+def needs_person(text: str) -> str:
+    return "danger" if re.search(DANGER, fold(text)) else "complaint" if re.search(COMPLAINT, fold(text)) else ""
+
+
+def wrong_status(text: str, orders: dict[str, str]) -> str:
+    """Looks at sentences about one order that name another status than it has."""
+    for sentence in re.split(r"[.\n؟?!](?!\d)", fold(text)):
+        named = [o for o in orders if re.search(rf"\b{o}\b", sentence)]
+        if len(named) != 1:
+            continue
+        true = orders[named[0]]
+        said = [s for s, words in STATUS.items() if (m := re.search(words, sentence)) and not re.search(NOT, sentence[: m.start()])]
+        if said and true not in said:
+            return f"Order {named[0]} is {true}, not {said[0]}."
+    return ""
 
 
 def _plain(n: str) -> str:
@@ -51,7 +85,9 @@ def numbers(text: str) -> set[str]:
     return {_plain(n) for n in NUMBER.findall(fold(text))} | {part for n in NUMBER.findall(fold(text)) for part in re.split(r"[.,]", n)}
 
 
-def check(answer: str, said: str, facts: str, sections: dict[int, str], done: set[str], language: str = "") -> Check:
+def check(
+    answer: str, said: str, facts: str, sections: dict[int, str], done: set[str], language: str = "", orders: dict[str, str] | None = None
+) -> Check:
     """said: what the customer wrote. facts: what tools returned or the team said. done: actions that really happened."""
     known = f"{said} {facts}"
     cited = [int(n) for m in CITE.finditer(answer) for n in re.findall(r"\d+", m[0])]
@@ -64,21 +100,40 @@ def check(answer: str, said: str, facts: str, sections: dict[int, str], done: se
         out.problems.append("The answer is too long. Use at most five sentences.")
     if OTHER_SCRIPT.search(text):
         out.problems.append("The answer contains another language than Arabic or English.")
-    if re.search(r"</?\w+>|[{}]|\bS\d+\b|search_help|get_order|list_orders|hand_to_person", text):
+    if re.search(
+        r"</?\w+>|[{}]|\bS\d+\b|(?:search_help|get_order|list_orders|hand_to_person|refund_item|cancel_order|change_address)", text
+    ):
         out.problems.append("The answer contains technical text. Write plain sentences for the customer.")
     arabic = len(re.findall(r"[\u0621-\u064a]", text)) / max(len(re.findall(r"[^\W\d_]", text)), 1)
     if (language == "ar" and arabic < 0.5) or (language == "en" and arabic > 0.3):
         out.problems.append(f"The answer is in the wrong language. Write {'Egyptian Arabic' if language == 'ar' else 'English'}.")
+    if re.search(
+        r"(?:اضغط|دوس|اضغطي|دوسي|\bزر\b|الزر|زرار|(?:تلغيه|ترجعه|تغيره) من هنا)|(?:press|click|tap) (?:on )?(?:the|this) ", fold(text)
+    ):
+        out.problems.append("The customer sees no button now. Call the tool for the action, then a button appears.")
+    if wrong := wrong_status(text, orders or {}):
+        out.problems.append(wrong)
     if re.search(PROMISE, fold(text)):
         out.problems.append("You said that you will look something up. Don't announce it: call the tool now, or answer.")
     body = re.sub(r"^\s*\d+[.)-]\s", "", fold(text), flags=re.M)  # the numbers of a list
     allowed = numbers(known)
     if strange := [n for n in dict.fromkeys(NUMBER.findall(body)) if _plain(n) not in allowed]:
         out.problems.append(f"These numbers are in no source: {', '.join(strange[:5])}.")
-    # "Is it 90 days?" must not turn into "yes, 90 days": amounts and periods count only if the shop gave them.
+    # "Is it 90 days?" must not turn into "yes, 90 days". Such a number may be repeated only beside one the shop gave.
     given = numbers(facts)
-    if echoed := [n for n in dict.fromkeys(AMOUNT.findall(body)) if _plain(n) in allowed and _plain(n) not in given]:
-        out.problems.append(f"Only the customer said this, no source confirms it: {', '.join(echoed[:5])}.")
+    for unit in AMOUNTS:
+        said_here = unit.findall(body)
+        echoed = [n for n in dict.fromkeys(said_here) if _plain(n) in allowed and _plain(n) not in given]
+        if echoed and len(echoed) == len(set(said_here)):
+            out.problems.append(
+                f"Only the customer said this, no source confirms it: {', '.join(echoed[:5])}. Give the number from the help pages."
+            )
+    # Models are bad at working out weekdays. One is allowed if a date in the sources falls on it, or a source or the customer names it.
+    falls_on = {date(*map(int, d)).weekday() for d in re.findall(r"\b(20\d\d)-(0[1-9]|1[0-2])-([0-2]\d)\b", facts)}
+    for n, names in enumerate(WEEKDAYS):
+        pattern = rf"(?:\bيوم (?:{names})\b|\b(?:{names.split('|')[-1]})\b)"
+        if n not in falls_on and re.search(pattern, body) and not re.search(names, fold(known)):
+            out.problems.append("The weekday is wrong. Give the date instead.")
     low = fold(facts)
     if links := [m for m in dict.fromkeys(CONTACT.findall(text)) if fold(m).rstrip(".,؛،)") not in low]:
         out.problems.append(f"These links or addresses are in no source: {', '.join(links[:3])}.")

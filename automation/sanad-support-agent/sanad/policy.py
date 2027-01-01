@@ -40,7 +40,11 @@ def refund(
     if not 1 <= quantity <= left:
         return Decision("deny", "quantity_too_high", facts={"possible": left})
     if order["status"] != "delivered" or not order.get("delivered_at"):
-        return Decision("deny", "not_delivered_yet", facts={"status": order["status"]})
+        return Decision(
+            "deny",
+            "not_delivered_yet",
+            facts={"status": order["status"], "hint": "If the customer has it already, they mean another order."},
+        )
     days = CHANGED_MIND_DAYS if reason == "changed_mind" else FAULT_DAYS
     if now - datetime.fromisoformat(order["delivered_at"]) > timedelta(days=days):
         return Decision("deny", "too_late", facts={"days_allowed": days, "delivered_at": order["delivered_at"][:10]})

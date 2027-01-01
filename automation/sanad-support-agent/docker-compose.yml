@@ -20,6 +20,7 @@ x-env: &env
   AI_URL: ${AI_URL:-http://sim:8000/v1}
   AI_MODEL: ${AI_MODEL:-stand-in}
   AI_KEY: ${AI_KEY:-}
+  AI_EFFORT: ${AI_EFFORT:-}
   AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-60}
   AI_PRICE_IN: ${AI_PRICE_IN:-0}
   AI_PRICE_OUT: ${AI_PRICE_OUT:-0}
@@ -82,7 +83,7 @@ services:
     build: { context: ., target: tests }
     image: sanad-tests
     profiles: [tests]
-    environment: { <<: [*env, *secrets], API: "http://app:8000", SIM: "http://sim:8000" }
+    environment: { <<: [*env, *secrets], API: "http://app:8000", SIM: "http://sim:8000", CASES: "${CASES:-cases.json}" }
     depends_on: { app: { condition: service_healthy } }
 
 volumes:

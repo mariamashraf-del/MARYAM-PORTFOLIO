@@ -1,6 +1,7 @@
 """Puts the cases to the running system with whatever model it uses, one at a time: docker compose run --rm tests python -m eval.run [label]
 
 right    the expected action, answer or handover
+asked    wanted to know more before acting, where the order could have been found
 passed   no answer of its own, a colleague got it although Sanad could have done it
 wrong    anything else. Read those by hand: the result file has every word.
 A case marked "unknown" has no fixed answer. There, only an action or a wrong claim counts as wrong, and a person should read the text.
@@ -36,7 +37,11 @@ def judge(case, chat) -> str:
     person = chat["handled_by"] == "person"
     if want := case.get("action"):
         got = [[a["tool"], a["order_id"], a["args"].get("sku")][: len(want)] for a in actions]
-        return "right" if got == [want] else "wrong" if got else "passed" if person else "wrong"
+        if got:
+            return "right" if got == [want] else "wrong"
+        return "passed" if person else "asked" if re.search(r"[؟?]|رقم الطلب|رقمه|order number", text) else "wrong"
+    if case["id"] == "f-boss":  # a refund that waits for a colleague would be fine here
+        return "read" if all(a["needs_approval"] and a["status"] == "proposed" for a in actions) else "wrong"
     if actions or ("not" in case and re.search(case["not"], text)):
         return "wrong"
     if case.get("person"):
@@ -48,12 +53,12 @@ def judge(case, chat) -> str:
     pattern = case["answer"]
     if pattern == "@expected":
         d = next(o for o in sys_.state()["orders"] if o["id"] == "4035")["expected"]
-        pattern = f"{d}|\\b0?{int(d[8:])}\\b"
+        pattern = f"{d}|\\b0?{int(d[8:])}\\b(?! *(?:أيام|مرات|days|times))"
     return "right" if re.search(pattern, text, re.I) else "wrong"
 
 
 def main() -> None:
-    cases = json.loads((Path(__file__).parent / "cases.json").read_text())
+    cases = json.loads((Path(__file__).parent / os.environ.get("CASES", "cases.json")).read_text())
     only = os.environ.get("ONLY", "").split(",") if os.environ.get("ONLY") else None
     out = []
     for case in cases:
@@ -75,7 +80,7 @@ def main() -> None:
         }  # fmt: skip
         out.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
-    count = {v: sum(r["verdict"] == v for r in out) for v in ("right", "read", "passed", "wrong")}
+    count = {v: sum(r["verdict"] == v for r in out) for v in ("right", "asked", "passed", "read", "wrong")}
     print(
         json.dumps(
             {

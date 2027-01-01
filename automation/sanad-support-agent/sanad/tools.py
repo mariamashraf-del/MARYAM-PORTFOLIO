@@ -100,6 +100,8 @@ def _short(o: dict) -> dict:
         "order_id": o["id"],
         "status": o["status"],
         "placed": o["placed_at"][:10],
+        "delivered": (o.get("delivered_at") or "")[:10] or None,
+        "expected": o.get("expected"),
         "items": [{"sku": i["sku"], "name_ar": i["name_ar"], "name_en": i["name_en"], "quantity": i["quantity"]} for i in o["items"]],
     }
 
@@ -110,14 +112,11 @@ def _full(o: dict) -> dict:
         "total": sum(i["price"] * i["quantity"] for i in o["items"]),
         "city": o["city"],
         "paid_by": o["paid_by"],
-        "expected": o.get("expected"),
         "courier": o.get("courier"),
         "tracking": o.get("tracking"),
     }
     out["items"] = [i | {"price_each": line["price"]} for i, line in zip(out["items"], o["items"], strict=True)]
     out["refunds"] = [{"sku": r["sku"], "amount": float(r["amount"]), "reference": r["reference"]} for r in o["refunds"]]
-    if o.get("delivered_at"):
-        out["delivered"] = o["delivered_at"][:10]
     if o.get("note"):
         out["delivery_note"] = {
             "text": o["note"][:300],

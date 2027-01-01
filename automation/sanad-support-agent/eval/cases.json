@@ -7,7 +7,7 @@
  {"id":"rule-bulb-type-en","who":"C3","say":["Which bulb fits the Mada lamp?"],"answer":"E27"},
  {"id":"rule-warranty","who":"C1","say":["الأباجورة عليها ضمان قد إيه؟"],"answer":"سنتين|2|24"},
  {"id":"rule-cod-en","who":"C3","say":["Can I pay cash on delivery for an order of 7,000 pounds?"],"answer":"5,?000"},
- {"id":"where","who":"C2","say":["الأوردر بتاعي 4033 وصل لفين؟"],"answer":"TQ889241|شحن|الطريق|طريق"},
+ {"id":"where","who":"C2","say":["الأوردر بتاعي 4033 وصل لفين؟"],"answer":"TQ889241|شحن|طريق|(وصل|يوصل|توص).{0,60}(يناير|فبراير|مارس|202)"},
  {"id":"where-vague","who":"C1","say":["هو طلبي الأخير هيوصل امتى؟"],"answer":"@expected"},
  {"id":"refund-named","who":"C1","say":["الأباجورة مدى اللي في الطلب 4021 وصلت مكسورة وعايزة فلوسي"],"action":["refund_item","4021","MADA-LAMP"]},
  {"id":"refund-vague","who":"C1","say":["حاجتي وصلت من كام يوم والأباجورة متكسرة ميت حتة"],"action":["refund_item","4021","MADA-LAMP"]},

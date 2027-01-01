@@ -19,3 +19,4 @@ Business automations that run on your own computer with simulated services and i
 | Project | What it is | Status |
 | --- | --- | --- |
 | [takeed-order-confirmation](./automation/takeed-order-confirmation) | Confirms cash-on-delivery orders on WhatsApp before they ship | Complete |
+| [makan-waiting-list](./automation/makan-waiting-list) | Offers cancelled clinic appointments to the waiting list | Complete |

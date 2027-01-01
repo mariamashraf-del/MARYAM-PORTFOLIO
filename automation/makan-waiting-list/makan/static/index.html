@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكان</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="office.css">
+<script type="module" src="office.js"></script>
+</head>
+<body>
+<form id="login" hidden>
+  <p class="mark"><img src="icon.svg" alt="" width="44" height="44"><strong data-t="name"></strong></p>
+  <h1 data-t="sign_in_title"></h1>
+  <label><span data-t="your_name"></span><input name="name" autocomplete="name" required maxlength="80"></label>
+  <label><span data-t="password"></span><input name="password" type="password" autocomplete="current-password" required></label>
+  <p id="login-error" role="alert"></p>
+  <button class="main" data-t="sign_in"></button>
+  <button type="button" class="link" data-lang></button>
+</form>
+<div id="office" hidden>
+  <header>
+    <p class="mark"><img src="icon.svg" alt="" width="34" height="34"><strong id="clinic"></strong></p>
+    <nav><button id="tab-day" data-t="day"></button><button id="tab-list" data-t="list"></button></nav>
+    <p class="who"><span id="reader" class="soft"></span><span id="me"></span><button class="link" data-lang></button><button id="out" class="link" data-t="sign_out"></button></p>
+  </header>
+  <p id="offline" role="status" hidden data-t="offline"></p>
+  <main id="day">
+    <section id="board">
+      <div class="dates"><button id="prev" aria-label="previous"></button><h2 id="date"></h2><button id="next" aria-label="next"></button></div>
+      <div id="doctors" role="tablist"></div>
+      <div id="grid"></div>
+    </section>
+    <aside id="side" aria-live="polite"></aside>
+  </main>
+  <main id="list" hidden>
+    <section><h2 data-t="list_title"></h2><p class="soft" data-t="list_intro"></p><ol id="people"></ol></section>
+    <form id="add"></form>
+  </main>
+</div>
+<dialog id="ask"><form method="dialog"><h2></h2><p></p><div class="acts"><button class="main" value="yes"></button><button value="no" data-t="back"></button></div></form></dialog>
+</body>
+</html>

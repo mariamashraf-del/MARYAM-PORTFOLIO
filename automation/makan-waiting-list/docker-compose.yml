@@ -1,0 +1,76 @@
+name: makan
+
+x-app: &app
+  build: { context: ., target: app }
+  image: makan
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-env: &env
+  DATABASE_URL: postgres://makan_app:${APP_DB_PASSWORD}@postgres:5432/makan
+  WHATSAPP_URL: ${WHATSAPP_URL:-http://sim:8000/v1}
+  WHATSAPP_PHONE_ID: ${WHATSAPP_PHONE_ID:-100000000000001}
+  WHATSAPP_TOKEN: ${WHATSAPP_TOKEN}
+  AI_URL: ${AI_URL:-http://sim:8000/ai}
+  AI_MODEL: ${AI_MODEL:-offline-rules}
+  AI_KEY: ${AI_KEY:-}
+  TIME_ZONE: ${TIME_ZONE:-Africa/Cairo}
+  QUIET_FROM: ${QUIET_FROM:-21:00}
+  QUIET_TO: ${QUIET_TO:-09:00}
+  MINUTE_SECONDS: ${MINUTE_SECONDS:-60}
+  DEMO: ${DEMO:-0}
+
+x-secrets: &secrets
+  WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET}
+  WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN}
+  OFFICE_PASSWORD: ${OFFICE_PASSWORD}
+  SESSION_SECRET: ${SESSION_SECRET}
+  CLINIC_SECRET: ${CLINIC_SECRET}
+  CALENDAR_KEY: ${CALENDAR_KEY}
+  OWNER_DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/makan
+  APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: makan }
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "makan"], interval: 2s, retries: 30 }
+
+  api:
+    <<: *app
+    command: uvicorn makan.api:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment: { <<: [*env, *secrets], HTTPS: "${HTTPS:-false}" }
+    ports: ["127.0.0.1:8100:8000"]
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"], interval: 3s, retries: 20 }
+
+  # Two copies on purpose: the demo shows that they don't get in each other's way.
+  worker:
+    <<: *app
+    command: python -m makan.worker
+    environment: *env
+    deploy: { replicas: 2 }
+    depends_on: { api: { condition: service_healthy } }
+
+  # Simulated WhatsApp and reader. Remove this for real use.
+  sim:
+    <<: *app
+    command: uvicorn sim.app:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment: { MAKAN_URL: "http://api:8000", WHATSAPP_APP_SECRET: "${WHATSAPP_APP_SECRET}", WHATSAPP_TOKEN: "${WHATSAPP_TOKEN}", WHATSAPP_PHONE_ID: "${WHATSAPP_PHONE_ID:-100000000000001}" }
+    ports: ["127.0.0.1:8101:8000"]
+
+  # docker compose run --rm --build tests
+  tests:
+    build: { context: ., target: tests }
+    image: makan-tests
+    profiles: [tests]
+    environment: { <<: [*env, *secrets], API: "http://api:8000", SIM: "http://sim:8000" }
+    depends_on: { api: { condition: service_healthy } }
+
+volumes:
+  data:

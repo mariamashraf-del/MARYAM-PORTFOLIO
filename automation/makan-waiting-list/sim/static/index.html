@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makan, patients’ phones</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sim.css">
+<script type="module" src="sim.js"></script>
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="" width="40" height="40">
+  <div><h1>Patients’ phones</h1><p class="soft">A simulated WhatsApp with invented patients. In this demo, one minute of waiting lasts two seconds.</p></div>
+  <a href="http://localhost:8100" target="_blank" rel="noopener">Open the reception desk</a>
+</header>
+<section id="controls">
+  <button id="everyone" class="main" disabled>Everyone taps yes at once</button>
+  <label>WhatsApp <select data-fault="whatsapp"><option value="works">Works</option><option value="down">Is down</option><option value="lost">Can’t deliver</option></select></label>
+  <label>Reader of replies <select data-fault="reader"><option value="works">Works</option><option value="down">Is down</option><option value="nonsense">Answers nonsense</option><option value="yes_to_all">Takes everything for a yes</option></select></label>
+</section>
+<main id="phones"></main>
+</body>
+</html>

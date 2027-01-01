@@ -1,0 +1,19 @@
+body { background: #1f1b2d; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px 28px; background: #fff; }
+header a { margin-inline-start: auto; color: inherit; text-underline-offset: 3px; }
+#controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; padding: 14px 28px 18px; background: #fff; }
+#controls label { width: 220px; }
+#everyone { min-height: 44px; }
+#phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; align-items: start; padding: 24px 28px 60px; }
+.phone { background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; height: 400px; }
+.phone.quiet { height: auto; opacity: .75; }
+.phone h2 { font-size: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+.phone h2 bdi:last-child { font-weight: 400; font-size: 13px; color: var(--soft); }
+.chat { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--tint); }
+.quiet .chat { display: none; }
+.chat p { max-width: 88%; padding: 8px 12px; border-radius: 12px; background: #fff; align-self: start; font-size: 14px; line-height: 1.6; }
+.chat p.patient { background: var(--won-tint); align-self: end; }
+.chat div { display: grid; gap: 4px; width: 88%; } .chat div button { background: #fff; border-color: var(--line); border-radius: 10px; min-height: 38px; color: #0a5c86; font-size: 14px; }
+.chat div button:hover { background: var(--booked); }
+.phone form { display: flex; gap: 6px; padding: 8px; } .phone form input { border-radius: 20px; } .phone form button { flex: none; }
+@media (max-width: 600px) { header, #controls, #phones { padding-inline: 16px; } header a { margin: 0; } #controls label { width: 100%; } }

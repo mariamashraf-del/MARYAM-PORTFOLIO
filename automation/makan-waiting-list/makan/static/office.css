@@ -1,0 +1,64 @@
+#login { max-width: 360px; margin: 9vh auto 0; padding: 0 20px; display: grid; gap: 16px; justify-items: start; }
+#login label { width: 100%; } #login h1 { font-size: 26px; line-height: 1.25; } #login .mark strong { font-size: 22px; }
+#login-error { color: var(--free-ink); } #login-error:empty { display: none; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 12px 28px; border-bottom: 1px solid var(--line); }
+header .mark strong { font-size: 18px; }
+nav { display: flex; gap: 4px; }
+nav button { border-color: transparent; } nav button[aria-current] { background: var(--ink); color: #fff; }
+.who { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; font-size: 14px; }
+#offline { background: var(--free); color: #1f1b2d; padding: 6px 28px; }
+#day { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: start; max-width: 1500px; margin: 0 auto; }
+#board { padding: 20px 28px 40px; }
+#side { padding: 20px 28px 40px; border-inline-start: 1px solid var(--line); min-height: calc(100vh - 66px); display: grid; gap: 26px; align-content: start; }
+.dates { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.dates h2 { min-width: 11em; text-align: center; } .dates button { width: 40px; padding: 0; }
+.dates svg { width: 16px; height: 16px; display: block; margin: auto; } [dir=rtl] .dates svg { transform: scaleX(-1); }
+#doctors { display: none; }
+#grid { display: grid; grid-template-columns: 52px repeat(var(--n), minmax(0, 1fr)); gap: 0 10px; }
+.head { padding: 6px 4px 10px; font-weight: 650; }
+.hours, .col { position: relative; height: var(--h); }
+.hours span { position: absolute; inset-inline-end: 4px; transform: translateY(-50%); font-size: 13px; color: var(--soft); }
+.col { background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% var(--hour); border-bottom: 1px solid var(--line); }
+.slot { position: absolute; inset-inline: 0; display: block; width: 100%; min-height: 0; border: 0; border-radius: 6px; text-align: start; padding: 4px 10px; background: var(--booked); overflow: hidden; line-height: 1.3; }
+.slot b { font-weight: 550; font-size: 14px; } .slot small { display: block; font-size: 13px; color: #4b4560; }
+.slot.tight { padding-block: 0; display: flex; align-items: center; gap: 8px; } .slot.tight small { display: inline; white-space: nowrap; }
+.slot:hover { background: #d6cfea; }
+.slot.won { background: var(--won-tint); box-shadow: inset 0 0 0 1.5px var(--won); } .slot.won small { color: var(--won); }
+.slot.free { background: #fff; border: 2.5px dashed var(--free); color: var(--free-ink); } .slot.free small { color: var(--free-ink); }
+.slot.free.stuck { background: #ffe5de; border-style: solid; }
+.slot[aria-pressed=true] { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 2; }
+.alert { padding: 12px 14px; background: #ffe5de; border-radius: 8px; display: grid; gap: 4px; }
+.alert + .alert { margin-top: 8px; } .alert q { quotes: none; } .alert.medical { background: var(--free); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.acts button { font-size: 14px; }
+.phone { direction: ltr; unicode-bidi: isolate; white-space: nowrap; color: inherit; }
+.round { margin-top: 18px; } .round h3 { margin-bottom: 6px; display: flex; justify-content: space-between; gap: 12px; }
+.round ul, .log, .call { list-style: none; margin: 0; padding: 0; }
+.round li { padding: 9px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 0 12px; }
+.round li small { grid-column: 1; color: var(--soft); font-size: 13px; }
+.round li span { font-size: 14px; } .round li.accepted strong, .round li.accepted span { color: var(--won); font-weight: 650; }
+.round li:not(.accepted, .sent, .queued) strong { font-weight: 450; color: var(--soft); }
+.time { height: 8px; border-radius: 4px; background: var(--tint); overflow: hidden; margin: 2px 0 8px; } .time i { display: block; height: 100%; background: var(--free); transition: width 1s linear; }
+.log li { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 3px 0; font-size: 14px; } .log time { color: var(--soft); }
+.call li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 6px 0; border-top: 1px solid var(--line); } .call button { margin-inline-start: auto; font-size: 14px; min-height: 36px; }
+details summary { cursor: pointer; font-weight: 650; font-size: 14px; min-height: 32px; }
+#list { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; max-width: 1240px; margin: 0 auto; padding: 24px 28px 60px; align-items: start; }
+#list[hidden], #day[hidden] { display: none; }
+#people { list-style: none; counter-reset: p; margin: 18px 0 0; padding: 0; }
+#people li { counter-increment: p; display: grid; grid-template-columns: 34px minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: 2px 14px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
+#people li::before { content: counter(p); font-weight: 650; font-size: 17px; }
+#people .urgent { color: var(--free-ink); font-weight: 650; }
+#add { display: grid; gap: 12px; background: var(--tint); border-radius: 12px; padding: 20px; }
+#add .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#add .check { display: flex; gap: 10px; align-items: start; } #add .check input { width: 20px; min-height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--ink); }
+#add [role=alert]:empty { display: none; } #add [role=alert] { color: var(--free-ink); }
+dialog { border: 0; border-radius: 14px; padding: 24px; max-width: 420px; color: inherit; box-shadow: 0 20px 60px #1f1b2d55; } dialog::backdrop { background: #1f1b2d80; } dialog p { margin-top: 8px; }
+@media (max-width: 1080px) {
+  #day, #list { grid-template-columns: minmax(0, 1fr); gap: 24px; } #side { border: 0; border-top: 1px solid var(--line); min-height: 0; }
+}
+@media (max-width: 700px) {
+  header, #board, #side { padding-inline: 16px; } #list { padding-inline: 16px; } .who { margin: 0; }
+  #doctors { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; } #doctors button { flex: none; font-size: 14px; } #doctors button[aria-selected=true] { background: var(--ink); color: #fff; }
+  #grid { grid-template-columns: 46px minmax(0, 1fr); } .head, .col:not(.on) { display: none; }
+  #people li { grid-template-columns: 28px 1fr auto; } #people li > :nth-child(2) { grid-column: 2 / 4; grid-row: 2; } #side { order: -1; border: 0; border-bottom: 1px solid var(--line); }
+}

@@ -31,12 +31,14 @@ AI has one job: reading free text. It does not decide, does not write to custome
 
 | Step | Done by | Why |
 | --- | --- | --- |
-| Understanding "مش موجود النهارده، بكره أحسن" | AI | Word lists understood only part of our test replies; see [Results](#results) |
+| Understanding "مش موجود النهارده، بكره أحسن" | AI | Word lists can't cover everything people write. The model has to be good enough, though; see [Results](#results) |
 | Splitting an address into parts | AI | People write addresses in any order |
 | Scoring risk, choosing the next step | Rules | The office must be able to see why |
 | Texts to customers | Fixed messages | An invented promise would be the shop's problem |
 
 Every AI answer is checked. It must fit a fixed shape, and an address part that is not in the customer's own text is dropped. Below 60% confidence, or 80% for a cancellation, the customer is asked again.
+
+A written yes or no is only carried out when the customer's own words show it, whatever the model says. Code works out which day "الخميس الجاي" is. This rule came from testing: a small model read "هرد عليكم" (I'll get back to you) as a yes, and was 95% sure.
 
 ## Run the demo
 
@@ -92,9 +94,9 @@ npm ci
 
 | Command | What it checks |
 | --- | --- |
-| `npm test` | 32 tests of the rules, messages, AI checks and input formats. Needs nothing running |
+| `npm test` | 33 tests of the rules, messages, AI checks and input formats. Needs nothing running |
 | `npm run test:e2e` | 21 scenarios against the running demo, about two minutes |
-| `npm run eval` | How well the connected reader understands 60 replies |
+| `npm run eval` | How well the connected reader understands 60 replies. `MESSAGES=second-look` uses 22 others |
 | `npm run check` | Types, and that the workflow files match the code |
 
 The scenarios include duplicate webhooks, forged signatures, replayed calls, an AI that is down, talks nonsense or invents an address, a courier that is down or refuses, WhatsApp failures, orders hidden in customer messages, and twenty orders at once.
@@ -103,14 +105,31 @@ The scenarios include duplicate webhooks, forged signatures, replayed calls, an 
 
 These were measured on this demo. They are not results from a real shop.
 
-**Behaviour.** All 32 unit tests and all 21 scenarios pass on a clean database.
+**Behaviour.** All 33 unit tests and all 21 scenarios pass on a clean database.
 
-**Reading replies.** The same 60 invented replies, in Egyptian Arabic, Franco-Arabic and English:
+**Reading replies.** 60 invented replies in Egyptian Arabic, Franco-Arabic and English. Two small open models ran on an ordinary processor, without a graphics card:
 
-| Reader | Meaning right | Address parts right | Days right | Wrongly confirmed or cancelled |
-| --- | --- | --- | --- | --- |
-| Word lists in the sandbox, no AI | 39 of 60 | 12 of 20 | 7 of 10 | 0 |
-<!-- models -->
+| Reader | Meaning right | Address parts right | Days right | Wrongly confirmed or cancelled | Typical time |
+| --- | --- | --- | --- | --- | --- |
+| Word lists in the sandbox, no AI | 41 of 60 | 12 of 20 | 8 of 10 | 0 | under 0.1 s |
+| gemma3:4b | 38 of 60 | 9 of 20 | 5 of 10 | 0, was 19 | 12 s |
+| qwen2.5:7b | 42 of 60 | 11 of 20 | 9 of 10 | 0, was 14 | 13 s |
+
+"Was" is before two rules were added because of this test: a yes or no must show in the customer's words, and code works out the dates. The new numbers apply those rules to the same recorded answers.
+
+Rules made for one test can look better than they are, so 22 other replies were written afterwards:
+
+| Reader | Meaning right | Wrongly confirmed or cancelled |
+| --- | --- | --- |
+| Word lists | 14 of 22 | 0 |
+| gemma3:4b | 10 of 22 | 2 |
+| qwen2.5:7b | 12 of 22 | 1 |
+
+What this says:
+
+- **These two small models are not good enough for a real shop.** They are no better than simple word lists.
+- The rules stop most harmful mistakes, not all. One that got through was "تمام وزودوا واحد كمان" (fine, and add one more), read as a plain yes.
+- A larger model has not been tested yet. Measure it with `npm run eval` before using it.
 
 Every mistake is listed in [eval/results](eval/results).
 
@@ -161,6 +180,7 @@ Change the rules in `logic/`, then run `npm run build:workflows` and `docker com
 
 - **Never connected to the real WhatsApp, a real shop or a real courier.** The requests follow WhatsApp's published format, and the sandbox checks the main rules, but only a live account can prove it.
 - WhatsApp charges for some messages and must approve the templates. Check [the current prices](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) first.
+- **No AI model good enough for live use has been tested.** Only two small ones were, and they fell short.
 - The risk points are sensible guesses. A shop should tune them with its own history.
 - The office has one shared password. A larger team needs accounts with roles.
 - Voice notes and photos are not read. The customer is asked to write.

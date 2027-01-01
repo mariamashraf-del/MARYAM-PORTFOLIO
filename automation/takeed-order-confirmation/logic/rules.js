@@ -118,6 +118,7 @@ export function decideMessage(c) {
   if (intent === 'postpone') {
     const day = reading?.postpone_to
     const today = localDay(c.now, settings.time_zone)
+    if (!day && order.asked === 'day') return done(review('The customer wants a later day, but didn’t say which.', { set, note: 'No day given again', say: 'being_checked' }))
     if (!day) return done({ to: null, set: { ...set, asked: 'day', ...(order.status === 'awaiting_customer' && { next_action_at: wait(c) }) }, note: 'Wants a later day', say: 'ask_day' })
     if (day <= today || day > addDays(today, settings.max_postpone)) return done(review(`The customer asked for ${day}, which we can’t promise.`, { set, note: 'Asked for a day out of range', say: 'being_checked' }))
     if (order.status === 'confirmed') return done({ to: null, set: { ...set, deliver_on: day }, note: `Moved to ${day}`, say: 'confirmed_for' })

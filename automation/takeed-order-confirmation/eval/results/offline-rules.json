@@ -2,9 +2,9 @@
   "model": "offline-rules",
   "messages": 60,
   "intent": {
-    "right": 39,
+    "right": 41,
     "of": 60,
-    "percent": 65
+    "percent": 68
   },
   "address_parts": {
     "right": 12,
@@ -12,13 +12,13 @@
     "percent": 60
   },
   "days": {
-    "right": 7,
+    "right": 8,
     "of": 10,
-    "percent": 70
+    "percent": 80
   },
   "unusable_answers": 0,
   "wrongly_confirmed_or_cancelled": 0,
-  "median_ms": 6,
+  "median_ms": 5,
   "mistakes": [
     {
       "text": "تماااام 👍",
@@ -124,20 +124,6 @@
       "got": "question",
       "confidence": 0.8,
       "acted_on": true
-    },
-    {
-      "text": "momken yom el 7ad",
-      "expected": "postpone",
-      "got": "unclear",
-      "confidence": 0.3,
-      "acted_on": false
-    },
-    {
-      "text": "يوم ١٢ في الشهر لو سمحت",
-      "expected": "postpone",
-      "got": "unclear",
-      "confidence": 0.3,
-      "acted_on": false
     },
     {
       "text": "لما اقبض",

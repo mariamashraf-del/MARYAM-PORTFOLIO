@@ -29,7 +29,7 @@ The team only sees orders that need a person: a question, a refusal history, a r
 
 ## What was tested
 
-Twenty-one complete scenarios run against the working system, from a simple "yes" to an AI that invents an address. The results of the reading test are in the [README](../README.md#results).
+Twenty-one complete scenarios run against the working system, from a simple "yes" to an AI that invents an address. The AI part was measured on its own. Two small free models misread many replies, and that led to a rule: no order ships or gets cancelled on the AI's word alone. A stronger model still has to be tested before real use. The numbers are in the [README](../README.md#results).
 
 ## What it could be worth
 

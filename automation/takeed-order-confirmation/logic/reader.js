@@ -1,4 +1,4 @@
-import { isGrounded, plain } from './text.js'
+import { findDay, isGrounded, plain } from './text.js'
 
 // The only place where AI is used: turning a customer's own words into fields.
 // The answer is never trusted as it is. It must fit this shape, and every part of an address must be in the customer's text.
@@ -7,9 +7,24 @@ export const INTENTS = ['confirm', 'cancel', 'change_address', 'postpone', 'chan
 export const ADDRESS_PARTS = ['city', 'area', 'street', 'building', 'floor', 'landmark']
 const CITIES = ['القاهره', 'الجيزه', 'الاسكندريه', 'القليوبيه', 'الدقهليه', 'الشرقيه', 'الغربيه', 'المنوفيه', 'البحيره', 'دمياط', 'بورسعيد', 'الاسماعيليه', 'السويس', 'كفر الشيخ', 'الفيوم', 'بني سويف', 'المنيا', 'اسيوط', 'سوهاج', 'قنا', 'الاقصر', 'اسوان', 'cairo', 'giza', 'alexandria']
 
-// Words of refusal, as plain() writes them. A model that reads one of these as a yes is not believed:
-// small models did exactly that, and were sure of it. Asking again costs a message, a wrong yes costs a trip.
-const REFUSALS = new Set(['لا', 'لاء', 'مش', 'موش', 'بلاش', 'الغي', 'الغيه', 'الغوا', 'الغوه', 'الغاء', 'كنسل', 'msh', 'mesh', 'mish', 'mosh', 'la', 'laa', 'la2', 'no', 'not', 'dont', 'don', 'cancel', 'elghy', 'elghi'])
+// A yes ships a parcel and a no cancels an order, so a model's word is not enough for either: the customer's own words must show it.
+// Small models answered "confirm", 95% sure, to "I'll get back to you". When the words don't show it, the customer is asked again with buttons.
+const set = (s) => new Set(s.split(' '))
+const YES = set('تمام تمم ايوه ايوا اه اها نعم ماشي موافق موافقه اوك اوكي اوكيه اكيد اكد اكدوا اكدي اكدلي مظبوط مضبوط صح حاضر ok okay yes yep yeah sure confirm confirmed correct aywa aiwa ah tamam mashy mashi akid akeed akedo mazboot')
+const NO = set('لا لاء لالا بلاش الغي الغيه الغوا الغوه الغيها الغوها الغاء كنسل كنسلوا no nope cancel la laa la2 elghy elghi elgho')
+const NEGATION = set('مش موش مو msh mesh mish mosh not dont don')
+const WANT = /^(عايز|عاوز|محتاج|3ayz|3ayez|3awz|3awez|want|need)/
+// Something was added to the yes, and the model left it out.
+const CONDITION = set('بس لكن لو بدل but if بكره بكرا بعد السبت الحد الاحد الاتنين الاثنين التلات الثلاثاء الاربع الاربعاء الخميس الجمعه bokra tomorrow saturday sunday monday tuesday wednesday thursday friday')
+
+/** Do the customer's own words show this yes or no? */
+export function isShown(intent, source) {
+  const w = plain(source).replace(/(.)\1{2,}/gu, '$1').split(' ')
+  const has = (s) => w.some((x) => s.has(x))
+  if (intent === 'cancel') return has(NO) || w.some((x, i) => NEGATION.has(x) && w.slice(i + 1, i + 3).some((y) => WANT.test(y)))
+  if (intent === 'confirm') return (has(YES) || /[👍👌✅]/u.test(source)) && !has(NO) && !has(NEGATION) && !has(CONDITION) && !/[\d?؟]/.test(w.join(' ') + source)
+  return true
+}
 
 export function buildRequest({ task, text, asked, today, model }) {
   const weekday = new Date(`${today}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })
@@ -34,7 +49,7 @@ export function buildRequest({ task, text, asked, today, model }) {
 }
 
 /** Checks a model's answer. Returns { ok: true, value } or { ok: false, error }. */
-export function readAnswer(content, source) {
+export function readAnswer(content, source, today) {
   let a
   try {
     a = JSON.parse(String(content ?? '').replace(/^\s*```(?:json)?|```\s*$/g, ''))
@@ -55,7 +70,8 @@ export function readAnswer(content, source) {
     if (isGrounded(text, source) || (part === 'city' && CITIES.includes(plain(text)))) address[part] = text
     else dropped.push(part)
   }
-  const day = typeof a.postpone_to === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.postpone_to) && !Number.isNaN(Date.parse(a.postpone_to)) ? a.postpone_to : null
-  const doubted = a.intent === 'confirm' && plain(source).split(' ').some((w) => REFUSALS.has(w))
+  // The model only says that they want another day. Which day is worked out from their words.
+  const day = a.intent === 'postpone' ? findDay(source, today) : null
+  const doubted = !isShown(a.intent, source)
   return { ok: true, value: { intent: doubted ? 'unclear' : a.intent, confidence: doubted ? 0 : a.confidence, address, dropped, postpone_to: day, language: a.language === 'en' ? 'en' : 'ar' } }
 }

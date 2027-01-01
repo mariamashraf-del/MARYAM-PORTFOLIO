@@ -1,0 +1,80 @@
+{
+  "model": "offline-rules",
+  "messages": 22,
+  "intent": {
+    "right": 14,
+    "of": 22,
+    "percent": 64
+  },
+  "address_parts": {
+    "right": 4,
+    "of": 5,
+    "percent": 80
+  },
+  "days": {
+    "right": 3,
+    "of": 3,
+    "percent": 100
+  },
+  "unusable_answers": 0,
+  "wrongly_confirmed_or_cancelled": 0,
+  "median_ms": 6,
+  "mistakes": [
+    {
+      "text": "زي الفل ابعتوه",
+      "expected": "confirm",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "لقيته ارخص في حته تانيه",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "no thanks I changed my mind",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "اه بس العمارة 8 مش 6",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "عايزاه اسود مش ابيض",
+      "expected": "change_order",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "لو مطلعش حلو ارجعه ازاي",
+      "expected": "question",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "المندوب هيكلمني قبلها",
+      "expected": "question",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    },
+    {
+      "text": "شيلوا رقمي من عندكم",
+      "expected": "stop",
+      "got": "unclear",
+      "confidence": 0.3,
+      "acted_on": false
+    }
+  ]
+}

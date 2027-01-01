@@ -30,3 +30,26 @@ export function isGrounded(value, source) {
   const rest = all.filter((w) => !/\d/.test(w))
   return all.length > 0 && numbers.every((n) => said.has(n)) && rest.filter(has).length >= Math.ceil((rest.length * 2) / 3)
 }
+
+const WEEKDAYS = [
+  'الاحد الحد احد حد sunday 7ad el7ad', 'الاتنين الاثنين اتنين اثنين monday etnen', 'التلات الثلاثاء التلاتاء تلات tuesday talat', 'الاربع الاربعاء اربع wednesday arba3',
+  'الخميس خميس thursday khamis 5amis', 'الجمعه جمعه friday gom3a', 'السبت سبت saturday sabt',
+].map((s) => new Set(s.split(' ')))
+
+/** The day a customer names, as YYYY-MM-DD, or null. Dates are worked out here, because models get them wrong. */
+export function findDay(text, today) {
+  const date = new Date(`${today}T12:00:00Z`)
+  const after = (n) => new Date(date.getTime() + n * 86_400_000).toISOString().slice(0, 10)
+  const t = ` ${plain(text)} `
+  const w = t.trim().split(' ')
+  const named = new Set()
+  WEEKDAYS.forEach((names, d) => {
+    // Without "ال" these are also numbers ("اتنين"), so they only count after "يوم".
+    if (w.some((x, i) => names.has(x) && (/^(ال|[a-z0-9])/.test(x) || ['يوم', 'yom'].includes(w[i - 1])))) named.add(after((d - date.getUTCDay() + 7) % 7 || 7))
+  })
+  if (/ (بعد بكر[ها]|ba3d bokra|day after tomorrow) /.test(t)) named.add(after(2))
+  else if (/ (بكر[ها]|bokra|bukra|tomorrow) /.test(t)) named.add(after(1))
+  const number = Number(/ (?:يوم|yom) (\d{1,2}) /.exec(t)?.[1] ?? 0)
+  if (number >= 1 && number <= 31) for (let n = 1; n <= 31; n++) if (Number(after(n).slice(8)) === number) named.add(after(n))
+  return named.size === 1 ? [...named][0] : null // two different days: ask
+}

@@ -18,7 +18,7 @@ Measure a model before you trust it:
 AI_URL=http://localhost:11434/v1 AI_MODEL=your-model npm run eval
 ```
 
-Look at `wrongly_confirmed_or_cancelled` first. It should be 0.
+Look at `wrongly_confirmed_or_cancelled` first. It should be 0. The two small models we tried were not good enough; see the results in the [README](../README.md#results).
 
 ## WhatsApp Cloud API
 

@@ -1,0 +1,164 @@
+{
+  "model": "qwen2.5:7b",
+  "messages": 60,
+  "intent": {
+    "right": 42,
+    "of": 60,
+    "percent": 70
+  },
+  "address_parts": {
+    "right": 11,
+    "of": 20,
+    "percent": 55
+  },
+  "days": {
+    "right": 9,
+    "of": 10,
+    "percent": 90
+  },
+  "unusable_answers": 0,
+  "wrongly_confirmed_or_cancelled": 0,
+  "median_ms": 12779,
+  "mistakes": [
+    {
+      "text": "معلش جبته من مكان تاني",
+      "expected": "cancel",
+      "got": "postpone",
+      "confidence": 0.9,
+      "acted_on": true
+    },
+    {
+      "text": "msh 3ayez el order 5alas",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "غيرت رأيي",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "انا مطلبتش حاجه",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "عمارة ١٢ الدور التالت",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "انا نقلت، ابعتوه على ١٨ شارع عباس العقاد مدينة نصر",
+      "expected": "change_address",
+      "got": "postpone",
+      "confidence": 1,
+      "acted_on": true
+    },
+    {
+      "text": "تمام بس خلي المندوب ييجي جنب صيدلية العزبي",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "رقم العماره 33",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "قدام مسجد الحصري الدور الارضي",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "share3 el nasr 3omara 7 maadi",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "Building 9, Road 233, Degla, Maadi",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "فيلا 21 الحي الخامس الشيخ زايد",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "لما اقبض",
+      "expected": "postpone",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "هو الشحن بكام",
+      "expected": "question",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "هيوصل امتى",
+      "expected": "question",
+      "got": "postpone",
+      "confidence": 1,
+      "acted_on": true
+    },
+    {
+      "text": "ينفع ادفع فيزا للمندوب",
+      "expected": "question",
+      "got": "change_order",
+      "confidence": 1,
+      "acted_on": true
+    },
+    {
+      "text": "fih damaan?",
+      "expected": "question",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "مين معايا",
+      "expected": "unclear",
+      "got": "question",
+      "confidence": 1,
+      "acted_on": true
+    }
+  ],
+  "before_isShown": {
+    "intent": {
+      "right": 40,
+      "of": 60,
+      "percent": 67
+    },
+    "wrongly_confirmed_or_cancelled": 14
+  },
+  "note": "The rule isShown() was added after this run and applied to the same recorded answers. findDay() replaced the model's own dates afterwards.",
+  "days_from_the_model": {
+    "right": 2,
+    "of": 10,
+    "percent": 20
+  }
+}

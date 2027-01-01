@@ -1,12 +1,10 @@
 // A stand-in for an AI model: word lists and patterns, no AI at all. It lets the demo run offline and free.
 // It answers in the same format as a real model, and the office page shows its name, "offline-rules".
 import { ADDRESS_PARTS } from '../../logic/reader.js'
-import { plain } from '../../logic/text.js'
-import { addDays } from '../../logic/rules.js'
+import { findDay, plain } from '../../logic/text.js'
 
 const has = (t: string, ...list: string[]) => list.some((w) => ` ${t} `.includes(` ${w} `))
 const areas: [string, string][] = [['المهندسين', 'الجيزة'], ['الدقي', 'الجيزة'], ['الشيخ زايد', 'الجيزة'], ['اكتوبر', 'الجيزة'], ['فيصل', 'الجيزة'], ['الهرم', 'الجيزة'], ['المعادي', 'القاهرة'], ['مدينة نصر', 'القاهرة'], ['مصر الجديدة', 'القاهرة'], ['التجمع الخامس', 'القاهرة'], ['الزمالك', 'القاهرة'], ['شبرا', 'القاهرة'], ['سموحة', 'الإسكندرية'], ['ميامي', 'الإسكندرية'], ['سيدي جابر', 'الإسكندرية']]
-const days: [RegExp, number][] = [[/(الاحد|sunday)/, 0], [/(الاتنين|الاثنين|monday)/, 1], [/(التلات|الثلاثاء|tuesday)/, 2], [/(الاربع|الاربعاء|wednesday)/, 3], [/(الخميس|thursday|5amis|khamis)/, 4], [/(الجمعه|friday)/, 5], [/(السبت|saturday)/, 6]]
 
 function address(text: string) {
   const out: Record<string, string> = {}
@@ -30,11 +28,7 @@ export function read(text: string, today: string, atCheckout: boolean) {
   const t = plain(text)
   const found = address(text)
   let [intent, confidence] = ['unclear', 0.3]
-  let day: string | null = null
-  const weekday = days.find(([re]) => re.test(t))
-  if (has(t, 'بعد بكره', 'بعد بكرا')) day = addDays(today, 2)
-  else if (has(t, 'بكره', 'بكرا', 'tomorrow', 'bokra')) day = addDays(today, 1)
-  else if (weekday) day = addDays(today, (weekday[1] - new Date(`${today}T12:00:00Z`).getUTCDay() + 7) % 7 || 7)
+  const day = findDay(text, today)
 
   if (atCheckout) [intent, confidence] = ['change_address', 0.9]
   else if (has(t, 'متبعتوش', 'ماتبعتوش', 'متكلمونيش', 'unsubscribe', 'stop')) [intent, confidence] = ['stop', 0.9]

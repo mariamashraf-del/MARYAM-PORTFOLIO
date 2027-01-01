@@ -79,6 +79,7 @@ There is one gap. If WhatsApp accepts a message and the connection breaks before
 | --- | --- |
 | The AI is down, slow or answers nonsense | Buttons still work. Written replies go to a person, with the reason |
 | The AI invents part of an address | The part is dropped, because it is not in the customer's text |
+| The AI takes a doubtful reply for a yes or a no | It is not carried out unless the customer's words show it. The customer gets the buttons again |
 | WhatsApp is down | Three tries with longer waits, then a person |
 | WhatsApp can't deliver | The office is asked to call |
 | The courier is down | Four tries with growing waits, then a person |

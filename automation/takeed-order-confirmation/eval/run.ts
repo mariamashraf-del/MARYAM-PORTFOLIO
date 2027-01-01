@@ -9,7 +9,8 @@ const url = process.env.AI_URL ?? 'http://localhost:8091/ai'
 const model = process.env.AI_MODEL ?? 'offline-rules'
 const atOnce = Number(process.env.AT_ONCE ?? 4)
 interface Case { text: string; intent: string; address?: Record<string, string>; day?: string | null }
-const { today, cases } = JSON.parse(readFileSync(new URL('./messages.json', import.meta.url), 'utf8')) as { today: string; cases: Case[] }
+const file = process.env.MESSAGES ?? 'messages' // or second-look
+const { today, cases } = JSON.parse(readFileSync(new URL(`./${file}.json`, import.meta.url), 'utf8')) as { today: string; cases: Case[] }
 
 async function ask(c: Case) {
   const began = Date.now()
@@ -17,7 +18,7 @@ async function ask(c: Case) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const r = await fetch(`${url}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.AI_KEY ?? 'none'}` }, body: JSON.stringify(buildRequest({ task: 'reply', text: c.text, asked: 'Shall we send the order?', today, model })), signal: AbortSignal.timeout(120_000) })
-      if (r.ok) { const j = (await r.json()) as { choices: { message: { content: string } }[] }; return { ...readAnswer(j.choices[0].message.content, c.text), ms: Date.now() - began } }
+      if (r.ok) { const j = (await r.json()) as { choices: { message: { content: string } }[] }; return { ...readAnswer(j.choices[0].message.content, c.text, today), ms: Date.now() - began } }
       error = `status ${r.status}`
       if (r.status !== 429 && r.status < 500) break
     } catch (e) { error = (e as Error).message }
@@ -43,12 +44,12 @@ const result = {
   model, messages: rows.length,
   intent: share(rows.length - wrong.length, rows.length),
   address_parts: share(parts.filter(Boolean).length, parts.length),
-  days: share(days.filter((r) => r.got.ok && r.got.value!.postpone_to === r.c.day).length, days.length),
+  days: share(days.filter((r) => r.got.ok && r.got.value!.intent === 'postpone' && r.got.value!.postpone_to === r.c.day).length, days.length),
   unusable_answers: rows.filter((r) => !r.got.ok).length,
   wrongly_confirmed_or_cancelled: harmful.length,
   median_ms: times[Math.floor(times.length / 2)],
   mistakes: wrong.map((r) => ({ text: r.c.text, expected: r.c.intent, got: r.got.ok ? r.got.value!.intent : r.got.error, confidence: r.got.value?.confidence, acted_on: acted(r) })),
 }
 mkdirSync(new URL('./results/', import.meta.url), { recursive: true })
-writeFileSync(new URL(`./results/${model.replace(/[^\w.-]+/g, '-')}.json`, import.meta.url), `${JSON.stringify(result, null, 2)}\n`)
+writeFileSync(new URL(`./results/${model.replace(/[^\w.-]+/g, '-')}${file === 'messages' ? '' : `.${file}`}.json`, import.meta.url), `${JSON.stringify(result, null, 2)}\n`)
 console.log({ ...result, mistakes: `${result.mistakes.length}, listed in eval/results` })

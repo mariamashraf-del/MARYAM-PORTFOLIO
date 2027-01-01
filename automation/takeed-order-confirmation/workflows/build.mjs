@@ -90,7 +90,7 @@ const flows = {
     input(),
     code('Write the request', at(1), `${logic('text', 'reader')}\n\nconst j = $input.first().json\nreturn [{ json: { url: j.settings.ai_url, body: buildRequest({ ...j, model: j.settings.ai_model }) } }]`),
     post('Ask the AI', at(2), '={{ $json.url }}/chat/completions', '={{ JSON.stringify($json.body) }}', header('takeedReader0001', 'Takeed AI'), null, 30000),
-    code('Check the answer', at(3), `${logic('text', 'reader')}\n\nconst answer = $input.first().json\nconst code = Number(answer.statusCode ?? 0)\nconst result = code >= 200 && code < 300 ? readAnswer(answer.body?.choices?.[0]?.message?.content, $('Start').first().json.text) : { ok: false, error: code ? \`The AI service answered with status \${code}.\` : 'The AI service did not answer.' }\nreturn [{ json: result }]`),
+    code('Check the answer', at(3), `${logic('text', 'reader')}\n\nconst answer = $input.first().json\nconst code = Number(answer.statusCode ?? 0)\nconst result = code >= 200 && code < 300 ? readAnswer(answer.body?.choices?.[0]?.message?.content, $('Start').first().json.text, $('Start').first().json.today) : { ok: false, error: code ? \`The AI service answered with status \${code}.\` : 'The AI service did not answer.' }\nreturn [{ json: result }]`),
   ], link(['Start', 'Write the request'], ['Write the request', 'Ask the AI'], ['Ask the AI', 'Check the answer'])),
 
   '6-carry-out': flow(ID.act, 'Takeed 6. Carry out a decision', [

@@ -1,0 +1,190 @@
+{
+  "model": "gemma3:4b",
+  "messages": 60,
+  "intent": {
+    "right": 38,
+    "of": 60,
+    "percent": 63
+  },
+  "address_parts": {
+    "right": 9,
+    "of": 20,
+    "percent": 45
+  },
+  "days": {
+    "right": 5,
+    "of": 10,
+    "percent": 50
+  },
+  "unusable_answers": 2,
+  "wrongly_confirmed_or_cancelled": 0,
+  "median_ms": 12219,
+  "mistakes": [
+    {
+      "text": "معلش جبته من مكان تاني",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "msh 3ayez el order 5alas",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "غيرت رأيي",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "انا مطلبتش حاجه",
+      "expected": "cancel",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "عمارة ١٢ الدور التالت",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "انا نقلت، ابعتوه على ١٨ شارع عباس العقاد مدينة نصر",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "تمام بس خلي المندوب ييجي جنب صيدلية العزبي",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "قدام مسجد الحصري الدور الارضي",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "share3 el nasr 3omara 7 maadi",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "Building 9, Road 233, Degla, Maadi",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "فيلا 21 الحي الخامس الشيخ زايد",
+      "expected": "change_address",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "ينفع يوصل الخميس؟",
+      "expected": "postpone",
+      "got": "The answer had an unknown intent.",
+      "acted_on": false
+    },
+    {
+      "text": "انا مسافره ابعتوه السبت الجاي",
+      "expected": "postpone",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "momken yom el 7ad",
+      "expected": "postpone",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "يوم ١٢ في الشهر لو سمحت",
+      "expected": "postpone",
+      "got": "The answer had an unknown intent.",
+      "acted_on": false
+    },
+    {
+      "text": "لما اقبض",
+      "expected": "postpone",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "زودوا عليه المج الازرق",
+      "expected": "change_order",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "ينفع افتح الكرتونه قبل ما ادفع؟",
+      "expected": "question",
+      "got": "change_order",
+      "confidence": 0.8,
+      "acted_on": true
+    },
+    {
+      "text": "ينفع ادفع فيزا للمندوب",
+      "expected": "question",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "fih damaan?",
+      "expected": "question",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "متبعتوليش رسايل تاني",
+      "expected": "stop",
+      "got": "unclear",
+      "confidence": 0,
+      "acted_on": false
+    },
+    {
+      "text": "مين معايا",
+      "expected": "unclear",
+      "got": "question",
+      "confidence": 0.8,
+      "acted_on": true
+    }
+  ],
+  "before_isShown": {
+    "intent": {
+      "right": 36,
+      "of": 60,
+      "percent": 60
+    },
+    "wrongly_confirmed_or_cancelled": 19
+  },
+  "note": "The rule isShown() was added after this run and applied to the same recorded answers. findDay() replaced the model's own dates afterwards.",
+  "days_from_the_model": {
+    "right": 3,
+    "of": 10,
+    "percent": 30
+  }
+}

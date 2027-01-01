@@ -67,6 +67,7 @@ test('a later day must be within two weeks', () => {
   assert.deepEqual([says(read({ intent: 'postpone', postpone_to: '2027-01-07' })).say, says(read({ intent: 'postpone', postpone_to: '2027-01-07' })).set.deliver_on], ['confirmed_for', '2027-01-07'])
   for (const day of ['2027-01-05', '2026-12-01', '2027-03-01']) assert.equal(says(read({ intent: 'postpone', postpone_to: day })).to, 'needs_review')
   assert.equal(says(read({ intent: 'postpone' })).say, 'ask_day')
+  assert.equal(says(read({ intent: 'postpone' }), { asked: 'day' }).to, 'needs_review', 'asked once, not forever')
 })
 test('with several open orders nobody guesses', () => {
   assert.equal(says(read(), {}, { waiting: 2 }).to, 'needs_review')

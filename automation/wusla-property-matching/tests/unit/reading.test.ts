@@ -28,6 +28,11 @@ const cases: [string, object][] = [
   ['مش عايزها في الدور الأرضي', { floor: 'not_ground' }],
   ['شقة وغير مدينتي وممكن نزود', { types: ['apartment'], not_areas: ['madinaty'], stretch: true }],
   ['دور أرضي بجنينة', { floor: 'ground' }],
+  ['I hate having to drive just to buy milk', {}],
+  ['بنزل أشتري عيش كل يوم', {}],
+  ['our own open space', {}],
+  ['looking to buy in Zayed', { purpose: 'buy', areas: ['zayed'] }],
+  ['عايز أشتري شقة', { purpose: 'buy', types: ['apartment'] }],
   ['m', {}],
 ]
 for (const [text, want] of cases) test(`reads: ${text}`, () => assert.deepEqual(certain(text).set, want))
@@ -72,6 +77,7 @@ test('plain words are found without a model', () => {
   const f = (t: string) => own(t).wishes.map((w) => w.feature)
   assert.deepEqual(f('من غير سلالم وأسانسير واسع'), ['lift', 'step_free'])
   assert.deepEqual(f('مش عايز حمام سباحة'), []); assert.deepEqual(f('quiet, near the metro'), ['quiet', 'metro']); assert.deepEqual(f('السلام عليكم'), [])
+  assert.equal(own('ونفسي في سقف عالي').wishes[0].quote, 'سقف عالي')
 })
 test('the model adds to plain words but does not reread them', () => {
   const text = 'قريبة من مدرسة وسقف عالي، والشمس مهمة عندي، ونفسي في قعدة فوق'

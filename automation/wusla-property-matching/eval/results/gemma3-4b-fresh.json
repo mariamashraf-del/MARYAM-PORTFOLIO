@@ -1,0 +1,218 @@
+{
+ "model": "gemma3:4b",
+ "messages": 14,
+ "facts_right": 14,
+ "wishes": 12,
+ "found": 3,
+ "wrong": 2,
+ "unwanted_taken": 0,
+ "unwanted_without_our_checks": 0,
+ "must_right": 0,
+ "must": 0,
+ "must_invented": 0,
+ "person_right": 0,
+ "person": 0,
+ "unreadable": 0,
+ "found_by_model_alone": 3,
+ "median_seconds": 15.6,
+ "answers": [
+  {
+   "text": "بنتي داخلة أولى ابتدائي وعايزة أوصلها في خمس دقايق",
+   "expected": [
+    "school"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "بنتي داخلة أولى ابتدائي وعايزة أوصلها في خمس دقايق",
+     "feature": "school",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"person\", \"wishes\": [{\"quote\": \"بنتي داخلة أولى ابتدائي وعايزة أوصلها في خمس دقايق\", \"feature\": \"school\", \"must\": true}]}",
+   "seconds": 15.57
+  },
+  {
+   "text": "بشتغل من البيت وعندي مكالمات طول النهار",
+   "expected": [
+    "quiet"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.35
+  },
+  {
+   "text": "الغسيل مابينشفش عندي والبيت رطوبة",
+   "expected": [
+    "sunny"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "الغسيل",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.16
+  },
+  {
+   "text": "تعبت من منظر العمارات قدامي",
+   "expected": [
+    "green_view"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "تعبت من منظر العمارات قدامي",
+     "feature": "green_view",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"تعبت من منظر العمارات قدامي\", \"feature\": \"green_view\", \"must\": true}]}",
+   "seconds": 16.3
+  },
+  {
+   "text": "مش عايزة أدفع في أوبر كل يوم للشغل",
+   "expected": [
+    "metro"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 10.96
+  },
+  {
+   "text": "عندي عربيتين ومحدش بيلاقي حتة في الشارع",
+   "expected": [
+    "parking"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.89
+  },
+  {
+   "text": "اتسرقنا السنة اللي فاتت ومراتي لسه خايفة",
+   "expected": [
+    "security"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "اتسرقنا السنة اللي فاتت ومراتي لسه خايفة",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"person\", \"wishes\": [{\"quote\": \"اتسرقنا السنة اللي فاتت ومراتي لسه خايفة\", \"feature\": null, \"must\": true}]}",
+   "seconds": 19.05
+  },
+  {
+   "text": "We have twins and a double stroller to get up every day",
+   "expected": [
+    "lift"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "We have twins and a double stroller to get up every day",
+     "feature": "step_free",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"person\", \"wishes\": [{\"quote\": \"We have twins and a double stroller to get up every day\", \"feature\": \"step_free\", \"must\": true}]}",
+   "seconds": 20.29
+  },
+  {
+   "text": "My cats come with me wherever I move",
+   "expected": [
+    "pets"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "My cats",
+     "feature": "pets",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"My cats come with me wherever I move\", \"feature\": \"pets\", \"must\": true}]}",
+   "seconds": 18.27
+  },
+  {
+   "text": "I want to move in the same week I get the keys",
+   "expected": [
+    "renovated"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 10.34
+  },
+  {
+   "text": "Our barbecue parties need their own open space up there",
+   "expected": [
+    "roof"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "Our barbecue parties need their own open space up there",
+     "feature": "garden",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"Our barbecue parties need their own open space up there\", \"feature\": \"garden\", \"must\": true}]}",
+   "seconds": 19.34
+  },
+  {
+   "text": "I hate having to drive just to buy milk",
+   "expected": [
+    "shops"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "I hate having to drive just to buy milk",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"I hate having to drive just to buy milk\", \"feature\": null}]}",
+   "seconds": 16.89
+  },
+  {
+   "text": "حماتي جاية تعيش معانا الشهر الجاي",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 11.35
+  },
+  {
+   "text": "شفت الإعلان على فيسبوك",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 11.05
+  }
+ ]
+}

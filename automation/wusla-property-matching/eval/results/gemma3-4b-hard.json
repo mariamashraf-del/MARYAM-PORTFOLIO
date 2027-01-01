@@ -1,0 +1,304 @@
+{
+ "model": "gemma3:4b",
+ "messages": 22,
+ "facts_right": 22,
+ "wishes": 19,
+ "found": 4,
+ "wrong": 1,
+ "unwanted_taken": 0,
+ "unwanted_without_our_checks": 0,
+ "must_right": 0,
+ "must": 0,
+ "must_invented": 0,
+ "person_right": 0,
+ "person": 0,
+ "unreadable": 0,
+ "found_by_model_alone": 4,
+ "median_seconds": 11.8,
+ "answers": [
+  {
+   "text": "الولاد بيصحوا بدري ونفسي يروحوا الفصل مشي",
+   "expected": [
+    "school"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "الولاد بيصحوا بدري ونفسي يروحوا الفصل مشي",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"الولاد بيصحوا بدري ونفسي يروحوا الفصل مشي\", \"feature\": null, \"must\": false}]}",
+   "seconds": 15.67
+  },
+  {
+   "text": "نومي خفيف وأي كلاكس بيصحيني",
+   "expected": [
+    "quiet"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.24
+  },
+  {
+   "text": "بكره البيوت الضلمة",
+   "expected": [
+    "sunny"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.43
+  },
+  {
+   "text": "أفتح الشباك ألاقي زرع مش أسمنت",
+   "expected": [
+    "green_view"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.85
+  },
+  {
+   "text": "معنديش عربية فمحتاجة أتحرك بسهولة",
+   "expected": [
+    "metro"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.91
+  },
+  {
+   "text": "عايز أدخل بشنطة هدومي على طول من غير صنايعية",
+   "expected": [
+    "renovated"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 10.08
+  },
+  {
+   "text": "زهقت من اللف ساعة عشان أسيب العربية",
+   "expected": [
+    "parking"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 10.8
+  },
+  {
+   "text": "بسافر كتير وعايز أبقى مطمن على البيت",
+   "expected": [
+    "security"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "بسافر كتير وعايز أبقى مطمن على البيت",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"بسافر كتير وعايز أبقى مطمن على البيت\", \"feature\": null}]}",
+   "seconds": 17.31
+  },
+  {
+   "text": "بحب أعوم كل يوم الصبح",
+   "expected": [
+    "pool"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 11.66
+  },
+  {
+   "text": "أنزل أجيب العيش واللبن في دقيقة",
+   "expected": [
+    "shops"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 11.84
+  },
+  {
+   "text": "ركبي تعباني ومقدرش أطلع أدوار",
+   "expected": [
+    "lift"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 12.05
+  },
+  {
+   "text": "عايزة أزرع نعناع وطماطم في أرض بتاعتي",
+   "expected": [
+    "garden"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "عايزة أزرع نعناع وطماطم في أرض بتاعتي",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"عايزة أزرع نعناع وطماطم في أرض بتاعتي\", \"feature\": null}]}",
+   "seconds": 19.54
+  },
+  {
+   "text": "Rex is a big labrador and he comes with us",
+   "expected": [
+    "pets"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "Rex is a big labrador and he comes with us",
+     "feature": "pets",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"Rex is a big labrador and he comes with us\", \"feature\": \"pets\", \"must\": true}]}",
+   "seconds": 19.85
+  },
+  {
+   "text": "My father uses a walker",
+   "expected": [
+    "step_free"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "My father uses a walker",
+     "feature": "step_free",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"person\", \"wishes\": [{\"quote\": \"My father uses a walker\", \"feature\": \"step_free\", \"must\": true}]}",
+   "seconds": 18.11
+  },
+  {
+   "text": "I'd love evenings under the stars without leaving home",
+   "expected": [
+    "roof"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "I'd love evenings under the stars without leaving home",
+     "feature": "garden",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"I'd love evenings under the stars without leaving home\", \"feature\": \"garden\", \"must\": true}]}",
+   "seconds": 19.23
+  },
+  {
+   "text": "I am a light sleeper",
+   "expected": [
+    "quiet"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "I am a light sleeper",
+     "feature": "quiet",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"I am a light sleeper\", \"feature\": \"quiet\", \"must\": true}]}",
+   "seconds": 13.84
+  },
+  {
+   "text": "I don't drive, so I rely on trains",
+   "expected": [
+    "metro"
+   ],
+   "intent": "other",
+   "wishes": [
+    {
+     "quote": "I don't drive, so I rely on trains",
+     "feature": "metro",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": [{\"quote\": \"I don't drive, so I rely on trains\", \"feature\": \"metro\", \"must\": true}]}",
+   "seconds": 15.9
+  },
+  {
+   "text": "Not interested in doing any work on the place",
+   "expected": [
+    "renovated"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 11.92
+  },
+  {
+   "text": "ana ba7eb el 3om w el welad kaman",
+   "expected": [
+    "pool"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 10.61
+  },
+  {
+   "text": "صباح الخير، لقيت الإعلان بتاعكم وعجبني",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.86
+  },
+  {
+   "text": "جوزي شغله بعيد ومرتبه بينزل آخر الشهر",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 9.88
+  },
+  {
+   "text": "We are getting married in June",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 10.13
+  }
+ ]
+}

@@ -15,14 +15,14 @@ export function obvious(text: string) {
   const { s, at } = fold(text)
   const wishes: { quote: string; feature: Feature | null; must: boolean }[] = []
   const used: [number, number][] = []
-  // A wish is taken with its neighbours: from the last comma or "and" to the next.
+  // A known wish is taken with the words before it, up to the last comma or "and". A free one is taken alone, because extra words blur the comparison.
   for (const [feature, list] of LISTS) {
     const m = new RegExp(`(?<![\\p{L}\\p{N}])(?:[وبفل]?(?:ال)?)(?:${list})(?![\\p{L}\\p{N}])`, 'u').exec(s)
     if (!m || used.some(([a, b]) => m.index < b && m.index + m[0].length > a)) continue
     let from = m.index, to = m.index + m[0].length
     // "وأسانسير": the "and" starts something new.
     if (s[from] === 'و') from++
-    else {
+    else if (feature) {
       const before = /(?:^|[,.!?؟;\n]| و(?=\p{L}{3,} )| and )([^,.!?؟;\n]*)$/u.exec(s.slice(0, from))
       if (before && before[1].trim().split(/\s+/).length <= 3) from -= before[1].trimStart().length
     }

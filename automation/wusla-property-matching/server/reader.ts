@@ -18,12 +18,13 @@ Answer with one JSON object and nothing else:
 {"intent": "search" | "person" | "other", "wishes": [{"quote": string, "feature": string or null, "must": true or false}]}
 intent: search = they describe what they are looking for. person = they want to talk to a human, or ask a question about a home, a price or the process. other = greetings and anything else.
 wishes: one entry for every wish about the home or what is around it. Leave out things they say they don't want or don't need. Leave out price, size, number of rooms, floor, city areas, type of home, buying or renting: those are read elsewhere.
+Many people describe their life instead of the home. A habit, a worry, an illness or a pet is a wish too, if one of the keys below answers it. "ظهري بيوجعني من الشيل" means lift. "We have a parrot" means pets. "ابني عنده ربو من التراب والعوادم" means quiet or green_view. News about their life that says nothing about a home is no wish.
 quote: the visitor's exact words for this wish, copied without changes.
 feature: the key that means the same as the wish, or null if none does. Keys: ${FEATURES.map((f) => `${f} (${MEANINGS[f]})`).join(', ')}.
 must: true only if they say they cannot do without it.`
 
 const Shape = z.object({ intent: z.enum(['search', 'person', 'other']), wishes: z.array(z.object({ quote: z.string(), feature: z.string().nullish(), must: z.boolean().nullish() })).max(30) })
-const MUST = /((?<!مش )لازم|ضروري|اهم حاجه|شرط|ماينفعش من غير|must|(?<!don'?t )need(?!ed)|essential|have to|necessary)/
+const MUST = /((?<!مش )لازم|ضروري|اهم حاجه|شرط|ماينفعش من غير|must|essential|necessary)/
 
 export const request = (text: string, model: string) => ({
   model, temperature: 0, response_format: { type: 'json_object' },
@@ -65,12 +66,12 @@ export function join(own: Reading, model: Reading | null, text: string): Reading
   const taken = own.wishes.flatMap((w) => find(w.quote, text) ?? [])
   const overlaps = (q: string) => { const at = find(q, text)!; for (let i = 0; i < taken.length; i += 2) if (at[0] < taken[i + 1] && at[1] > taken[i]) return true; return false }
   const more = model.wishes.filter((w) => !own.wishes.some((o) => o.feature && o.feature === w.feature) && !overlaps(w.quote))
-  return { intent: own.intent === 'person' || model.intent === 'person' ? 'person' : model.intent, wishes: [...own.wishes, ...more].slice(0, 8), refused: model.refused }
+  return { intent: own.intent === 'person' || (model.intent === 'person' && !model.wishes.length) ? 'person' : model.intent === 'person' ? 'search' : model.intent, wishes: [...own.wishes, ...more].slice(0, 8), refused: model.refused }
 }
 export const own = (text: string) => check(JSON.stringify(obvious(text)), text)
 
 /** Throws if the model can't be used. `own` still works then. */
-export async function read(text: string, { url = process.env.AI_URL!, model = process.env.AI_MODEL!, key = process.env.AI_KEY || 'none', timeout = 20_000 } = {}): Promise<Reading> {
+export async function read(text: string, { url = process.env.AI_URL!, model = process.env.AI_MODEL!, key = process.env.AI_KEY || 'none', timeout = Number(process.env.AI_TIMEOUT_SECONDS || 20) * 1000 } = {}): Promise<Reading> {
   let content: unknown
   try {
     const r = await fetch(`${url}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, body: JSON.stringify(request(text, model)), signal: AbortSignal.timeout(timeout) })

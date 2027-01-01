@@ -12,7 +12,7 @@ import { search } from './search.ts'
 import { guessPurpose, langOf, message, newChat, sayings } from './talk.ts'
 import { compose, type Incoming, send } from './whatsapp.ts'
 
-const LEASE = '2 minutes'
+const LEASE = '2 minutes' // `embed` may take longer. It holds its own lock.
 const TRIES = 8
 
 export type PortalLead = { source: string; id: string; name: string; phone: string; message: string; ref?: string }

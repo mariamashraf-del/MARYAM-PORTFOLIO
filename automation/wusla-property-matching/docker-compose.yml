@@ -22,6 +22,7 @@ x-env: &env
   AI_URL: ${AI_URL:-http://sim:8000/ai}
   AI_MODEL: ${AI_MODEL:-none}
   AI_KEY: ${AI_KEY:-}
+  AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-20}
   EMBED_URL: ${EMBED_URL:-}
   EMBED_MODEL: ${EMBED_MODEL:-}
   EMBED_KEY: ${EMBED_KEY:-}

@@ -20,3 +20,4 @@ Business automations that run on your own computer with simulated services and i
 | --- | --- | --- |
 | [takeed-order-confirmation](./automation/takeed-order-confirmation) | Confirms cash-on-delivery orders on WhatsApp before they ship | Complete |
 | [makan-waiting-list](./automation/makan-waiting-list) | Offers cancelled clinic appointments to the waiting list | Complete |
+| [wusla-property-matching](./automation/wusla-property-matching) | Matches home seekers with listings, viewings and agents | Complete |

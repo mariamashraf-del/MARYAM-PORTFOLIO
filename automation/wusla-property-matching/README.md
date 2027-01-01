@@ -35,7 +35,8 @@ Leads from WhatsApp and from property portals take the same way.
 | Step | Done by | Why |
 | --- | --- | --- |
 | Price, rooms, size, areas | Code | "4 مليون ونص" has one right answer |
-| Wishes like "sunlight" or "for the dog" | AI | People say them in endless ways |
+| Wishes said plainly, like "near a school" | Word lists | Fast, and never missed on a bad day |
+| Wishes that are only hinted at, like "my father uses a walker" | AI | People say them in endless ways |
 | Filtering homes | SQL | A condition has to hold |
 | Comparing wishes with descriptions | Vector search, optional | It finds "a home office" in an Arabic sentence about a study |
 | Sentences about homes | The listing itself | Nothing is written by AI, so nothing can be invented |
@@ -86,11 +87,13 @@ Download the two models:
 docker compose exec ollama sh -c "ollama pull gemma3:4b && ollama pull embeddinggemma"
 ```
 
-Remove the `#` before `AI_URL`, `AI_MODEL` and `EMBED_MODEL` in `.env`, and apply it:
+Remove the `#` before `AI_URL`, `AI_MODEL`, `AI_TIMEOUT_SECONDS` and `EMBED_MODEL` in `.env`, and apply it:
 
 ```bash
 docker compose up -d
 ```
+
+Preparing the homes for search by meaning takes a minute or two the first time. Without a graphics card, an answer then takes 10 to 25 seconds.
 
 ## Tests
 
@@ -98,22 +101,29 @@ docker compose up -d
 docker compose run --rm --build tests
 ```
 
-This runs @TOTAL@ tests in under a minute:
+This runs 80 tests in under a minute:
 
-- **@UNIT@ on reading, rules and checks**, without a database.
-- **@E2E@ whole journeys** through the running demo. They include twelve people booking the same hour at once, thirty leads in the same second, a CRM and a WhatsApp that are down, an AI that is down, talks nonsense or invents wishes, webhooks that are forged, old or sent three times, and agents who never react.
+- **56 on reading, rules and checks**, without a database.
+- **24 whole journeys** through the running demo. They include twelve people booking the same hour at once, thirty leads in the same second, a CRM and a WhatsApp that are down, an AI that is down, talks nonsense or invents wishes, webhooks that are forged, old or sent three times, and agents who never react.
 
 ## Results
 
-Measured on this demo, not with real buyers. The 36 messages are invented, in Egyptian Arabic, Franco-Arabic and English, and were written before any model was tried.
+Measured on this demo, not with real buyers. All messages are invented, in Egyptian Arabic, Franco-Arabic and English. "Direct" ones name the wish, like "near a school". "Indirect" ones only hint at it, like "نومي خفيف" (I'm a light sleeper).
 
-| Reader | Wishes found | Wrong wishes | Taken although not wanted | "Must" found | "Must" invented | Typical time |
-| --- | --- | --- | --- | --- | --- | --- |
-| Word lists in the demo, no AI | 35 of 40 | 0 | 0 | 2 of 6 | 0 | under 0.1 s |
-<!-- models -->
+| Wishes found | Direct, 36 messages | Indirect, 22 messages | Indirect, 14 more messages | Typical time |
+| --- | --- | --- | --- | --- |
+| Word lists only, as in the demo | 36 of 40 | 0 of 19 | 1 of 12 | under 0.1 s |
+| gemma3:4b alone | 27 of 40 | 4 of 19 | 3 of 12 | 12 to 17 s |
+| Word lists and gemma3:4b | 38 of 40 | 4 of 19 | 3 of 12 | the same |
+| Word lists and gemma3:12b | not measured | not measured | 7 of 12 | 50 s |
 
-- Price, rooms, size and areas were right in 34 of 36 messages at first. One of the two was a mistake in the code and one in the comparison. After the corrections it is 36 of 36, so this set no longer proves anything new about that part.
-- The word lists were written by the same person as the messages, so their score is flattering. Real buyers use other words.
+- **Code and AI together do better than either.** That is why plain words are read in code first.
+- **Indirect wishes are still hard.** Small free models miss most of them. For real use, take a larger or hosted model and measure it with your own messages.
+- Wrong wishes: none in the direct messages, and one or two in each indirect set. Nothing that a buyer said they don't want was taken as a wish.
+- "Must" was recognised in 2 of 6 cases and never invented. Missing one means a home is ranked lower instead of hidden.
+- Price, rooms, size and areas are right in all 72 messages, but only after the mistakes these messages revealed were corrected. They no longer prove anything new about that part.
+- The word lists and the messages come from the same author, which flatters the lists. The first indirect set was also used to improve the instructions for the model, and the second was written before those were tried.
+- Times are from a computer without a graphics card.
 
 **Search by meaning** (embeddinggemma): for 22 wishes, 16 had an answer among the test sentences. Wusla shows a sentence only above a similarity of 0.35. It showed 9, all right, and stayed silent on the other 13. The limit was chosen with these same wishes, so expect somewhat worse with new ones.
 
@@ -134,7 +144,8 @@ Every answer is in [eval/results](eval/results).
 
 ```
 shared/   types and labels used by every part
-server/   certain.ts reads numbers and places, reader.ts asks the AI and checks it,
+server/   certain.ts reads numbers and places, obvious.ts plain wishes,
+          reader.ts asks the AI and checks it,
           search.ts filters and explains, leads.ts books and shares out,
           crm.ts and whatsapp.ts talk to services, worker.ts does what can wait
 web/      the buyers' page
@@ -163,6 +174,7 @@ docs/     architecture, setup, case study, video
 - "Near a school" is what the listing says. Wusla doesn't measure distances on a map.
 - It knows eight areas of Greater Cairo. More are added in `shared/` and `server/certain.ts`.
 - Prices in words, such as "ستة مليون", work. Unusual spellings may not, which is why everything understood is shown.
+- The page waits for the AI before it answers. With a slow model, that is a long wait.
 - Viewings are booked in Wusla's own calendar. Agents' other appointments aren't known.
 - Buyers get no confirmation message after booking on the website, and can't cancel there. They see the time on the page, and the agent calls.
 - If WhatsApp accepts a message and the connection breaks before its answer, the message is sent again. The same can happen with a note in HubSpot, but not with a contact or a deal.

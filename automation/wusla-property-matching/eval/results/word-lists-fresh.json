@@ -1,0 +1,182 @@
+{
+ "model": "word-lists",
+ "messages": 14,
+ "facts_right": 14,
+ "wishes": 12,
+ "found": 1,
+ "wrong": 0,
+ "unwanted_taken": 0,
+ "unwanted_without_our_checks": 0,
+ "must_right": 0,
+ "must": 0,
+ "must_invented": 0,
+ "person_right": 0,
+ "person": 0,
+ "unreadable": 0,
+ "found_by_model_alone": 0,
+ "median_seconds": 0,
+ "answers": [
+  {
+   "text": "بنتي داخلة أولى ابتدائي وعايزة أوصلها في خمس دقايق",
+   "expected": [
+    "school"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "بشتغل من البيت وعندي مكالمات طول النهار",
+   "expected": [
+    "quiet"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "الغسيل مابينشفش عندي والبيت رطوبة",
+   "expected": [
+    "sunny"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "الغسيل",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "تعبت من منظر العمارات قدامي",
+   "expected": [
+    "green_view"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "مش عايزة أدفع في أوبر كل يوم للشغل",
+   "expected": [
+    "metro"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "عندي عربيتين ومحدش بيلاقي حتة في الشارع",
+   "expected": [
+    "parking"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "اتسرقنا السنة اللي فاتت ومراتي لسه خايفة",
+   "expected": [
+    "security"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "We have twins and a double stroller to get up every day",
+   "expected": [
+    "lift"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "My cats come with me wherever I move",
+   "expected": [
+    "pets"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "My cats",
+     "feature": "pets",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "I want to move in the same week I get the keys",
+   "expected": [
+    "renovated"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "Our barbecue parties need their own open space up there",
+   "expected": [
+    "roof"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "I hate having to drive just to buy milk",
+   "expected": [
+    "shops"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "حماتي جاية تعيش معانا الشهر الجاي",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  },
+  {
+   "text": "شفت الإعلان على فيسبوك",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "",
+   "seconds": 0
+  }
+ ]
+}

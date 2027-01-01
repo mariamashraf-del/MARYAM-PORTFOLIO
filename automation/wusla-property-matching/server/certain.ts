@@ -81,7 +81,9 @@ export function certain(text: string): Found {
   const upper = look(`${A}(?:مش|غير|بلاش|not|no)(?: (?:في|on|a|the|عايز\\p{L}*|عاوز\\p{L}*))*(?: دور| الدور)? ?(?:ال)?(?:ارضي|ground(?:[ -]floor)?)${Z}`)
   if (upper) { set.floor = 'not_ground'; use(upper, 'floor') } else { const g = look(`${A}(?:دور |الدور )?(?:ال)?(?:ارضي|ground[ -]floor)${Z}`); if (g && !/(مش|غير|بلاش|ماعدا|not?|except|without)(?: \S+){0,2} ?$/.test(s.slice(0, g.index))) { set.floor = 'ground'; use(g, 'floor') } }
   const rent = look(`${A}(?:لل|ب|ال|ل)?(?:ايجار|اجار|اءجر|اجر|ااجر|ءاجر|استاجر|rent(?:al|ing)?|lease)${Z}`)
-  const buy = look(`${A}(?:لل|ب|ال|ل)?(?:شراء|شرا|اشتري|نشتري|تمليك|buy(?:ing)?|purchase|own)${Z}`)
+  // "Buy milk" is no search for a home.
+  const HOME = '(?= *(?:$|[,.;!?؟\\n\u0001]|في |او |ولا |a |an |in |or |not |شق|بيت|مكان|وحد|عقار|flat|apart|home|house|villa|property|place))'
+  const buy = look(`${A}(?:لل|ب|ال|ل)?(?:شراء|شرا|تمليك|to own)${Z}`) ?? look(`${A}(?:اشتري|نشتري|buy(?:ing)?|purchase)${Z}${HOME}`)
   if (rent && !buy) { set.purpose = 'rent'; use(rent, 'purpose') } else if (buy && !rent) { set.purpose = 'buy'; use(buy, 'purpose') }
   const ready = look(`${A}(?:استلام فوري|تسليم فوري|جاهزه? (?:للسكن|علي السكن)|ready to move(?: in)?|move[ -]in ready)${Z}`)
   if (ready) { set.ready = true; use(ready, 'ready') }

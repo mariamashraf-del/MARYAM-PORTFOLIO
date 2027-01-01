@@ -1,0 +1,235 @@
+{
+ "model": "gemma3:12b",
+ "messages": 14,
+ "facts_right": 14,
+ "wishes": 12,
+ "found": 7,
+ "wrong": 1,
+ "unwanted_taken": 0,
+ "unwanted_without_our_checks": 0,
+ "must_right": 0,
+ "must": 0,
+ "must_invented": 0,
+ "person_right": 0,
+ "person": 0,
+ "unreadable": 0,
+ "found_by_model_alone": 7,
+ "median_seconds": 50.2,
+ "answers": [
+  {
+   "text": "بنتي داخلة أولى ابتدائي وعايزة أوصلها في خمس دقايق",
+   "expected": [
+    "school"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "بنتي داخلة أولى ابتدائي وعايزة أوصلها في خمس دقايق",
+     "feature": "school",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"بنتي داخلة أولى ابتدائي وعايزة أوصلها في خمس دقايق\", \"feature\": \"school\", \"must\": true}]}",
+   "seconds": 68.65
+  },
+  {
+   "text": "بشتغل من البيت وعندي مكالمات طول النهار",
+   "expected": [
+    "quiet"
+   ],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 29.01
+  },
+  {
+   "text": "الغسيل مابينشفش عندي والبيت رطوبة",
+   "expected": [
+    "sunny"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "الغسيل",
+     "feature": null,
+     "must": false
+    },
+    {
+     "quote": "البيت رطوبة",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"الغسيل مابينشفش عندي\", \"feature\": null, \"must\": false}, {\"quote\": \"البيت رطوبة\", \"feature\": null, \"must\": false}]}",
+   "seconds": 51.82
+  },
+  {
+   "text": "تعبت من منظر العمارات قدامي",
+   "expected": [
+    "green_view"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "تعبت من منظر العمارات قدامي",
+     "feature": "green_view",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"تعبت من منظر العمارات قدامي\", \"feature\": \"green_view\", \"must\": false}]}",
+   "seconds": 46.62
+  },
+  {
+   "text": "مش عايزة أدفع في أوبر كل يوم للشغل",
+   "expected": [
+    "metro"
+   ],
+   "intent": "search",
+   "wishes": [],
+   "refused": 1,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"مش عايزة أدفع في أوبر كل يوم للشغل\", \"feature\": \"metro\", \"must\": true}]}",
+   "seconds": 44.07
+  },
+  {
+   "text": "عندي عربيتين ومحدش بيلاقي حتة في الشارع",
+   "expected": [
+    "parking"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "عندي عربيتين ومحدش بيلاقي حتة في الشارع",
+     "feature": "parking",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"عندي عربيتين ومحدش بيلاقي حتة في الشارع\", \"feature\": \"parking\", \"must\": true}]}",
+   "seconds": 50.26
+  },
+  {
+   "text": "اتسرقنا السنة اللي فاتت ومراتي لسه خايفة",
+   "expected": [
+    "security"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "اتسرقنا السنة اللي فاتت ومراتي لسه خايفة",
+     "feature": "security",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"person\", \"wishes\": [{\"quote\": \"اتسرقنا السنة اللي فاتت ومراتي لسه خايفة\", \"feature\": \"security\", \"must\": true}]}",
+   "seconds": 52.41
+  },
+  {
+   "text": "We have twins and a double stroller to get up every day",
+   "expected": [
+    "lift"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "We have twins and a double stroller to get up every day",
+     "feature": "lift",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"We have twins and a double stroller to get up every day\", \"feature\": \"lift\", \"must\": true}]}",
+   "seconds": 50.23
+  },
+  {
+   "text": "My cats come with me wherever I move",
+   "expected": [
+    "pets"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "My cats",
+     "feature": "pets",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"person\", \"wishes\": [{\"quote\": \"My cats come with me wherever I move\", \"feature\": \"pets\", \"must\": false}]}",
+   "seconds": 53.53
+  },
+  {
+   "text": "I want to move in the same week I get the keys",
+   "expected": [
+    "renovated"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "I want to move in the same week I get the keys",
+     "feature": null,
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"I want to move in the same week I get the keys\", \"feature\": null, \"must\": false}]}",
+   "seconds": 48.7
+  },
+  {
+   "text": "Our barbecue parties need their own open space up there",
+   "expected": [
+    "roof"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "Our barbecue parties need their own open space up there",
+     "feature": "garden",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"Our barbecue parties need their own open space up there\", \"feature\": \"garden\", \"must\": true}]}",
+   "seconds": 52.99
+  },
+  {
+   "text": "I hate having to drive just to buy milk",
+   "expected": [
+    "shops"
+   ],
+   "intent": "search",
+   "wishes": [
+    {
+     "quote": "I hate having to drive just to buy milk",
+     "feature": "shops",
+     "must": false
+    }
+   ],
+   "refused": 0,
+   "answer": "{\"intent\": \"search\", \"wishes\": [{\"quote\": \"I hate having to drive just to buy milk\", \"feature\": \"shops\", \"must\": false}]}",
+   "seconds": 43.26
+  },
+  {
+   "text": "حماتي جاية تعيش معانا الشهر الجاي",
+   "expected": [],
+   "intent": "person",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"person\", \"wishes\": []}",
+   "seconds": 30.55
+  },
+  {
+   "text": "شفت الإعلان على فيسبوك",
+   "expected": [],
+   "intent": "other",
+   "wishes": [],
+   "refused": 0,
+   "answer": "{\"intent\": \"other\", \"wishes\": []}",
+   "seconds": 30.85
+  }
+ ]
+}

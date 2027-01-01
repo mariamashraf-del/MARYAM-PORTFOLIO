@@ -1,13 +1,13 @@
 // How well does a model find wishes? Every message is invented and was written before any model was tried.
-// Without AI_URL, only the word lists are measured. SET=hard takes messages that avoid the words in those lists.
+// Without AI_URL, only the word lists are measured. SET=hard and SET=fresh take messages that avoid the words in those lists.
 // AI_URL=http://localhost:11434/v1 AI_MODEL=gemma3:4b node eval/run.ts
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { certain } from '../server/certain.ts'
 import { check, join, own, type Reading, ReaderDown, request } from '../server/reader.ts'
 
-const file = (m: string) => `${m.replace(/[^\w.-]+/g, '-')}${process.env.SET === 'hard' ? '-hard' : ''}.json`
+const file = (m: string) => `${m.replace(/[^\w.-]+/g, '-')}${process.env.SET ? `-${process.env.SET}` : ''}.json`
 type Case = { text: string; facts: object; wishes: string[]; not?: string[]; must?: string[]; free?: number; intent?: string }
-const cases: Case[] = JSON.parse(readFileSync(new URL(process.env.SET === 'hard' ? 'messages-hard.json' : 'messages.json', import.meta.url), 'utf8'))
+const cases: Case[] = JSON.parse(readFileSync(new URL(process.env.SET ? `messages-${process.env.SET}.json` : 'messages.json', import.meta.url), 'utf8'))
 /** RECHECK=1 uses the saved answers of a model again, after a change to our own checks. */
 const saved: { text: string; answer: string; seconds: number }[] = process.env.RECHECK ? JSON.parse(readFileSync(new URL(`results/${file(process.env.AI_MODEL!)}`, import.meta.url), 'utf8')).answers : []
 const model = process.env.AI_MODEL || 'word-lists'

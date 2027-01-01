@@ -7,7 +7,7 @@
  "wrong": 0,
  "unwanted_taken": 0,
  "unwanted_without_our_checks": 0,
- "must_right": 3,
+ "must_right": 2,
  "must": 6,
  "must_invented": 0,
  "person_right": 2,
@@ -349,7 +349,7 @@
    "intent": "search",
    "wishes": [
     {
-     "quote": "نفسي في سقف عالي",
+     "quote": "سقف عالي",
      "feature": null,
      "must": false
     }
@@ -456,7 +456,7 @@
     {
      "quote": "quiet",
      "feature": "quiet",
-     "must": true
+     "must": false
     }
    ],
    "refused": 0,

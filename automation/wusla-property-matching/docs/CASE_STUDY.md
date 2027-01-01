@@ -26,7 +26,7 @@ One button books a viewing with an agent who knows the area. The agent finds the
 
 ## What was tested
 
-@TOTAL@ automatic tests, including @E2E@ complete journeys: twelve people booking the same hour, services that are down, and an AI that makes things up. The results, with their weak points, are in the [README](../README.md#results).
+80 automatic tests, including 24 complete journeys: twelve people booking the same hour, services that are down, and an AI that makes things up. The results, with their weak points, are in the [README](../README.md#results).
 
 ## What it could be worth
 

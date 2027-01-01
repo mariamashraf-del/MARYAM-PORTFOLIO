@@ -14,11 +14,18 @@ export async function embed(texts: string[], kind: 'home' | 'wish', timeout = 40
   return data.map((d: any) => JSON.stringify(d.embedding))
 }
 
-/** Sentences are compared in Arabic. Wishes may come in either language. */
-export async function embedHomes(db: Db = pool) {
+/** Sentences are compared in Arabic. Wishes may come in either language. One worker does it, in small portions, because a model on the same computer also has visitors waiting. */
+export async function embedHomes() {
   if (!config.embed) return
+  const db = await pool.connect()
+  try {
+    if (!(await db.query('select pg_try_advisory_lock(7304) as mine')).rows[0].mine) return
+    await portions(db)
+  } finally { await db.query('select pg_advisory_unlock(7304)').catch(() => {}); db.release() }
+}
+async function portions(db: Db) {
   for (;;) {
-    const { rows } = await db.query('select home_id, n, ar from sentences where embedding is null order by home_id, n limit 64')
+    const { rows } = await db.query('select home_id, n, ar from sentences where embedding is null order by home_id, n limit 16')
     if (!rows.length) break
     const v = await embed(rows.map((r) => r.ar), 'home', 60_000)
     await db.query('update sentences s set embedding = x.v::vector from unnest($1::int[], $2::int[], $3::text[]) x(h, n, v) where s.home_id = x.h and s.n = x.n', [rows.map((r) => r.home_id), rows.map((r) => r.n), v])

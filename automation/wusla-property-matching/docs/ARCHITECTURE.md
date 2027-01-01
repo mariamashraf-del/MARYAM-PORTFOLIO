@@ -36,7 +36,7 @@ stateDiagram-v2
 
 ## Decisions
 
-**Two readers.** Code reads what has one right answer, and it does so first. The AI only points at words for the rest. If it is down, the search still works, and the page says what it couldn't read.
+**Code reads first, AI adds.** Numbers, places and plainly said wishes are read in code. The AI only points at words for the rest, and can't read the same words differently. If it is down, the search still works, and the page says that something may be missing.
 
 **Firm and soft.** Price, area, type, rooms, size and floor are conditions. Other wishes only change the order, unless the buyer says "must" and the AI marks the same wish. Hiding a good home because of a misread wish would be worse than showing it lower.
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | What fails | What happens |
 | --- | --- |
-| The AI is down or answers nonsense | Numbers and places still work, and the agent gets the full message |
+| The AI is down or answers nonsense | Numbers, places and plain words still work, and the agent gets the full message |
 | The AI invents a wish | It isn't in the message, so it is dropped |
 | Search by meaning is down | Words are compared instead |
 | HubSpot is down or busy | Up to eight tries with growing pauses, longer if HubSpot asks for it |

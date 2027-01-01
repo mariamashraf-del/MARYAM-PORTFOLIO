@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "target": "ES2024", "module": "NodeNext", "moduleResolution": "NodeNext", "lib": ["ES2024", "DOM", "DOM.Iterable"], "jsx": "react-jsx", "strict": true, "noUncheckedIndexedAccess": false,
+    "allowImportingTsExtensions": true, "erasableSyntaxOnly": true, "verbatimModuleSyntax": true, "noUnusedLocals": true, "noUnusedParameters": true, "skipLibCheck": true, "noEmit": true, "types": ["node", "vite/client"]
+  },
+  "include": ["server", "shared", "web", "sim", "tests", "eval", "scripts"]
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أدوات محاكاة لوصلة</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="sim.css">
+<header><h1>الطرف التاني</h1><p>بديل لـ HubSpot وواتساب وموقع إعلانات. للتجربة بس، ومفيش اتصال بأي خدمة حقيقية.</p></header>
+<main>
+  <section class="crm"><h2>الـ CRM عند فريق المبيعات</h2><div id="deals"></div></section>
+  <aside>
+    <section><h2>واتساب</h2><label>رقم العميل<select id="number"><option value="+201000000101" dir="ltr">0100 000 0101</option><option value="+201000000102" dir="ltr">0100 000 0102</option></select></label>
+      <div id="phone" role="log"></div><form id="wa"><input name="text" required maxlength="600" aria-label="رسالة واتساب" placeholder="اكتب رسالة العميل"><button>إرسال</button></form></section>
+    <section><h2>عميل من موقع إعلانات</h2><form id="portal"><label>الاسم<input name="name" required value="لبنى عوض"></label><label>الموبايل<input name="phone" required dir="ltr" value="01000000205"></label><label>الرسالة<textarea name="message" rows="3">عايزة شقة إيجار في المعادي أوضتين لحد 20 ألف، وتكون قريبة من المترو</textarea></label><button>إرسال</button><p role="status"></p></form></section>
+  </aside>
+</main><script type="module" src="sim.js"></script></html>

@@ -1,0 +1,207 @@
+{
+ "model": "embeddinggemma",
+ "wishes": 22,
+ "with_an_answer": 16,
+ "best_line_is_right": 13,
+ "used": {
+  "from": 0.35,
+  "shown": 9,
+  "right": 9,
+  "wrong": 0
+ },
+ "other_limits": [
+  {
+   "from": 0.2,
+   "shown": 16,
+   "right": 11,
+   "wrong": 5
+  },
+  {
+   "from": 0.25,
+   "shown": 16,
+   "right": 11,
+   "wrong": 5
+  },
+  {
+   "from": 0.3,
+   "shown": 14,
+   "right": 11,
+   "wrong": 3
+  },
+  {
+   "from": 0.35,
+   "shown": 9,
+   "right": 9,
+   "wrong": 0
+  },
+  {
+   "from": 0.4,
+   "shown": 6,
+   "right": 6,
+   "wrong": 0
+  },
+  {
+   "from": 0.45,
+   "shown": 5,
+   "right": 5,
+   "wrong": 0
+  }
+ ],
+ "seconds": 2,
+ "rows": [
+  {
+   "wish": "مكان أشتغل فيه من البيت",
+   "right": false,
+   "exists": true,
+   "near": 0.314,
+   "line": "سوبر ماركت وصيدلية تحت البيت."
+  },
+  {
+   "wish": "سقف عالي",
+   "right": true,
+   "exists": true,
+   "near": 0.542,
+   "line": "السقف عالي، 3.4 متر."
+  },
+  {
+   "wish": "مطبخ مفتوح",
+   "right": true,
+   "exists": true,
+   "near": 0.568,
+   "line": "المطبخ مفتوح على الريسبشن."
+  },
+  {
+   "wish": "مكان للغسالة",
+   "right": true,
+   "exists": true,
+   "near": 0.485,
+   "line": "فيه أوضة غسيل ومخزن."
+  },
+  {
+   "wish": "باركيه",
+   "right": false,
+   "exists": true,
+   "near": 0.198,
+   "line": "مكان خاص في الجراج تحت العمارة."
+  },
+  {
+   "wish": "الجو فيها ساقعة في الصيف",
+   "right": true,
+   "exists": true,
+   "near": 0.194,
+   "line": "تكييف في كل الأوض."
+  },
+  {
+   "wish": "حمام جوه أوضة النوم",
+   "right": true,
+   "exists": true,
+   "near": 0.472,
+   "line": "أوضة النوم الرئيسية بحمام ودريسنج."
+  },
+  {
+   "wish": "عداد غاز",
+   "right": true,
+   "exists": true,
+   "near": 0.497,
+   "line": "عداد كهربا وغاز باسم المالك."
+  },
+  {
+   "wish": "a home office",
+   "right": true,
+   "exists": true,
+   "near": 0.366,
+   "line": "فيه أوضة مكتب صغيرة جنب المدخل."
+  },
+  {
+   "wish": "high ceilings",
+   "right": true,
+   "exists": true,
+   "near": 0.432,
+   "line": "السقف عالي، 3.4 متر."
+  },
+  {
+   "wish": "air conditioning",
+   "right": true,
+   "exists": true,
+   "near": 0.328,
+   "line": "تكييف في كل الأوض."
+  },
+  {
+   "wish": "room for storage",
+   "right": true,
+   "exists": true,
+   "near": 0.328,
+   "line": "فيه أوضة غسيل ومخزن."
+  },
+  {
+   "wish": "wooden floors",
+   "right": true,
+   "exists": true,
+   "near": 0.379,
+   "line": "أرضيات خشب في الأوض ورخام في الريسبشن."
+  },
+  {
+   "wish": "en-suite bathroom",
+   "right": true,
+   "exists": true,
+   "near": 0.199,
+   "line": "أوضة النوم الرئيسية بحمام ودريسنج."
+  },
+  {
+   "wish": "friendly neighbours",
+   "right": true,
+   "exists": true,
+   "near": 0.374,
+   "line": "الجيران مقيمين من سنين."
+  },
+  {
+   "wish": "separate kitchen",
+   "right": false,
+   "exists": true,
+   "near": 0.335,
+   "line": "المطبخ مفتوح على الريسبشن."
+  },
+  {
+   "wish": "مدفأة",
+   "right": false,
+   "exists": false,
+   "near": 0.27,
+   "line": "البلكونة مقفولة زجاج وتنفع أوضة معيشة."
+  },
+  {
+   "wish": "شاطئ خاص",
+   "right": false,
+   "exists": false,
+   "near": 0.305,
+   "line": "مكان خاص في الجراج تحت العمارة."
+  },
+  {
+   "wish": "helipad",
+   "right": false,
+   "exists": false,
+   "near": 0.182,
+   "line": "السقف عالي، 3.4 متر."
+  },
+  {
+   "wish": "ملعب تنس",
+   "right": false,
+   "exists": false,
+   "near": 0.171,
+   "line": "المبنى من التسعينات وواجهته اتجددت."
+  },
+  {
+   "wish": "a wine cellar",
+   "right": false,
+   "exists": false,
+   "near": 0.265,
+   "line": "فيه أوضة غسيل ومخزن."
+  },
+  {
+   "wish": "إنترنت فايبر",
+   "right": false,
+   "exists": false,
+   "near": 0.079,
+   "line": "أمن على البوابة وكاميرات 24 ساعة."
+  }
+ ]
+}

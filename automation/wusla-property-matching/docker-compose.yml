@@ -1,0 +1,91 @@
+name: wusla
+
+x-app: &app
+  build: { context: ., target: app }
+  image: wusla
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-env: &env
+  DATABASE_URL: postgres://wusla_app:${APP_DB_PASSWORD}@postgres:5432/wusla
+  TIME_ZONE: ${TIME_ZONE:-Africa/Cairo}
+  DEMO: ${DEMO:-0}
+  MINUTE_SECONDS: ${MINUTE_SECONDS:-60}
+  ALWAYS_OPEN: ${ALWAYS_OPEN:-0}
+  ACCEPT_MINUTES: ${ACCEPT_MINUTES:-15}
+  PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8200}
+  TRUST_PROXY: ${TRUST_PROXY:-0}
+  AI_URL: ${AI_URL:-http://sim:8000/ai}
+  AI_MODEL: ${AI_MODEL:-none}
+  AI_KEY: ${AI_KEY:-}
+  EMBED_URL: ${EMBED_URL:-}
+  EMBED_MODEL: ${EMBED_MODEL:-}
+  EMBED_KEY: ${EMBED_KEY:-}
+  HUBSPOT_URL: ${HUBSPOT_URL:-http://sim:8000/hubspot}
+  HUBSPOT_TOKEN: ${HUBSPOT_TOKEN}
+  HUBSPOT_PIPELINE: ${HUBSPOT_PIPELINE:-default}
+  HUBSPOT_STAGE_NEW: ${HUBSPOT_STAGE_NEW:-appointmentscheduled}
+  HUBSPOT_STAGE_ACCEPTED: ${HUBSPOT_STAGE_ACCEPTED:-qualifiedtobuy}
+  HUBSPOT_STAGE_LOST: ${HUBSPOT_STAGE_LOST:-closedlost}
+  WHATSAPP_URL: ${WHATSAPP_URL:-http://sim:8000/whatsapp}
+  WHATSAPP_PHONE_ID: ${WHATSAPP_PHONE_ID:-100000000000002}
+  WHATSAPP_TOKEN: ${WHATSAPP_TOKEN}
+
+x-hooks: &hooks
+  HUBSPOT_CLIENT_SECRET: ${HUBSPOT_CLIENT_SECRET}
+  WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET}
+  WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN}
+  PORTAL_SECRET: ${PORTAL_SECRET}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: wusla }
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "wusla"], interval: 2s, retries: 30 }
+
+  api:
+    <<: *app
+    command: node server/api.ts
+    environment: { <<: [*env, *hooks], OWNER_DATABASE_URL: "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/wusla", APP_DB_PASSWORD: "${APP_DB_PASSWORD}" }
+    ports: ["127.0.0.1:8200:8000"]
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 3s, retries: 20 }
+
+  worker:
+    <<: *app
+    command: node server/worker.ts
+    environment: *env
+    deploy: { replicas: 2 }
+    depends_on: { api: { condition: service_healthy } }
+
+  # Simulated HubSpot, WhatsApp, portal and reader. Remove this for real use.
+  sim:
+    <<: *app
+    command: node sim/app.ts
+    environment: { <<: *hooks, WUSLA_URL: "http://api:8000", PUBLIC_URL: "${PUBLIC_URL:-http://localhost:8200}", HUBSPOT_TOKEN: "${HUBSPOT_TOKEN}", WHATSAPP_TOKEN: "${WHATSAPP_TOKEN}", WHATSAPP_PHONE_ID: "${WHATSAPP_PHONE_ID:-100000000000002}" }
+    ports: ["127.0.0.1:8201:8000"]
+
+  # A free AI on your own computer: docker compose --profile ai up -d
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    restart: unless-stopped
+    volumes: [models:/root/.ollama]
+
+  # docker compose run --rm --build tests
+  tests:
+    build: { context: ., target: tests }
+    image: wusla-tests
+    profiles: [tests]
+    environment: { <<: [*env, *hooks], API: "http://api:8000", SIM: "http://sim:8000" }
+    depends_on: { api: { condition: service_healthy } }
+
+volumes:
+  data:
+  models:

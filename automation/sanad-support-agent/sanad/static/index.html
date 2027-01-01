@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>سراج: المساعدة</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="shop.css"></head>
+<body>
+<header class="row"><img class="mark" src="mark.svg" alt=""><h1 data-t="shop"></h1><span class="gap"></span><button class="link lang"></button><button class="link" id="out" data-t="out" hidden></button></header>
+<main id="door" hidden>
+  <form id="ask"><h2 data-t="enter"></h2><p class="soft" data-t="enter_why"></p><label><span data-t="phone"></span><input id="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required></label><button class="main" data-t="send_code"></button></form>
+  <form id="use" hidden><h2 data-t="code_sent"></h2><label><span data-t="code"></span><input id="code" inputmode="numeric" dir="ltr" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label><button class="main" data-t="open"></button><button type="button" class="link" id="again" data-t="other_phone"></button></form>
+  <p id="wrong" class="error" role="alert"></p>
+  <p class="soft small" data-t="demo"></p>
+</main>
+<div id="home" hidden>
+  <section id="side"><h2 data-t="orders"></h2><ul id="orders"></ul></section>
+  <main id="chat">
+    <div class="row head"><div><h2 id="with"></h2><p class="soft small" id="about"></p></div><span class="gap"></span><button id="person" data-t="person"></button></div>
+    <div id="talk" class="talk" role="log" aria-live="polite" tabindex="0"></div>
+    <form id="write"><label class="grow"><textarea id="text" rows="1" maxlength="1500" data-hint="hint" required></textarea></label><button class="main" data-t="send"></button></form>
+    <p id="problem" class="error small" role="alert"></p>
+  </main>
+</div>
+<script type="module" src="shop.js"></script>
+</body></html>

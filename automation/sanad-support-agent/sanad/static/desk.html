@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مكتب سند</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="desk.css"></head>
+<body>
+<header class="row"><img class="mark" src="mark.svg" alt=""><h1 data-t="desk"></h1><p id="today" class="soft small"></p><span class="gap"></span><span id="me" class="small"></span><button class="link lang"></button><button class="link" id="out" data-t="out" hidden></button></header>
+<main id="door" hidden><form id="enter"><h2 data-t="enter"></h2><label><span data-t="login"></span><input id="login" dir="ltr" autocomplete="username" required></label><label><span data-t="password"></span><input id="password" type="password" dir="ltr" autocomplete="current-password" required></label><button class="main" data-t="open"></button><p id="wrong" class="error" role="alert"></p></form></main>
+<div id="room" hidden>
+  <nav id="list"></nav>
+  <main id="chat"><p class="soft" data-t="choose"></p></main>
+  <section id="record" aria-label="record"></section>
+</div>
+<script type="module" src="desk.js"></script>
+</body></html>

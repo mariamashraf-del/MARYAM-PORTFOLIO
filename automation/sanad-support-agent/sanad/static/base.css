@@ -1,0 +1,39 @@
+@font-face { font-family: Plex; src: url(plex-arabic-400.woff2); font-weight: 400; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: Plex; src: url(plex-arabic-600.woff2); font-weight: 600; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: Plex; src: url(plex-latin-400.woff2); font-weight: 400; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Plex; src: url(plex-latin-600.woff2); font-weight: 600; unicode-range: U+0000-00FF, U+2000-206F; }
+/* Two colours with a meaning: sky is Sanad, copper is something a person has to decide. */
+:root { --ink: #2a1c18; --soft: #6b5a54; --line: #ddd5d1; --tint: #f5f2f0; --sky: #dceaf4; --sky-ink: #1d4a68; --copper: #9c3d14; --copper-tint: #f8e7dd; --ok: #1f6140; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.6 Plex, system-ui, sans-serif; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1 { font-size: 19px; } h2 { font-size: 17px; } h3 { font-size: 15px; }
+h1, h2, h3, b { font-weight: 600; }
+button, input, textarea { font: inherit; color: inherit; }
+button { min-height: 40px; padding: 5px 16px; border: 1px solid var(--ink); border-radius: 6px; background: #fff; cursor: pointer; }
+button:hover { background: var(--tint); }
+button.main { background: var(--ink); color: #fff; } button.main:hover { background: #47342d; }
+button.decide { background: var(--copper); border-color: var(--copper); color: #fff; } button.decide:hover { background: #7f3110; }
+button.link { border: 0; padding: 0 2px; min-height: 32px; background: none; text-decoration: underline; text-underline-offset: 4px; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px; }
+input, textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #93827b; border-radius: 6px; background: #fff; }
+.soft { color: var(--soft); } .small { font-size: 13px; }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .gap { flex: 1; }
+.mark { width: 32px; height: 32px; }
+.error { color: #a3121f; }
+.say { max-width: 62ch; padding: 9px 14px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; width: fit-content; }
+.talk { display: flex; flex-direction: column; gap: 12px; }
+.talk > * { align-self: flex-start; }
+.from-customer { align-self: flex-end; background: var(--ink); color: #fff; }
+.from-sanad { background: var(--sky); }
+.from-person { background: #fff; border: 1px solid var(--ink); }
+.from-system { border-inline-start: 3px solid var(--line); border-radius: 0; padding-block: 2px; color: var(--soft); }
+.who { font-size: 13px; color: var(--soft); margin-bottom: 2px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; width: min(440px, 100%); }
+.card.open { border: 2px solid var(--copper); background: var(--copper-tint); }
+.card .row { margin-top: 12px; }
+details > summary { cursor: pointer; font-size: 13px; color: var(--sky-ink); padding: 4px 0; }
+details p { border-inline-start: 3px solid var(--sky); padding-inline-start: 12px; font-size: 14px; max-width: 62ch; white-space: pre-wrap; }
+[hidden] { display: none !important; }

@@ -1,0 +1,26 @@
+body { min-height: 100dvh; display: flex; flex-direction: column; }
+header { padding: 12px 24px; border-bottom: 1px solid var(--line); }
+#door { max-width: 400px; margin: 9vh auto 0; padding: 0 20px; display: grid; gap: 14px; width: 100%; }
+#door form { display: grid; gap: 14px; } #door h2 { font-size: 26px; line-height: 1.35; }
+#home { flex: 1; display: grid; grid-template-columns: minmax(250px, 330px) 1fr; height: calc(100dvh - 65px); }
+#side { padding: 22px 24px; overflow: auto; border-inline-end: 1px solid var(--line); background: var(--tint); }
+#orders > li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+#orders .status { font-size: 13px; }
+#orders .back { color: var(--ok); font-size: 13px; }
+#chat { display: flex; flex-direction: column; padding: 0 28px 14px; max-width: 900px; width: 100%; min-height: 0; }
+.head { padding: 16px 0; border-bottom: 1px solid var(--line); }
+#talk { flex: 1; overflow: auto; padding: 20px 4px; overscroll-behavior: contain; }
+#write { display: flex; gap: 10px; align-items: end; padding-top: 10px; border-top: 1px solid var(--line); } .grow { flex: 1; }
+textarea { resize: none; display: block; max-height: 140px; }
+#write button { min-height: 44px; }
+.starters { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.starters button { text-align: start; height: auto; }
+.waiting { color: var(--sky-ink); }
+@media (max-width: 760px) {
+  header { padding: 10px 16px; }
+  #home { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  #side { padding: 10px 16px; border: 0; border-bottom: 1px solid var(--line); } #side h2 { display: none; }
+  #orders { display: flex; gap: 12px; overflow-x: auto; } #orders > li { flex: 0 0 210px; border: 0; padding: 4px 0; }
+  #chat { padding: 0 16px 10px; } .head { padding: 10px 0; }
+}
+.line { display: flex; gap: 6px; }

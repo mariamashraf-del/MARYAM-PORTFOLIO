@@ -1,0 +1,16 @@
+[project]
+name = "sanad"
+version = "1.0.0"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PTH", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "B008"] # Arabic text looks "ambiguous" to the linter
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

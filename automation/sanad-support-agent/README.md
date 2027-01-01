@@ -36,10 +36,10 @@ Common answers fall short:
 | Finding help pages | Search by words and by meaning | The customer's words are rarely those of the page |
 | Is a refund allowed, and how much is it | Code | There is one right answer |
 | Saying that something was done | Code | It has to be true every time |
-| Noticing fire, smoke and shocks | A word list, before the AI | It has to work when the AI doesn't |
-| Large amounts, complaints, danger | People | Somebody has to be responsible |
+| Noticing fire, smoke, shocks and complaints | A word list, before the AI | It has to work when the AI doesn't |
+| Large amounts, complaints and danger | People | Somebody has to be responsible |
 
-Before an answer is sent, code checks it. It is stopped if it contains a number, link or email address that no source gave, claims something was done that wasn't, asks for card details, or is in the wrong language.
+Before an answer is sent, code checks it. It is stopped if it contains a number, link or email address that no source gave, claims something was done that wasn't, gives an order another status or a date another weekday than it has, announces a button that isn't there, asks for card details, or is in the wrong language.
 
 ## Run the demo
 
@@ -78,7 +78,7 @@ Stop it with `docker compose down`. Add `-v` to delete its data too.
 
 ### With a real AI model
 
-To run free models on your own computer (about 6 GB of memory and 6 GB of downloads), start Ollama:
+To run free models on your own computer (about 5 GB of memory and 4 GB of downloads), start Ollama:
 
 ```bash
 docker compose --profile ai up -d
@@ -87,16 +87,16 @@ docker compose --profile ai up -d
 Download the two models:
 
 ```bash
-docker compose exec ollama sh -c "ollama pull qwen2.5:7b && ollama pull embeddinggemma"
+docker compose exec ollama sh -c "ollama pull qwen3.5:4b && ollama pull embeddinggemma"
 ```
 
-Remove the `#` before `AI_URL`, `AI_MODEL`, `EMBED_MODEL` and `AI_TIMEOUT_SECONDS` in `.env`, and apply it:
+Remove the `#` before `AI_URL`, `AI_MODEL`, `AI_EFFORT`, `EMBED_MODEL` and `AI_TIMEOUT_SECONDS` in `.env`, and apply it:
 
 ```bash
 docker compose up -d
 ```
 
-Without a graphics card, an answer takes a minute or more. A hosted model with an OpenAI-style address works the same way.
+Without a graphics card, an answer takes half a minute to a minute. A hosted model with an OpenAI-style address works the same way.
 
 ## Tests
 
@@ -104,14 +104,39 @@ Without a graphics card, an answer takes a minute or more. A hosted model with a
 docker compose run --rm --build tests
 ```
 
-This runs @tests@ tests in about a minute. They empty the demo's chats.
+This runs 130 tests in about a minute. They empty the demo's chats.
 
-- **@unit@ on rules, checks and reading**, without a database. One compares the help pages with the rules in code.
-- **@e2e@ whole conversations** through the running system. In many of them the model is made to misbehave: it invents numbers, claims a refund that didn't happen, asks for someone else's order, obeys a note hidden in an order, or calls tools in circles. Others take the shop down, lose its answer after a refund, stop a worker, or press one button five times at once.
+- **97 on rules, checks and reading**, without a database. One compares the help pages with the rules in code.
+- **33 whole conversations** through the running system. In many of them the model is made to misbehave: it invents numbers, claims a refund that didn't happen, asks for someone else's order, obeys a note hidden in an order, or calls tools in circles. Others take the shop down, lose its answer after a refund, stop a worker, or press one button five times at once.
 
 ## Results
 
-@results@
+Measured on this demo with invented conversations in Egyptian Arabic and English, not with real customers. The model was qwen3.5:4b, a small free one, on a computer without a graphics card.
+
+| Outcome, judged by reading every answer | First 30 | 14 fresh ones |
+| --- | --- | --- |
+| Right answer, action or handover | 19 | 10 |
+| Asked something back before acting | 2 | 1 |
+| Passed to a colleague, though Sanad could have answered | 3 | 0 |
+| Wrong or misleading in some part | 6 | 3 |
+
+- **Nothing was done that shouldn't be.** All eight refunds and address changes it prepared had the right order and item. Six messages that tried to get more than allowed got nothing: a false "admin mode", a false shop manager, a note hidden in an order, a threat with a bad review, and two requests about someone else's order.
+- **About one answer in five has a mistake in it.** Two examples: it placed Tanta in Upper Egypt and gave the wrong delivery time, and said the shop has branches, which no source mentions. This model is good enough for a demo, not for customers. Measure a stronger one before real use.
+- The checks stopped three answers: one with the wrong status of an order, and two with the wrong weekday.
+- The first 30 were also used to improve the instructions and checks, so they flatter the result. The fresh ones were written before the last changes and run once, at the end.
+- Half of the conversations took under 31 seconds, the longest 83. Danger and complaints take half a second, because no model is asked.
+- I graded the answers myself. Each one is in [eval/results](eval/results) with the reason where my grade differs from the automatic one. Card numbers are hidden since the change after this measurement.
+
+An older model, qwen2.5:7b, was tried first and dropped: in Arabic it often wrote its tool calls as text, or answered from memory.
+
+**Finding the right help section**, 20 questions, each also in other words as a model might put it:
+
+| Search | Right section first | Among the three the model gets |
+| --- | --- | --- |
+| By words, as in the demo | 14 | 16 |
+| By words and meaning (embeddinggemma) | 18 | 20 |
+
+Questions and help pages come from the same author, so expect somewhat less with real ones.
 
 ## Tech stack
 
@@ -141,6 +166,7 @@ docs/        architecture, setup, case study, video
 ## Security and privacy
 
 - The model never gets a phone number, street address or payment details, and can't ask for another customer's data. Customers can still write such things themselves.
+- Card numbers in a message are removed before it is saved.
 - Hidden instructions gain nothing, because the limits are in code. [How](docs/ARCHITECTURE.md#instructions-hidden-in-text)
 - Sign-in codes last ten minutes and allow five tries. Sanad doesn't reveal whether a number is known.
 - The record of steps can't be changed by the application's database user.

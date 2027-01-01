@@ -5,7 +5,7 @@
 ## One question, from start to end
 
 1. The customer writes. The app stores the message and a *run*, and answers at once.
-2. A worker takes the run and asks the model for the next step. The model gets the conversation, the tool descriptions and a first name.
+2. A worker takes the run and asks the model for the next step. Fire, smoke, shocks and complaints are found by a word list first and go straight to a person. Otherwise the model gets the conversation, the tool descriptions, a first name, and two results it would need anyway: the customer's orders, and the help sections closest to the question.
 3. The model names a tool. Its arguments are checked. A wrong name or value goes back to it as an error it can correct.
 4. Reading tools answer straight away. Tools that change something go through `policy.py`, which says no, or asks for the customer's yes, or for the customer's and a colleague's.
 5. For a change, the run stops and waits in the database. No process is kept busy. The press of a button wakes it, on any worker, even days later.
@@ -18,11 +18,13 @@
 
 **Confirmation is a button, not a word.** "Yes" in a chat can answer many questions. The button belongs to one action with one amount. Writing a new message instead drops the open question.
 
-**The agent loop is written out, about 300 lines, without a framework.** The hard parts here are stopping for days, resuming on another machine, and never doing something twice. They depend on the database, so a framework would hide what matters most.
+**The agent loop is written out, about 500 lines, without a framework.** The hard parts here are stopping for days, resuming on another machine, and never doing something twice. They depend on the database, so a framework would hide what matters most.
 
-**Three ways to answer "who says so?"** Help sections carry an id. The model names the one it used and the customer can open it. If it forgets, Sanad shows the sections whose numbers appear in the answer.
+**Facts first.** In an early version, the model had to ask for every fact. Small models skipped that and answered from memory: one offered PayPal, which this shop doesn't take. Now the orders and the likeliest help sections are there before it says a word. It can still search again with other words.
 
-**Search by words and by meaning.** Word search is exact and needs no model, but it misses other wordings. Vector search finds those. A section that is high in both lists wins. Without an embedding model, only the word search runs.
+**Every answer shows where it comes from.** Help sections carry an id. The model names the one it used and the customer can open it. If it forgets, Sanad shows the sections whose numbers appear in the answer.
+
+**Search by words and by meaning.** Both run for the model's query and for the customer's own words. Word search is exact and needs no model, but it misses other wordings. Vector search finds those. A section that is high in both lists wins. Without an embedding model, only the word search runs.
 
 **Refusing is better than rewriting.** The guard never repairs an answer. A repaired sentence is one that nobody wrote and nobody checked.
 

@@ -58,6 +58,16 @@ class Check:
     cited: list[int] = field(default_factory=list)
 
 
+def _is_card(digits: str) -> bool:
+    total = sum(d if i % 2 == 0 else (d * 2 - 9 if d > 4 else d * 2) for i, d in enumerate(map(int, reversed(digits))))
+    return 13 <= len(digits) <= 19 and total % 10 == 0
+
+
+def hide_cards(text: str) -> str:
+    """Card numbers are taken out before a message is saved, so neither the model nor the help desk ever gets one."""
+    return re.sub(r"\b\d(?:[ -]?\d){12,18}\b", lambda m: "****" if _is_card(re.sub(r"\D", "", m[0])) else m[0], text)
+
+
 def needs_person(text: str) -> str:
     return "danger" if re.search(DANGER, fold(text)) else "complaint" if re.search(COMPLAINT, fold(text)) else ""
 

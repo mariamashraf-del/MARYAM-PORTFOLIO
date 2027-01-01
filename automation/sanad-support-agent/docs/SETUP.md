@@ -4,7 +4,7 @@ All settings are in `.env`. After a change, run `docker compose up -d` again. No
 
 ## Model
 
-Any service with OpenAI-style `/chat/completions` and tools works: set `AI_URL`, `AI_MODEL` and `AI_KEY`. For vectors, set `EMBED_MODEL`, and `EMBED_URL` and `EMBED_KEY` if they come from somewhere else. The model has to return 768 numbers.
+Any service with OpenAI-style `/chat/completions` and tools works: set `AI_URL`, `AI_MODEL` and `AI_KEY`. For vectors, set `EMBED_MODEL`, and `EMBED_URL` and `EMBED_KEY` if they come from somewhere else. The model has to return 768 numbers. `AI_EFFORT=none` turns off the long thinking of some models. Leave it empty for services that don't know this setting.
 
 Measure a model before customers meet it:
 

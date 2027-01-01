@@ -31,7 +31,7 @@ Questions are answered from the shop's own help pages, and the customer can open
 
 ## What was tested
 
-@tests@ automatic tests, with complete conversations: a shop that goes down during a refund, five clicks at once, a customer asking for someone else's order, and an AI that lies, loops or obeys a hidden instruction. Then @cases@ support conversations with a real, free AI model. The results, with their weak points, are in the [README](../README.md#results).
+130 automatic tests, with complete conversations: a shop that goes down during a refund, five clicks at once, a customer asking for someone else's order, and an AI that lies, loops or obeys a hidden instruction. Then 44 support conversations with a real, free AI model. The results, with their weak points, are in the [README](../README.md#results).
 
 ## What it could change
 

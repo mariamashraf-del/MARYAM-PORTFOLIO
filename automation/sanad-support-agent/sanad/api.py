@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 
-from . import agent, config, knowledge, policy, shop, staff, texts
+from . import agent, config, guard, knowledge, policy, shop, staff, texts
 from .db import migrate, note, open_pool
 
 SECRET = config.need("SESSION_SECRET").encode()
@@ -62,7 +62,7 @@ def slow_down(key: str, most: int, seconds: int) -> None:
 
 
 @app.middleware("http")
-async def guard(req: Request, call_next):
+async def doors(req: Request, call_next):
     if req.method not in ("GET", "HEAD") and (origin := req.headers.get("origin")) and urlsplit(origin).netloc != req.headers.get("host"):
         return Response(status_code=403)
     if int(req.headers.get("content-length") or 0) > 20_000 or "chunked" in req.headers.get("transfer-encoding", ""):
@@ -248,7 +248,7 @@ def write(body: Text, me: Customer, c: Db):
     arabic, latin = len(re.findall(r"[\u0621-\u064a]", body.text)), len(re.findall(r"[a-zA-Z]", body.text))
     language = row["language"] if arabic + latin < 2 else "ar" if arabic * 2 >= latin else "en"
     c.execute("update chats set language = %s, touched_at = now() where id = %s", [language, row["id"]])
-    message = agent.say(c, row["id"], "customer", body.text)
+    message = agent.say(c, row["id"], "customer", guard.hide_cards(body.text))
     if row["handled_by"] == "sanad":
         agent.drop_proposals(c, row)
         agent.enqueue(c, row["id"], message)
@@ -306,7 +306,7 @@ def desk(who: Colleague, c: Db):
         " from chats h left join staff s on s.id = h.staff_id left join tickets t on t.chat_id = h.id where h.touched_at > now() - interval '7 days' order by (h.handled_by = 'person') desc, h.touched_at desc limit 60"
     ).fetchall()
     today = c.execute(
-        "select count(distinct chat_id) filter (where kind = 'model') chats, count(distinct chat_id) filter (where kind = 'handover') handed, count(*) filter (where kind = 'check' and name = 'refused') refused,"
+        "select count(distinct chat_id) chats, count(distinct chat_id) filter (where kind = 'handover') handed, count(*) filter (where kind = 'check' and name = 'refused') refused,"
         " coalesce(sum(tokens_in), 0) tokens_in, coalesce(sum(tokens_out), 0) tokens_out from steps where at >= date_trunc('day', now() at time zone %s) at time zone %s",
         [config.TZ, config.TZ],
     ).fetchone()

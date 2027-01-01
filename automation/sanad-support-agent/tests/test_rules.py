@@ -160,6 +160,14 @@ def test_danger_is_seen_without_ai(text, yes):
     assert (guard.needs_person(text) == "danger") == yes
 
 
+def test_card_numbers_are_hidden():
+    assert guard.hide_cards("الكارت ٤١١١ أو 4111 1111 1111 1111 تمام") == "الكارت ٤١١١ أو **** تمام"
+    assert guard.hide_cards("5500-0000-0000-0004") == "****"
+    assert (
+        guard.hide_cards("طلب 4021 وموبايلي 01000000101 وتتبع 1234567890123456") == "طلب 4021 وموبايلي 01000000101 وتتبع 1234567890123456"
+    )
+
+
 def test_complaint():
     assert guard.needs_person("خدمتكم وحشة وعايز أشتكي") == "complaint" == guard.needs_person("I want to file a complaint")
 

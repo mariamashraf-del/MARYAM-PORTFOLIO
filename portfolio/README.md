@@ -2,7 +2,7 @@
 
 The personal site that brings the eleven projects of this repository together, in English and Arabic. English is the default. Web development and AI automation get the same space everywhere.
 
-**Not published yet.** Nothing goes online until the workflow below is started by hand.
+Nothing changes online until the workflow below is started by hand.
 
 ## Change your details
 
@@ -42,7 +42,7 @@ Open http://localhost:4173. This preview is hidden from search engines. `npm tes
 1. In the repository: Settings, Pages, Source: GitHub Actions.
 2. Actions, "Publish portfolio", "Run workflow".
 
-It builds the demos and the site, checks them and puts them online. It stops if no contact is filled in. The workflow has to be on the `main` branch first.
+It builds the demos and the site, checks them and puts them online. It stops if no contact is filled in.
 
 ## The identity
 

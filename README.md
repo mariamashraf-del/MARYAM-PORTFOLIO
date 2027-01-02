@@ -1,6 +1,6 @@
 # MARYAM Portfolio
 
-The [portfolio](./portfolio) site presents all of them. It is in review and not published yet.
+The [portfolio](./portfolio) site presents all of them.
 
 Concept projects: six websites, from a brand site to a full platform, and a set of business automations. Each folder has its own dependencies, design
 and README, and can be run, edited and deployed alone. No code is shared between them.

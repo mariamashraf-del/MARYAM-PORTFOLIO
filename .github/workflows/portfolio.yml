@@ -1,0 +1,38 @@
+# Publishes the portfolio to GitHub Pages. It never runs by itself: start it under Actions, "Publish portfolio", "Run workflow".
+# Once, before the first run: Settings, Pages, Source: GitHub Actions.
+name: Publish portfolio
+on: workflow_dispatch
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build the six live demos
+        run: |
+          for site in lune-fashion noir-restaurant velora-ecommerce clinova-booking nexora-dashboard haven-real-estate; do
+            (cd "$site" && npm ci && npm run build:preview)
+          done
+      - name: Build and check the portfolio
+        working-directory: portfolio
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: node build.mjs --final && node tests/check.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: portfolio/dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

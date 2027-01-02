@@ -4,14 +4,14 @@ The personal site that brings the eleven projects of this repository together, i
 
 **Not published yet.** Nothing goes online until the workflow below is started by hand.
 
-## Add your details
+## Change your details
 
 Everything personal is in [src/site.mjs](src/site.mjs):
 
 | What | How |
 | --- | --- |
-| Email, WhatsApp, LinkedIn, GitHub | Fill in `contact`. What stays empty is hidden on the final site |
-| Portrait | Put the picture in `public/images` (4:5, at least 1000 pixels wide) and write its file name in `portrait` |
+| Email, WhatsApp, LinkedIn, GitHub | `contact`. What is empty is hidden. The phone number is used for the WhatsApp button and never shown as text |
+| Portrait | Not set. The About section is laid out without one. To add it, put the picture in `public/images` (4:5, at least 1000 pixels wide) and write its file name in `portrait` |
 | Links to the code | Write the address of the repository in `repository` |
 | The four featured projects | Change `featured` |
 
@@ -35,7 +35,7 @@ npm run build
 npm run preview
 ```
 
-Open http://localhost:4173. This preview shows empty contact places and is hidden from search engines. `npm test` checks links, pictures and both languages.
+Open http://localhost:4173. This preview is hidden from search engines. `npm test` checks links, pictures and both languages.
 
 ## Publish it for free
 

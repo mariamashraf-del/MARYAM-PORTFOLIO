@@ -1,15 +1,15 @@
 // Everything that is personal and may change is in this file.
 export const site = {
-  // Leave a value empty and the final site hides it. The preview shows an empty place instead.
+  // Leave a value empty and the site hides it.
   contact: {
-    email: '', //     name@example.com
-    linkedin: '', //  https://www.linkedin.com/in/...
-    github: '', //    https://github.com/...
-    whatsapp: '', //  country code and number, digits only: 201000000000
+    email: 'mariamashraf1762004@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/mariam-rady-b2a244358',
+    github: 'https://github.com/mariamashraf-del',
+    whatsapp: '201201533227', // country code and number, digits only. The page shows a button, not the number
   },
   // Address of the repository. When it is filled in, every project links to its code.
   repository: '', //  https://github.com/name/repository
-  // Put a portrait picture in public/images (4:5, at least 1000 pixels wide) and write its file name here.
+  // Empty: the About section is laid out without a picture. Later, put a portrait picture in public/images (4:5, at least 1000 pixels wide) and write its file name here.
   portrait: '', //    mariam.jpg
 }
 

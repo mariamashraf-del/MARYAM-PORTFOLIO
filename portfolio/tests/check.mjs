@@ -1,6 +1,5 @@
 // Checks the built site: every link and picture exists, both languages are complete, and nothing personal is missing or made up.
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
@@ -60,9 +59,17 @@ test('no page needs JavaScript or another server', () => {
   assert.doesNotMatch(read('style.css'), /https?:/)
 })
 
-test('the final site is refused while there is no way to get in touch', { skip: Object.values(site.contact).some(Boolean) }, () => {
-  const run = spawnSync(process.execPath, [fileURLToPath(new URL('../build.mjs', import.meta.url)), '--final'], { encoding: 'utf8' })
-  assert.equal(run.status, 1)
-  assert.match(run.stderr, /no way to contact you/)
-  for (const page of pages) assert.match(read(page), /name="robots" content="noindex"/)
+test('every way to get in touch is on every page, twice, and correct', () => {
+  const { email, whatsapp, linkedin, github } = site.contact
+  for (const page of pages) {
+    const html = read(page)
+    for (const link of [`mailto:${email}`, `https://wa.me/${whatsapp}`, linkedin, github]) assert.equal(html.split(`href="${link}"`).length - 1, 2, `${page}: ${link}`)
+    const shown = html.replace(/<[^>]+>/g, ' ')
+    assert.ok(!shown.replace(/[\s+()-]/g, '').includes(whatsapp), `${page} shows the phone number`)
+    assert.doesNotMatch(html, /utm_|example\.com|To be added|href="(mailto:|https:\/\/wa\.me\/)?"/, page)
+  }
+})
+
+test('without a portrait, no empty picture is shown', { skip: Boolean(site.portrait) }, () => {
+  for (const page of pages) assert.doesNotMatch(read(page), /class="arch"|images\/"/, page)
 })

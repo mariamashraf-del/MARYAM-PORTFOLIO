@@ -1,4 +1,5 @@
 import { arabic, arabicShort, latin, mark } from './lettering.mjs'
+import { icons } from './icons.mjs'
 import { projects } from './projects.mjs'
 import { featured, site } from './site.mjs'
 import { text } from './text.mjs'
@@ -57,21 +58,25 @@ ${contact(context)}
 }
 
 function contact(context) {
-  const { t, i } = tools(context)
+  const { t, i, home } = tools(context)
   const { email, linkedin, github, whatsapp } = site.contact
   const show = (link) => esc(link.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''))
+  const away = 'target="_blank" rel="noopener"'
   const ways = [
-    [t(text.email), email, `mailto:${email}`, esc(email)],
-    [i ? 'واتساب' : 'WhatsApp', whatsapp, `https://wa.me/${whatsapp}`, `+${whatsapp}`],
-    ['LinkedIn', linkedin, esc(linkedin), show(linkedin)],
-    ['GitHub', github, esc(github), show(github)],
-  ].filter(([, value]) => value || !context.final)
-  return `<footer id="contact">
+    ['email', email, `href="mailto:${esc(email)}"`, t(text.email), `<bdi>${esc(email)}</bdi>`],
+    ['whatsapp', whatsapp, `href="https://wa.me/${esc(whatsapp)}" ${away}`, t(text.whatsapp), t(text.chat)],
+    ['linkedin', linkedin, `href="${esc(linkedin)}" ${away}`, 'LinkedIn', `<bdi>${show(linkedin)}</bdi>`],
+    ['github', github, `href="${esc(github)}" ${away}`, 'GitHub', `<bdi>${show(github)}</bdi>`],
+  ].filter(([, value]) => value)
+  return `<section id="contact" class="contact">
 <h2>${t(text.contact)}</h2>
 <p>${t(text.contact_text)}</p>
-<ul class="ways">${ways.map(([label, value, href, shown]) => `<li>${value ? `<a href="${href}">${label} <bdi>${shown}</bdi></a>` : `<span class="slot">${label} <small>${t(text.slot)}</small></span>`}</li>`).join('')}</ul>
-${context.final || ways.every(([, value]) => value) ? '' : `<p class="note">${t(text.slots_note)}</p>`}
-<div class="sign">${i ? arabicShort : latin}<p>${t(text.about)}</p></div>
+<ul class="ways">${ways.map(([id, , link, label, line]) => `<li><a ${link}>${icons[id]}<span><b>${label}</b><span>${line}</span></span></a></li>`).join('')}</ul>
+</section>
+<footer>
+<a class="sign" href="${home()}" aria-label="${i ? 'مريم' : 'MARYAM'}">${i ? arabicShort : latin}</a>
+<p>${t(text.about)}<br>${t(text.both)}</p>
+<ul>${ways.map(([id, , link, label]) => `<li><a ${link}>${icons[id]}${label}</a></li>`).join('')}</ul>
 </footer>`
 }
 
@@ -98,9 +103,7 @@ ${kind === 'auto' ? `<div class="honest"><h3>${t(text.honest)}</h3><p>${t(text.h
 </section>`
   const stories = ['takeed', 'nexora', 'mizan', 'clinova'].map(by)
   const list = (kind) => `<section><h3>${t(text[kind])}</h3><ul>${text[`${kind}_list`].map((s) => `<li><b>${esc(s[i])}</b><span>${esc(s[i + 2])}</span></li>`).join('')}</ul></section>`
-  const portrait = site.portrait
-    ? `<img src="${up}images/${esc(site.portrait)}" alt="${t(text.about)}" loading="lazy">`
-    : arabicShort
+  const nameStory = `<div class="story">${mark}<div><h3>${t(text.mark)}</h3><p>${t(text.mark_text)}</p><p>${t(text.color_text)}</p></div></div>`
   const body = `<div class="name">
 <h1><span class="hidden">${t(text.about)}. </span>${i ? arabic : latin}</h1>
 <div class="legs" id="work">
@@ -118,10 +121,10 @@ ${kind === 'auto' ? `<div class="honest"><h3>${t(text.honest)}</h3><p>${t(text.h
 <h2 class="process">${t(text.process)}</h2>
 <ol>${text.steps.map((s) => `<li><h3>${esc(s[i])}</h3><p>${esc(s[i + 2])}</p></li>`).join('')}</ol>
 </section>
-<section class="about band" id="about">
-<div class="arch ${site.portrait ? '' : 'empty'}">${portrait}</div>
+<section class="about band ${site.portrait ? 'pictured' : ''}" id="about">
+${site.portrait ? `<div class="arch"><img src="${up}images/${esc(site.portrait)}" alt="${t(text.about)}" loading="lazy"></div>` : nameStory}
 <div class="bio"><h2>${t(text.about)}</h2>${text.bio.map((p) => `<p>${t(p)}</p>`).join('')}</div>
-<div class="story"><div>${mark}</div><div><h3>${t(text.mark)}</h3><p>${t(text.mark_text)}</p><p>${t(text.color_text)}</p></div></div>
+${site.portrait ? nameStory : ''}
 <div class="two who"><section><h3>${t(text.client)}</h3><p>${t(text.client_text)}</p></section><section><h3>${t(text.team)}</h3><p>${t(text.team_text)}</p></section></div>
 </section>`
   return frame(context, { title: t(text.title), description: t(text.about_page), image: 'haven-1.webp', body, klass: 'home' })

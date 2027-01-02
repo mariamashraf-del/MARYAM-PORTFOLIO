@@ -1,5 +1,5 @@
 // Writes the whole site to dist/: one folder of plain HTML, CSS and pictures, without any JavaScript.
-//   node build.mjs            preview: empty contact places are shown, search engines are kept out
+//   node build.mjs            preview: search engines are kept out
 //   node build.mjs --final    for publishing: stops if there is no way to contact you
 // SITE_URL=https://... adds the addresses that search engines and link previews need.
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
